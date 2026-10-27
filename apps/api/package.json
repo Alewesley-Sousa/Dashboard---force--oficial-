@@ -1,0 +1,27 @@
+{
+  "name": "@force/api",
+  "version": "0.0.1",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@force/db": "workspace:*",
+    "@force/shared": "workspace:*",
+    "@hono/node-server": "^1.12.0",
+    "@hono/zod-openapi": "^0.10.0",
+    "csv-parse": "^7.0.3",
+    "drizzle-orm": "^0.45.4",
+    "hono": "^4.4.0",
+    "xlsx": "^0.18.5",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "tsx": "^4.16.2",
+    "typescript": "^5.5.0"
+  }
+}
