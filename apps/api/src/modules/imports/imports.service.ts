@@ -2,6 +2,7 @@ import { parse } from 'csv-parse/sync';
 import { eq } from 'drizzle-orm';
 import { db } from '@force/db/client';
 import { ativos, subAtivos, pneus, eventos, contratos } from '@force/db/schema';
+import { parsearPosicao, juntarPosicao } from '@force/shared';
 import {
   AtivoImportSchema,
   SubAtivoImportSchema,
@@ -11,6 +12,7 @@ import {
   normalizarLinha,
 } from '@force/shared';
 import { ZodError } from 'zod';
+import type { LinhaCrua } from './leitor-planilha.js';
 
 export type ResumoImport = {
   criados: number;
@@ -19,15 +21,8 @@ export type ResumoImport = {
   erros: Array<{ linha: number; codigo?: string; erro: string }>;
 };
 
-function csvParaObjetos(csv: string): Record<string, string>[] {
-  return parse(csv, {
-    columns: true,
-    skip_empty_lines: true,
-    trim: true,
-    bom: true,
-    relax_column_count: true,       // tolera linhas com colunas a mais/menos
-    relax_quotes: true,             // tolera aspas malformadas
-  });
+function novoResumo(): ResumoImport {
+  return { criados: 0, atualizados: 0, ignorados: 0, erros: [] };
 }
 
 function descreverErro(err: unknown): string {
@@ -37,18 +32,46 @@ function descreverErro(err: unknown): string {
   return err instanceof Error ? err.message : String(err);
 }
 
-function novoResumo(): ResumoImport {
-  return { criados: 0, atualizados: 0, ignorados: 0, erros: [] };
+/**
+ * Converte uma string (JSON com __linhas, ou CSV cru) em array de linhas.
+ * Compatível com o formato usado pelos endpoints individuais.
+ */
+function obterLinhas(conteudo: string): LinhaCrua[] {
+  const t = conteudo.trim();
+
+  if (t.startsWith('{') && t.includes('"__linhas"')) {
+    try {
+      const obj = JSON.parse(t);
+      if (Array.isArray(obj.__linhas)) return obj.__linhas as LinhaCrua[];
+    } catch {
+      // cai no parse de CSV abaixo
+    }
+  }
+
+  return parse(conteudo, {
+    columns: true,
+    skip_empty_lines: true,
+    trim: true,
+    bom: true,
+    relax_column_count: true,
+    relax_quotes: true,
+  });
 }
 
-/* ---------- ATIVOS ---------- */
-export function importarAtivos(csv: string): ResumoImport {
-  const linhas = csvParaObjetos(csv);
+/* ============================================================
+   FUNÇÕES DE LINHAS (usadas pelos endpoints individuais e pelo /tudo)
+   ============================================================ */
+
+export function importarAtivosDeLinhas(linhas: LinhaCrua[]): ResumoImport {
   const resumo = novoResumo();
 
   for (let i = 0; i < linhas.length; i++) {
     const linha = linhas[i];
     const norm = normalizarLinha(linha, 'ativo');
+
+    const codigo = ((norm as Record<string, unknown>).codigo ?? '').toString().trim();
+    if (!codigo) continue;
+
     try {
       const dados = AtivoImportSchema.parse(norm);
 
@@ -82,6 +105,8 @@ export function importarAtivos(csv: string): ResumoImport {
         classe: dados.classe ?? 'ND',
         pendencias_abertas: dados.pendencias_abertas,
         link_checklist: dados.link_checklist,
+        disponivel: dados.disponivel ?? true,
+        excluido_em: null,     // <-- restaura se estava excluído
       };
 
       if (existente) {
@@ -92,11 +117,7 @@ export function importarAtivos(csv: string): ResumoImport {
         resumo.criados++;
       }
     } catch (err) {
-      resumo.erros.push({
-        linha: i + 2,
-        codigo: (norm as Record<string, unknown>).codigo as string | undefined,
-        erro: descreverErro(err),
-      });
+      resumo.erros.push({ linha: i + 2, codigo, erro: descreverErro(err) });
       resumo.ignorados++;
     }
   }
@@ -104,14 +125,18 @@ export function importarAtivos(csv: string): ResumoImport {
   return resumo;
 }
 
-/* ---------- SUB-ATIVOS ---------- */
-export function importarSubAtivos(csv: string): ResumoImport {
-  const linhas = csvParaObjetos(csv);
+export function importarSubAtivosDeLinhas(linhas: LinhaCrua[]): ResumoImport {
   const resumo = novoResumo();
 
   for (let i = 0; i < linhas.length; i++) {
     const linha = linhas[i];
     const norm = normalizarLinha(linha, 'sub_ativo');
+
+    const codigo = ((norm as Record<string, unknown>).codigo ?? '').toString().trim();
+    const ativoPai = ((norm as Record<string, unknown>).ativo_pai ?? '').toString().trim();
+
+    if (!codigo || !ativoPai) continue;
+
     try {
       const dados = SubAtivoImportSchema.parse(norm);
 
@@ -122,7 +147,7 @@ export function importarSubAtivos(csv: string): ResumoImport {
         .get();
 
       if (!pai) {
-        throw new Error(`ativo_pai "${dados.ativo_pai}" não encontrado`);
+        throw new Error(`ativo_pai "${dados.ativo_pai}" não existe na base de ativos`);
       }
 
       const existente = db
@@ -141,6 +166,7 @@ export function importarSubAtivos(csv: string): ResumoImport {
         status: dados.status,
         observacoes: dados.observacoes,
         classe: dados.classe ?? 'ND',
+        disponivel: dados.disponivel ?? true,
       };
 
       if (existente) {
@@ -151,11 +177,7 @@ export function importarSubAtivos(csv: string): ResumoImport {
         resumo.criados++;
       }
     } catch (err) {
-      resumo.erros.push({
-        linha: i + 2,
-        codigo: (norm as Record<string, unknown>).codigo as string | undefined,
-        erro: descreverErro(err),
-      });
+      resumo.erros.push({ linha: i + 2, codigo, erro: descreverErro(err) });
       resumo.ignorados++;
     }
   }
@@ -163,14 +185,16 @@ export function importarSubAtivos(csv: string): ResumoImport {
   return resumo;
 }
 
-/* ---------- PNEUS ---------- */
-export function importarPneus(csv: string): ResumoImport {
-  const linhas = csvParaObjetos(csv);
+export function importarPneusDeLinhas(linhas: LinhaCrua[]): ResumoImport {
   const resumo = novoResumo();
 
   for (let i = 0; i < linhas.length; i++) {
     const linha = linhas[i];
     const norm = normalizarLinha(linha, 'pneu');
+
+    const codigo = ((norm as Record<string, unknown>).codigo ?? '').toString().trim();
+    if (!codigo) continue;
+
     try {
       const dados = PneuImportSchema.parse(norm);
 
@@ -181,7 +205,7 @@ export function importarPneus(csv: string): ResumoImport {
           .from(ativos)
           .where(eq(ativos.codigo, dados.ativo_pai))
           .get();
-        if (!pai) throw new Error(`ativo_pai "${dados.ativo_pai}" não encontrado`);
+        if (!pai) throw new Error(`ativo_pai "${dados.ativo_pai}" não existe na base de ativos`);
         ativoPaiId = pai.id;
       }
 
@@ -191,10 +215,17 @@ export function importarPneus(csv: string): ResumoImport {
         .where(eq(pneus.codigo, dados.codigo))
         .get();
 
+      // Parser: separa a posição em eixo + lado
+      const posicaoBruta = (dados.posicao ?? '').toString().trim();
+      const { eixo, lado } = parsearPosicao(posicaoBruta);
+      const posicao = juntarPosicao(eixo, lado);
+
       const payload = {
         codigo: dados.codigo,
         ativo_pai_id: ativoPaiId,
-        posicao: dados.posicao,
+        eixo: eixo ?? null,
+        lado: lado ?? null,
+        posicao,
         marca: dados.marca,
         medida: dados.medida,
         dot: dados.dot,
@@ -212,11 +243,7 @@ export function importarPneus(csv: string): ResumoImport {
         resumo.criados++;
       }
     } catch (err) {
-      resumo.erros.push({
-        linha: i + 2,
-        codigo: (norm as Record<string, unknown>).codigo as string | undefined,
-        erro: descreverErro(err),
-      });
+      resumo.erros.push({ linha: i + 2, codigo, erro: descreverErro(err) });
       resumo.ignorados++;
     }
   }
@@ -224,14 +251,19 @@ export function importarPneus(csv: string): ResumoImport {
   return resumo;
 }
 
-/* ---------- EVENTOS ---------- */
-export function importarEventos(csv: string): ResumoImport {
-  const linhas = csvParaObjetos(csv);
+export function importarEventosDeLinhas(linhas: LinhaCrua[]): ResumoImport {
   const resumo = novoResumo();
 
   for (let i = 0; i < linhas.length; i++) {
     const linha = linhas[i];
     const norm = normalizarLinha(linha, 'evento');
+
+    const dataEvento = ((norm as Record<string, unknown>).data_evento ?? '').toString().trim();
+    const descricao = ((norm as Record<string, unknown>).descricao ?? '').toString().trim();
+    const codigo = ((norm as Record<string, unknown>).codigo ?? '').toString().trim();
+
+    if (!dataEvento && !descricao) continue;
+
     try {
       const dados = EventoImportSchema.parse(norm);
 
@@ -244,16 +276,17 @@ export function importarEventos(csv: string): ResumoImport {
           .from(ativos)
           .where(eq(ativos.codigo, dados.ativo))
           .get();
-        if (!a) throw new Error(`ativo "${dados.ativo}" não encontrado`);
+        if (!a) throw new Error(`ativo "${dados.ativo}" não existe`);
         ativoId = a.id;
       }
+
       if (dados.sub_ativo) {
         const s = db
           .select({ id: subAtivos.id })
           .from(subAtivos)
           .where(eq(subAtivos.codigo, dados.sub_ativo))
           .get();
-        if (!s) throw new Error(`sub_ativo "${dados.sub_ativo}" não encontrado`);
+        if (!s) throw new Error(`sub_ativo "${dados.sub_ativo}" não existe`);
         subAtivoId = s.id;
       }
 
@@ -287,12 +320,13 @@ export function importarEventos(csv: string): ResumoImport {
           continue;
         }
       }
+
       db.insert(eventos).values(payload).run();
       resumo.criados++;
     } catch (err) {
       resumo.erros.push({
         linha: i + 2,
-        codigo: (norm as Record<string, unknown>).codigo as string | undefined,
+        codigo: codigo || dataEvento,
         erro: descreverErro(err),
       });
       resumo.ignorados++;
@@ -300,4 +334,24 @@ export function importarEventos(csv: string): ResumoImport {
   }
 
   return resumo;
+}
+
+/* ============================================================
+   WRAPPERS para os endpoints individuais
+   ============================================================ */
+
+export function importarAtivos(csvOuJson: string): ResumoImport {
+  return importarAtivosDeLinhas(obterLinhas(csvOuJson));
+}
+
+export function importarSubAtivos(csvOuJson: string): ResumoImport {
+  return importarSubAtivosDeLinhas(obterLinhas(csvOuJson));
+}
+
+export function importarPneus(csvOuJson: string): ResumoImport {
+  return importarPneusDeLinhas(obterLinhas(csvOuJson));
+}
+
+export function importarEventos(csvOuJson: string): ResumoImport {
+  return importarEventosDeLinhas(obterLinhas(csvOuJson));
 }

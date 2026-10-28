@@ -32,3 +32,4 @@ export function findAssetByCodigo(codigo: string) {
     .all();
   return { ...asset, subAtivos: subs };
 }
+

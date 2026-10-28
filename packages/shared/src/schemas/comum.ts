@@ -31,8 +31,28 @@ export const classeOpcional = z
   });
 
 /**
+ * Booleano opcional. Aceita:
+ *  - true/false nativos
+ *  - "Sim", "S", "TRUE", "1", "verdadeiro" → true
+ *  - "Não", "Nao", "N", "FALSE", "0", "falso" → false
+ *  - vazio / undefined / "-" → defaultTrue (padrão true)
+ */
+export const booleanoOpcional = (defaultTrue = true) =>
+  z
+    .union([z.boolean(), z.string(), z.number(), z.null(), z.undefined()])
+    .transform((v) => {
+      if (typeof v === 'boolean') return v;
+      if (typeof v === 'number') return v !== 0;
+      const t = (v ?? '').toString().trim().toLowerCase();
+      if (t === '') return defaultTrue;
+      if (['sim', 's', 'true', '1', 'verdadeiro', 'yes', 'y'].includes(t)) return true;
+      if (['não', 'nao', 'n', 'false', '0', 'falso', 'no'].includes(t)) return false;
+      return defaultTrue;
+    });
+
+/**
  * Mapa de aliases: nomes de coluna "amigáveis" do Excel → nomes canônicos do schema.
- * Usado pelo import para normalizar o CSV antes do Zod validar.
+ * Usado pelo import para normalizar o CSV/Excel antes do Zod validar.
  */
 export const ALIASES: Record<string, Record<string, string>> = {
   ativo: {
@@ -50,6 +70,8 @@ export const ALIASES: Record<string, Record<string, string>> = {
     'Pendências Abertas': 'pendencias_abertas',
     'Pendencias Abertas': 'pendencias_abertas',
     'Link Checklist': 'link_checklist',
+    'Disponível': 'disponivel',
+    'Disponivel': 'disponivel',
   },
   sub_ativo: {
     'Sub-ativo ID': 'codigo',
@@ -63,6 +85,8 @@ export const ALIASES: Record<string, Record<string, string>> = {
     'Status': 'status',
     'Observações/Localização': 'observacoes',
     'Observacoes/Localizacao': 'observacoes',
+    'Disponível': 'disponivel',
+    'Disponivel': 'disponivel',
   },
   pneu: {
     'Pneu ID': 'codigo',
@@ -97,10 +121,6 @@ export const ALIASES: Record<string, Record<string, string>> = {
   },
 };
 
-/**
- * Recebe uma linha "crua" (como veio do CSV do Excel) e devolve uma linha
- * com os nomes canônicos do schema. Colunas desconhecidas ficam intactas.
- */
 export function normalizarLinha(
   linha: Record<string, unknown>,
   tipo: keyof typeof ALIASES,

@@ -15,7 +15,7 @@ CREATE TABLE `ativos` (
 	`classe_calculada` text,
 	`pendencias_abertas` text,
 	`link_checklist` text,
-	`bloqueado` integer DEFAULT false NOT NULL,
+	`disponivel` integer DEFAULT true NOT NULL,
 	`criado_em` text DEFAULT (datetime('now')) NOT NULL,
 	`atualizado_em` text DEFAULT (datetime('now')) NOT NULL
 );
@@ -75,6 +75,7 @@ CREATE TABLE `sub_ativos` (
 	`observacoes` text,
 	`classe` text DEFAULT 'ND',
 	`classe_calculada` text,
+	`disponivel` integer DEFAULT true NOT NULL,
 	`criado_em` text DEFAULT (datetime('now')) NOT NULL,
 	`atualizado_em` text DEFAULT (datetime('now')) NOT NULL,
 	FOREIGN KEY (`ativo_pai_id`) REFERENCES `ativos`(`id`) ON UPDATE no action ON DELETE cascade

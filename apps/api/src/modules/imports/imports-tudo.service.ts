@@ -1,0 +1,70 @@
+import {
+  importarAtivosDeLinhas,
+  importarSubAtivosDeLinhas,
+  importarPneusDeLinhas,
+  importarEventosDeLinhas,
+  type ResumoImport,
+} from './imports.service.js';
+import { extrairTodasAsAbas } from './leitor-planilha.js';
+
+export type ResumoImportTudo = {
+  ativos: ResumoImport;
+  sub_ativos: ResumoImport;
+  pneus: ResumoImport;
+  eventos: ResumoImport;
+  resumo_geral: {
+    total_criados: number;
+    total_atualizados: number;
+    total_ignorados: number;
+    total_erros: number;
+  };
+};
+
+/**
+ * Importa tudo em uma única chamada.
+ *
+ * Ordem importa: ativos primeiro (para satisfazer FKs de sub-ativos e pneus),
+ * depois sub-ativos e pneus, e por último eventos.
+ *
+ * Se a planilha não tiver alguma aba (ex.: FROTA.xlsx só tem ativos),
+ * aquele bloco fica zerado e não bloqueia os outros.
+ */
+export function importarTudo(
+  buffer: Buffer,
+  nomeArquivo: string,
+): ResumoImportTudo {
+  const abas = extrairTodasAsAbas(buffer, nomeArquivo);
+
+  const ativos = importarAtivosDeLinhas(abas.ativos);
+  const subAtivos = importarSubAtivosDeLinhas(abas.sub_ativos);
+  const pneus = importarPneusDeLinhas(abas.pneus);
+  const eventos = importarEventosDeLinhas(abas.eventos);
+
+  const resumo_geral = {
+    total_criados:
+      ativos.criados + subAtivos.criados + pneus.criados + eventos.criados,
+    total_atualizados:
+      ativos.atualizados +
+      subAtivos.atualizados +
+      pneus.atualizados +
+      eventos.atualizados,
+    total_ignorados:
+      ativos.ignorados +
+      subAtivos.ignorados +
+      pneus.ignorados +
+      eventos.ignorados,
+    total_erros:
+      ativos.erros.length +
+      subAtivos.erros.length +
+      pneus.erros.length +
+      eventos.erros.length,
+  };
+
+  return {
+    ativos,
+    sub_ativos: subAtivos,
+    pneus,
+    eventos,
+    resumo_geral,
+  };
+}

@@ -1,0 +1,163 @@
+import { useEffect, useState } from 'react';
+import { NavLink } from 'react-router-dom';
+import { Pin } from 'lucide-react';
+import { cn } from '@/lib/utils';
+import logoForce from '@/assets/logo-force.png';
+
+const ITENS = [
+  {
+    rota: '/',
+    label: 'Painel',
+    icone: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+        <rect x="3" y="3" width="7" height="9" rx="1" />
+        <rect x="14" y="3" width="7" height="5" rx="1" />
+        <rect x="14" y="12" width="7" height="9" rx="1" />
+        <rect x="3" y="16" width="7" height="5" rx="1" />
+      </svg>
+    ),
+  },
+  {
+    rota: '/ativos',
+    label: 'Ativos',
+    icone: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+        <path d="M3 21h18" /><path d="M5 21V7l8-4v18" /><path d="M19 21V11l-6-4" />
+        <path d="M9 9v.01M9 12v.01M9 15v.01M9 18v.01" />
+      </svg>
+    ),
+  },
+  {
+    rota: '/sub-ativos',
+    label: 'Sub-ativos',
+    icone: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+        <rect x="3" y="3" width="7" height="7" rx="1" />
+        <rect x="14" y="14" width="7" height="7" rx="1" />
+        <path d="M6.5 10v4a2 2 0 0 0 2 2h9" /><path d="M17.5 14V10a2 2 0 0 0-2-2h-9" />
+      </svg>
+    ),
+  },
+  {
+    rota: '/pneus',
+    label: 'Pneus',
+    icone: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+        <circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="3" />
+        <path d="M12 3v3M12 18v3M3 12h3M18 12h3" />
+      </svg>
+    ),
+  },
+  {
+    rota: '/eventos',
+    label: 'Eventos',
+    icone: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+        <path d="M14 2v6h6" /><path d="M9 13h6M9 17h6" />
+      </svg>
+    ),
+  },
+  {
+    rota: '/importar',
+    label: 'Importar',
+    icone: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+        <polyline points="17 8 12 3 7 8" /><line x1="12" y1="3" x2="12" y2="15" />
+      </svg>
+    ),
+  },
+];
+
+export function Sidebar() {
+  const [pinned, setPinned] = useState(false);
+
+  useEffect(() => {
+    if (pinned) document.body.classList.add('sidebar-pinned');
+    else document.body.classList.remove('sidebar-pinned');
+    return () => document.body.classList.remove('sidebar-pinned');
+  }, [pinned]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setPinned(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
+  return (
+    <aside
+      className={cn(
+        'group fixed left-[var(--spacing-sidebar-margin)] top-[var(--spacing-sidebar-margin)] bottom-[var(--spacing-sidebar-margin)]',
+        'w-[var(--spacing-sidebar-w)] hover:w-[var(--spacing-sidebar-expanded)] [body.sidebar-pinned_&]:w-[var(--spacing-sidebar-expanded)]',
+        'bg-sidebar rounded-xl shadow-lg z-[100] overflow-hidden',
+        'flex flex-col items-center p-3 px-2 gap-3',
+        'transition-[width] duration-300 ease-out',
+      )}
+    >
+      {/* Logo */}
+      <div className="flex w-full items-center justify-center group-hover:justify-start [body.sidebar-pinned_&]:justify-start px-1 shrink-0 transition-[justify-content] duration-200">
+        <div className="w-8 h-8 shrink-0 flex items-center justify-center rounded overflow-hidden">
+          <img src={logoForce} alt="FORCE" className="w-full h-full object-contain" />
+        </div>
+        <span className="ml-2 text-[13px] font-bold tracking-[0.1em] text-text whitespace-nowrap opacity-0 max-w-0 overflow-hidden translate-x-[-6px] group-hover:opacity-100 group-hover:max-w-[200px] group-hover:translate-x-0 [body.sidebar-pinned_&]:opacity-100 [body.sidebar-pinned_&]:max-w-[200px] [body.sidebar-pinned_&]:translate-x-0 transition-all duration-200">
+          FORCE
+        </span>
+      </div>
+
+      {/* Pin */}
+      <button
+        type="button"
+        onClick={(e) => {
+          e.stopPropagation();
+          setPinned((p) => !p);
+        }}
+        title={pinned ? 'Desafixar sidebar' : 'Fixar sidebar aberta'}
+        aria-label="Fixar sidebar"
+        className={cn(
+          'absolute top-3 right-2 w-[22px] h-[22px] rounded-full',
+          'flex items-center justify-center',
+          'opacity-0 scale-75 pointer-events-none group-hover:opacity-100 group-hover:scale-100 group-hover:pointer-events-auto [body.sidebar-pinned_&]:opacity-100 [body.sidebar-pinned_&]:scale-100 [body.sidebar-pinned_&]:pointer-events-auto',
+          'transition-all duration-200',
+          pinned ? 'bg-accent text-white' : 'bg-hover text-text-sec hover:bg-accent hover:text-white',
+        )}
+      >
+        <Pin size={11} className={cn(pinned && 'rotate-45')} />
+      </button>
+
+      {/* Navegação */}
+      <nav className="flex flex-col gap-0.5 w-full flex-1 overflow-hidden">
+        {ITENS.map((item) => (
+          <NavLink
+            key={item.rota}
+            to={item.rota}
+            end={item.rota === '/'}
+            title={item.label}
+            className={({ isActive }) =>
+              cn(
+                'flex items-center justify-center group-hover:justify-start [body.sidebar-pinned_&]:justify-start',
+                'gap-2 px-2 h-9 rounded w-full',
+                'text-text-sec text-xs font-medium whitespace-nowrap',
+                'transition-colors duration-150',
+                isActive
+                  ? 'bg-accent text-white hover:bg-accent-hover'
+                  : 'hover:bg-hover hover:text-text',
+              )
+            }
+          >
+            <span className="w-[22px] h-[22px] shrink-0 flex items-center justify-center [&_svg]:w-[15px] [&_svg]:h-[15px]">
+              {item.icone}
+            </span>
+            <span className="opacity-0 max-w-0 overflow-hidden translate-x-[-6px] group-hover:opacity-100 group-hover:max-w-[200px] group-hover:translate-x-0 [body.sidebar-pinned_&]:opacity-100 [body.sidebar-pinned_&]:max-w-[200px] [body.sidebar-pinned_&]:translate-x-0 transition-all duration-200 whitespace-nowrap">
+              {item.label}
+            </span>
+          </NavLink>
+        ))}
+      </nav>
+
+      <div className="flex flex-col gap-0.5 w-full mt-auto pt-3 border-t border-border-sub shrink-0" />
+    </aside>
+  );
+}

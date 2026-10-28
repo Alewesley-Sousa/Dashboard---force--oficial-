@@ -7,3 +7,4 @@ export * from './schemas/ativo.js';
 export * from './schemas/sub-ativos.js';
 export * from './schemas/pneu.js';
 export * from './schemas/evento.js';
+export * from './domain/pneu.js';

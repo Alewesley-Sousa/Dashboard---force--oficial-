@@ -1,25 +1,34 @@
-export type ContagemClasses = {
-  A: number; B: number; C: number; D: number; ND: number;
-};
-
 export type Disponibilidade = {
-  disponivel: number;
-  indisponivel: number;
-  nd: number;
-  total: number;       // A + B + C + D (ND fora)
-  percentual: number;  // 0–100 arredondado
-  semIndisponiveis: boolean;
+  disponivel: number;      // quantidade de ativos/sub-ativos com disponivel = true
+  indisponivel: number;    // quantidade com disponivel = false
+  nd: number;              // classe ND (informativo, não entra no total)
+  total: number;           // disponivel + indisponivel
+  percentual: number;      // 0–100, arredondado
+  semIndisponiveis: boolean; // true quando indisponivel === 0 (para estado-neutro)
 };
 
-export function calcularDisponibilidade(c: ContagemClasses): Disponibilidade {
-  const total = c.A + c.B + c.C + c.D;
-  const disponivel = c.A + c.B + c.C;
-  const indisponivel = c.D;
+/**
+ * Calcula disponibilidade a partir da contagem de disponíveis/indisponíveis.
+ *
+ * Regra:
+ * - disponivel   = ativos com `disponivel = true`
+ * - indisponivel = ativos com `disponivel = false`
+ * - ND           = informativo, fora do total (não conta no percentual)
+ * - percentual   = disponivel / (disponivel + indisponivel)
+ * - semIndisponiveis = true quando não há indisponíveis (para estado-neutro no front)
+ */
+export function calcularDisponibilidade(
+  disponivel: number,
+  indisponivel: number,
+  nd: number,
+): Disponibilidade {
+  const total = disponivel + indisponivel;
   const percentual = total ? Math.round((disponivel / total) * 100) : 0;
+
   return {
     disponivel,
     indisponivel,
-    nd: c.ND,
+    nd,
     total,
     percentual,
     semIndisponiveis: indisponivel === 0,

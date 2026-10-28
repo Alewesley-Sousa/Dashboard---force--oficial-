@@ -1,7 +1,7 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "3751f11c-b614-4c73-b1bd-6ed154c61dbd",
+  "id": "c62e2bb9-755a-4cd9-aff6-b59666e61aa8",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "tables": {
     "ativos": {
@@ -120,13 +120,13 @@
           "notNull": false,
           "autoincrement": false
         },
-        "bloqueado": {
-          "name": "bloqueado",
+        "disponivel": {
+          "name": "disponivel",
           "type": "integer",
           "primaryKey": false,
           "notNull": true,
           "autoincrement": false,
-          "default": false
+          "default": true
         },
         "criado_em": {
           "name": "criado_em",
@@ -597,6 +597,14 @@
           "primaryKey": false,
           "notNull": false,
           "autoincrement": false
+        },
+        "disponivel": {
+          "name": "disponivel",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": true
         },
         "criado_em": {
           "name": "criado_em",
