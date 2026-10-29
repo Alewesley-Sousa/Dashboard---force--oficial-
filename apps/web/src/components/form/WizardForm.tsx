@@ -2,14 +2,7 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { X, ChevronLeft, ChevronRight, SkipForward, Save } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
-/* ============================================================
-   Tipos genéricos (não dependem da versão do Zod)
-   ============================================================ */
-
-type IssueErro = {
-  path: PropertyKey[];
-  message: string;
-};
+type IssueErro = { path: PropertyKey[]; message: string };
 
 type SchemaValidavel = {
   safeParse(dados: unknown):
@@ -28,10 +21,6 @@ export type Etapa = {
     setCampo: (campo: string, valor: unknown) => void,
     erros: Record<string, string>,
   ) => ReactNode;
-  /**
-   * Validação assíncrona extra (roda depois do Zod).
-   * Deve retornar `null` se está tudo certo, ou `{ campo: 'mensagem' }` se há erro.
-   */
   validarEtapa?: (dados: Record<string, unknown>) => Promise<Record<string, string> | null>;
 };
 
@@ -46,14 +35,7 @@ type Props = {
   modo?: 'criar' | 'editar';
 };
 
-/* ============================================================
-   Helpers
-   ============================================================ */
-
-function extrairErros(
-  issues: IssueErro[],
-  campos?: Set<string>,
-): Record<string, string> {
+function extrairErros(issues: IssueErro[], campos?: Set<string>): Record<string, string> {
   const erros: Record<string, string> = {};
   for (const issue of issues) {
     const campo = issue.path[0];
@@ -63,10 +45,6 @@ function extrairErros(
   }
   return erros;
 }
-
-/* ============================================================
-   Componente
-   ============================================================ */
 
 export function WizardForm({
   titulo,
@@ -129,19 +107,16 @@ export function WizardForm({
   }
 
   async function validarEtapa(): Promise<boolean> {
-    // 1) Zod
     const resultado = schema.safeParse(dados);
     if (!resultado.success) {
       const camposEtapa = new Set(etapa.campos);
       const novosErros = extrairErros(resultado.error.issues, camposEtapa);
-
       if (Object.keys(novosErros).length > 0) {
         setErros(novosErros);
         return false;
       }
     }
 
-    // 2) Validação assíncrona (se a etapa tiver)
     if (etapa.validarEtapa) {
       setValidando(true);
       try {
@@ -151,8 +126,7 @@ export function WizardForm({
           return false;
         }
       } catch (err: unknown) {
-        const msg =
-          err instanceof Error ? err.message : 'Erro ao validar etapa';
+        const msg = err instanceof Error ? err.message : 'Erro ao validar etapa';
         setErroGeral(msg);
         return false;
       } finally {
@@ -187,7 +161,6 @@ export function WizardForm({
     if (!resultado.success) {
       const novosErros = extrairErros(resultado.error.issues);
       setErros(novosErros);
-
       for (let i = 0; i < etapas.length; i++) {
         if (etapas[i].campos.some((c) => novosErros[c])) {
           setEtapaAtual(i);
@@ -198,7 +171,6 @@ export function WizardForm({
       return;
     }
 
-    // Roda validarEtapa de TODAS as etapas antes de salvar
     for (let i = 0; i < etapas.length; i++) {
       if (etapas[i].validarEtapa) {
         setValidando(true);
@@ -211,8 +183,7 @@ export function WizardForm({
             return;
           }
         } catch (err: unknown) {
-          const msg =
-            err instanceof Error ? err.message : 'Erro ao validar';
+          const msg = err instanceof Error ? err.message : 'Erro ao validar';
           setErroGeral(msg);
           return;
         } finally {
@@ -244,7 +215,6 @@ export function WizardForm({
       }}
     >
       <div className="flex max-h-[90vh] w-full max-w-2xl flex-col rounded-xl border border-border bg-card shadow-2xl">
-        {/* Header */}
         <div className="flex items-start justify-between border-b border-border px-6 py-4">
           <div className="min-w-0">
             <h2 className="text-lg font-bold text-text">
@@ -271,15 +241,13 @@ export function WizardForm({
           </button>
         </div>
 
-        {/* Barra de progresso */}
         <div className="h-1 w-full bg-border">
           <div
-            className="h-full bg-accent transition-all duration-300"
+            className="h-full bg-accent transition-all duration-500 ease-out"
             style={{ width: `${progresso}%` }}
           />
         </div>
 
-        {/* Conteúdo */}
         <div className="flex-1 overflow-y-auto px-6 py-5">
           {etapa.descricao && (
             <p className="mb-4 text-[12.5px] leading-relaxed text-text-sec">
@@ -298,7 +266,6 @@ export function WizardForm({
           </div>
         </div>
 
-        {/* Footer */}
         <div className="flex items-center justify-between gap-2 border-t border-border px-6 py-4">
           <button
             type="button"

@@ -63,28 +63,9 @@ export function AtivoForm({
 
   const { data: opcoesDinamicas } = useOpcoesAtivos();
 
-  const contratosSugeridos = uniq([
-    ...CONTRATOS,
-    ...(opcoesDinamicas?.contratos ?? []),
-  ]);
-  const tiposSugeridos = uniq([
-    ...TIPOS_ATIVO,
-    ...(opcoesDinamicas?.tipos ?? []),
-  ]);
-  const statusSugeridos = uniq([
-    ...STATUS_ATIVO,
-    ...(opcoesDinamicas?.status ?? []),
-  ]);
-
-  // Para o preview do código, precisamos saber o tipo_posse atual.
-  // Como o wizard guarda o state internamente, usamos um ref via callback
-  // para capturar o valor sempre que ele mudar.
-  // Estratégia: expor o tipo_posse atual via um estado espelho no form.
-  // O wizard é controlado — podemos ler do state com um pequeno hack:
-  // cada render do campo `codigo` também chama o hook com o tipo_posse atual.
-  // Como o WizardForm gerencia o state, fazemos o hook no conteúdo do campo.
-  //
-  // Solução: criar um subcomponente <CodigoPreview> que chama o hook.
+  const contratosSugeridos = uniq([...CONTRATOS, ...(opcoesDinamicas?.contratos ?? [])]);
+  const tiposSugeridos = uniq([...TIPOS_ATIVO, ...(opcoesDinamicas?.tipos ?? [])]);
+  const statusSugeridos = uniq([...STATUS_ATIVO, ...(opcoesDinamicas?.status ?? [])]);
 
   const etapas: Etapa[] = [
     {
@@ -94,9 +75,7 @@ export function AtivoForm({
         ? 'O código não pode ser alterado depois de criado.'
         : 'Escolha o tipo de posse e o código será gerado automaticamente.',
       obrigatoria: true,
-      campos: ehEdicao
-        ? ['contrato', 'tipo']
-        : ['tipo_posse', 'contrato', 'tipo'],
+      campos: ehEdicao ? ['contrato', 'tipo'] : ['tipo_posse', 'contrato', 'tipo'],
       conteudo: (d, set, err) => {
         const tipoPosseAtual = (d.tipo_posse as TipoPosse | undefined) ?? 'proprio';
         return (
@@ -108,10 +87,7 @@ export function AtivoForm({
                 helpText="O código é imutável após a criação."
               />
             ) : (
-              <CodigoPreview
-                tipoPosse={tipoPosseAtual}
-                onError={err.codigo}
-              />
+              <CodigoPreview tipoPosse={tipoPosseAtual} onError={err.codigo} />
             )}
 
             {!ehEdicao && (
@@ -302,7 +278,6 @@ export function AtivoForm({
   );
 }
 
-/* Sub-componente: chama o hook de próximo código com base no tipo_posse atual */
 function CodigoPreview({
   tipoPosse,
   onError,

@@ -11,5 +11,6 @@ export {
   FieldSwitch,
   FieldToggleGroup,
   FieldCodigoPreview,
+  FieldDatePicker,
 } from './fields';
 export type { OpcaoSelect, OpcaoToggle } from './fields';

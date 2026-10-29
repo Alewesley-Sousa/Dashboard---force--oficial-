@@ -1,5 +1,5 @@
 @import 'tailwindcss';
-@custom-variant dark (&:where(.dark, .dark *));
+
 /* ============================================================
    TEMA — tokens em CSS vars via @theme (Tailwind v4)
    ============================================================ */
@@ -42,7 +42,7 @@
   --color-d: #d94a4a;
   --color-nd: #b0b7c3;
 
-  /* Espaçamentos (baseados em 3px, igual ao CSS antigo) */
+  /* Espaçamentos */
   --spacing-1: 3px;
   --spacing-2: 6px;
   --spacing-3: 10px;
@@ -71,7 +71,7 @@
   --spacing-sidebar-margin: 14px;
   --spacing-topbar-h: 60px;
 
-  /* Fontes (Geist, se você usa) */
+  /* Fontes */
   --font-sans: 'Geist Variable', system-ui, -apple-system, BlinkMacSystemFont,
     'Segoe UI', Roboto, sans-serif;
 }
@@ -80,6 +80,8 @@
    TEMA ESCURO — quando <html> tem classe .dark
    ============================================================ */
 .dark {
+  color-scheme: dark; /* inputs nativos herdam dark */
+
   --color-app: #0b0e14;
   --color-sidebar: #12151d;
   --color-topbar: #12151d;
@@ -107,7 +109,7 @@
 }
 
 /* ============================================================
-   BASE — reset + scrollbar customizada
+   BASE
    ============================================================ */
 @layer base {
   *,
@@ -116,7 +118,11 @@
     box-sizing: border-box;
   }
 
-  html,
+  html {
+    color-scheme: light;
+    height: 100%;
+  }
+
   body,
   #root {
     height: 100%;
@@ -130,8 +136,8 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 
-    /* Fixa o layout: scroll mora no app-content */
-    height: 100vh;
+    /* dvh lida melhor com barra de endereço no mobile */
+    height: 100dvh;
     overflow: hidden;
   }
 
@@ -153,7 +159,7 @@
     max-width: 100%;
   }
 
-  /* Scrollbar customizada (global) */
+  /* Scrollbar customizada */
   body,
   .scroll-force {
     scrollbar-width: thin;
@@ -190,7 +196,7 @@
     background-clip: padding-box;
   }
 
-  /* Scrollbar fina (usado no app-content) */
+  /* Scrollbar fina (app-content) */
   .scroll-force-fina {
     scrollbar-width: thin;
     scrollbar-color: var(--color-border) transparent;
@@ -217,4 +223,31 @@
   .scroll-force-fina:hover::-webkit-scrollbar-thumb {
     background: var(--color-accent);
   }
+}
+
+/* ============================================================
+   DENSIDADE E FONTE
+   ⚠️ Sobrescrevem os tokens de @theme via CSS vars.
+   Como Tailwind v4 lê --spacing-* em runtime, os utilitários
+   p-4, gap-4, m-4 etc. respeitam automaticamente.
+   ============================================================ */
+
+.densidade-compacta {
+  --spacing-4: 10px;
+  --spacing-5: 13px;
+  --spacing-6: 16px;
+}
+
+.densidade-confortavel {
+  --spacing-4: 18px;
+  --spacing-5: 24px;
+  --spacing-6: 30px;
+}
+
+.fonte-pequena {
+  font-size: 14px;
+}
+
+.fonte-grande {
+  font-size: 17px;
 }

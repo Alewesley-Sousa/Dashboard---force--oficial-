@@ -4,7 +4,17 @@ import { Pin } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import logoForce from '@/assets/logo-force.png';
 
-const ITENS = [
+/* ============================================================
+   NAVEGAÇÃO — dividida em grupos para melhor hierarquia visual
+   ============================================================ */
+
+type ItemNav = {
+  rota: string;
+  label: string;
+  icone: React.ReactNode;
+};
+
+const ITENS_PRINCIPAIS: ItemNav[] = [
   {
     rota: '/',
     label: 'Painel',
@@ -58,6 +68,9 @@ const ITENS = [
       </svg>
     ),
   },
+];
+
+const ITENS_UTILIDADES: ItemNav[] = [
   {
     rota: '/importar',
     label: 'Importar',
@@ -68,7 +81,78 @@ const ITENS = [
       </svg>
     ),
   },
+  {
+    rota: '/lixeira',
+    label: 'Lixeira',
+    icone: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+        <polyline points="3 6 5 6 21 6" />
+        <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+        <path d="M10 11v6M14 11v6" />
+        <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+      </svg>
+    ),
+  },
+  {
+    rota: '/configuracoes',
+    label: 'Configurações',
+    icone: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+        <circle cx="12" cy="12" r="3" />
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+      </svg>
+    ),
+  },
 ];
+
+/* ============================================================
+   COMPONENTE AUXILIAR: ITEM DE NAVEGAÇÃO
+   ============================================================ */
+
+function ItemSidebar({ item }: { item: ItemNav }) {
+  return (
+    <NavLink
+      to={item.rota}
+      end={item.rota === '/'}
+      title={item.label}
+      className={({ isActive }) =>
+        cn(
+          'flex items-center justify-center group-hover:justify-start [body.sidebar-pinned_&]:justify-start',
+          'gap-2 px-2 h-9 rounded w-full',
+          'text-text-sec text-xs font-medium whitespace-nowrap',
+          'transition-colors duration-150',
+          isActive
+            ? 'bg-accent text-white hover:bg-accent-hover'
+            : 'hover:bg-hover hover:text-text',
+        )
+      }
+    >
+      <span className="w-[22px] h-[22px] shrink-0 flex items-center justify-center [&_svg]:w-[15px] [&_svg]:h-[15px]">
+        {item.icone}
+      </span>
+      <span className="opacity-0 max-w-0 overflow-hidden translate-x-[-6px] group-hover:opacity-100 group-hover:max-w-[200px] group-hover:translate-x-0 [body.sidebar-pinned_&]:opacity-100 [body.sidebar-pinned_&]:max-w-[200px] [body.sidebar-pinned_&]:translate-x-0 transition-all duration-200 whitespace-nowrap">
+        {item.label}
+      </span>
+    </NavLink>
+  );
+}
+
+/* ============================================================
+   COMPONENTE AUXILIAR: SEPARADOR
+   ============================================================ */
+
+function SeparadorSidebar() {
+  return (
+    <div
+      className="w-full h-px bg-border-sub my-1 opacity-0 max-h-0 group-hover:opacity-100 group-hover:max-h-2 [body.sidebar-pinned_&]:opacity-100 [body.sidebar-pinned_&]:max-h-2 transition-all duration-200"
+      aria-hidden="true"
+    />
+  );
+}
+
+/* ============================================================
+   COMPONENTE PRINCIPAL
+   ============================================================ */
 
 export function Sidebar() {
   const [pinned, setPinned] = useState(false);
@@ -127,33 +211,18 @@ export function Sidebar() {
         <Pin size={11} className={cn(pinned && 'rotate-45')} />
       </button>
 
-      {/* Navegação */}
+      {/* Navegação principal */}
       <nav className="flex flex-col gap-0.5 w-full flex-1 overflow-hidden">
-        {ITENS.map((item) => (
-          <NavLink
-            key={item.rota}
-            to={item.rota}
-            end={item.rota === '/'}
-            title={item.label}
-            className={({ isActive }) =>
-              cn(
-                'flex items-center justify-center group-hover:justify-start [body.sidebar-pinned_&]:justify-start',
-                'gap-2 px-2 h-9 rounded w-full',
-                'text-text-sec text-xs font-medium whitespace-nowrap',
-                'transition-colors duration-150',
-                isActive
-                  ? 'bg-accent text-white hover:bg-accent-hover'
-                  : 'hover:bg-hover hover:text-text',
-              )
-            }
-          >
-            <span className="w-[22px] h-[22px] shrink-0 flex items-center justify-center [&_svg]:w-[15px] [&_svg]:h-[15px]">
-              {item.icone}
-            </span>
-            <span className="opacity-0 max-w-0 overflow-hidden translate-x-[-6px] group-hover:opacity-100 group-hover:max-w-[200px] group-hover:translate-x-0 [body.sidebar-pinned_&]:opacity-100 [body.sidebar-pinned_&]:max-w-[200px] [body.sidebar-pinned_&]:translate-x-0 transition-all duration-200 whitespace-nowrap">
-              {item.label}
-            </span>
-          </NavLink>
+        {ITENS_PRINCIPAIS.map((item) => (
+          <ItemSidebar key={item.rota} item={item} />
+        ))}
+
+        {/* Separador entre principal e utilidades */}
+        <SeparadorSidebar />
+
+        {/* Navegação de utilidades (Importar, Lixeira) */}
+        {ITENS_UTILIDADES.map((item) => (
+          <ItemSidebar key={item.rota} item={item} />
         ))}
       </nav>
 

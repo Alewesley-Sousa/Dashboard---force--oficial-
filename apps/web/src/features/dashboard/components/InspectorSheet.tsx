@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { X, Crosshair, Eraser } from 'lucide-react';
+import { X } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { useFilterStore } from '@/stores/filter-store';
 import { CORES_CLASSE, LABELS_CLASSE, type Classe } from '@/lib/classes-config';
@@ -59,8 +59,6 @@ function ClasseTag({ classe }: { classe: Classe }) {
 export function InspectorSheet() {
   const selecionado = useFilterStore((s) => s.selecionado);
   const setSelecionado = useFilterStore((s) => s.setSelecionado);
-  const setFoco = useFilterStore((s) => s.setFoco);
-  const focoId = useFilterStore((s) => s.focoId);
 
   const aberto = !!selecionado;
 
@@ -138,28 +136,6 @@ export function InspectorSheet() {
                 : 'Carregando...'}
           </div>
         </div>
-
-        {/* Ações */}
-        {ehAtivo && !focoId && (
-          <div className="flex gap-2 border-b border-border px-5 py-3">
-            <button
-              type="button"
-              onClick={() => setFoco(selecionado.id)}
-              className="flex flex-1 items-center justify-center gap-1.5 rounded bg-accent px-2.5 py-2 text-[11.5px] font-semibold text-white transition hover:bg-accent-hover"
-            >
-              <Crosshair size={12} />
-              Focar no dashboard
-            </button>
-            <button
-              type="button"
-              onClick={() => setSelecionado(null)}
-              className="flex items-center justify-center gap-1.5 rounded border border-border bg-subcard px-2.5 py-2 text-[11.5px] font-semibold text-text-sec transition hover:bg-hover hover:text-text"
-            >
-              <Eraser size={12} />
-              Limpar
-            </button>
-          </div>
-        )}
 
         {/* Corpo */}
         <div className="flex-1 overflow-y-auto p-5">

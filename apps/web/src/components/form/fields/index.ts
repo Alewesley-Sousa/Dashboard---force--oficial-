@@ -10,3 +10,4 @@ export { FieldSwitch } from './FieldSwitch';
 export { FieldToggleGroup } from './FieldToggleGroup';
 export type { OpcaoToggle } from './FieldToggleGroup';
 export { FieldCodigoPreview } from './FieldCodigoPreview';
+export { FieldDatePicker } from './FieldDatePicker';

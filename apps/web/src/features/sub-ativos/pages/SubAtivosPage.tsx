@@ -12,6 +12,7 @@ import {
 import { useListarSubAtivos } from '../hooks/useSubAtivos';
 import { SubAtivoForm } from '../components/SubAtivoForm';
 import { SubAtivosTable } from '../components/SubAtivosTable';
+import { SubAtivoDetalhesModal } from '../components/SubAtivoDetalhesModal';
 
 export function SubAtivosPage() {
   const [busca, setBusca] = useState('');
@@ -21,6 +22,7 @@ export function SubAtivosPage() {
   const [wizardAberto, setWizardAberto] = useState(false);
   const [subEditando, setSubEditando] = useState<SubAtivoResponse | null>(null);
   const [subExcluindo, setSubExcluindo] = useState<SubAtivoResponse | null>(null);
+  const [subDetalhes, setSubDetalhes] = useState<string | null>(null);
 
   useEffect(() => {
     setPage(1);
@@ -120,6 +122,7 @@ export function SubAtivosPage() {
         <SubAtivosTable
           subAtivos={filtrados}
           carregando={isLoading}
+          onVerDetalhes={(s) => setSubDetalhes(s.codigo)}
           onEditar={abrirEdicao}
           onExcluir={setSubExcluindo}
         />
@@ -147,7 +150,29 @@ export function SubAtivosPage() {
         onSalvar={salvar}
       />
 
-      {/* Confirmação */}
+      {/* Modal de detalhes */}
+      <SubAtivoDetalhesModal
+        subAtivoCodigo={subDetalhes}
+        aberto={!!subDetalhes}
+        onFechar={() => setSubDetalhes(null)}
+        onEditar={(codigo) => {
+          const sub = subAtivos.find((s) => s.codigo === codigo);
+          if (sub) {
+            setSubDetalhes(null);
+            setSubEditando(sub);
+            setWizardAberto(true);
+          }
+        }}
+        onExcluir={(codigo) => {
+          const sub = subAtivos.find((s) => s.codigo === codigo);
+          if (sub) {
+            setSubDetalhes(null);
+            setSubExcluindo(sub);
+          }
+        }}
+      />
+
+      {/* Confirmação de exclusão */}
       <ConfirmDialog
         aberto={!!subExcluindo}
         titulo={`Excluir ${subExcluindo?.codigo ?? ''}?`}

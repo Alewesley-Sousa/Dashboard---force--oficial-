@@ -1,4 +1,4 @@
-import { Pencil, Trash2 } from 'lucide-react';
+import { Eye, Pencil, Trash2 } from 'lucide-react';
 import { CORES_CLASSE, LABELS_CLASSE, type Classe } from '@/lib/classes-config';
 import { cn } from '@/lib/utils';
 import type { SubAtivoResponse } from '../hooks/useSubAtivosMutations';
@@ -6,6 +6,7 @@ import type { SubAtivoResponse } from '../hooks/useSubAtivosMutations';
 type Props = {
   subAtivos: SubAtivoResponse[];
   carregando: boolean;
+  onVerDetalhes: (s: SubAtivoResponse) => void;
   onEditar: (s: SubAtivoResponse) => void;
   onExcluir: (s: SubAtivoResponse) => void;
 };
@@ -29,6 +30,7 @@ function ClassePill({ classe }: { classe: Classe }) {
 export function SubAtivosTable({
   subAtivos,
   carregando,
+  onVerDetalhes,
   onEditar,
   onExcluir,
 }: Props) {
@@ -55,27 +57,13 @@ export function SubAtivosTable({
         <table className="w-full min-w-[900px] border-collapse text-xs">
           <thead>
             <tr className="border-b border-border bg-subcard">
-              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.06em] text-text-sec">
-                Código
-              </th>
-              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.06em] text-text-sec">
-                Tipo
-              </th>
-              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.06em] text-text-sec">
-                Ativo pai
-              </th>
-              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.06em] text-text-sec">
-                Marca / Modelo
-              </th>
-              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.06em] text-text-sec">
-                Classe
-              </th>
-              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.06em] text-text-sec">
-                Disponível
-              </th>
-              <th className="whitespace-nowrap px-3 py-2.5 text-right text-[10px] font-semibold uppercase tracking-[0.06em] text-text-sec">
-                Ações
-              </th>
+              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.06em] text-text-sec">Código</th>
+              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.06em] text-text-sec">Tipo</th>
+              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.06em] text-text-sec">Ativo pai</th>
+              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.06em] text-text-sec">Marca / Modelo</th>
+              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.06em] text-text-sec">Classe</th>
+              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.06em] text-text-sec">Disponível</th>
+              <th className="whitespace-nowrap px-3 py-2.5 text-right text-[10px] font-semibold uppercase tracking-[0.06em] text-text-sec">Ações</th>
             </tr>
           </thead>
           <tbody>
@@ -86,9 +74,7 @@ export function SubAtivosTable({
               >
                 <td className="px-3 py-2.5 font-semibold text-text">{s.codigo}</td>
                 <td className="px-3 py-2.5 text-text">{s.tipo ?? '—'}</td>
-                <td className="px-3 py-2.5 font-medium text-accent">
-                  {s.ativo_pai_codigo}
-                </td>
+                <td className="px-3 py-2.5 font-medium text-accent">{s.ativo_pai_codigo}</td>
                 <td className="px-3 py-2.5 text-text-sec">
                   {s.marca || s.modelo ? (
                     <>
@@ -116,6 +102,15 @@ export function SubAtivosTable({
                 </td>
                 <td className="px-3 py-2.5">
                   <div className="flex items-center justify-end gap-1">
+                    <button
+                      type="button"
+                      onClick={() => onVerDetalhes(s)}
+                      title="Ver detalhes"
+                      aria-label={`Ver detalhes de ${s.codigo}`}
+                      className="flex h-7 w-7 items-center justify-center rounded text-text-sec transition hover:bg-accent/10 hover:text-accent"
+                    >
+                      <Eye size={14} />
+                    </button>
                     <button
                       type="button"
                       onClick={() => onEditar(s)}

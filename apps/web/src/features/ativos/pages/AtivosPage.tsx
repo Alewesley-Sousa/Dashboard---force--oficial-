@@ -13,6 +13,7 @@ import {
 import { useListarAtivos } from '../hooks/useAtivos';
 import { AtivoForm } from '../components/AtivoForm';
 import { AtivosTable } from '../components/AtivosTable';
+import { AtivoDetalhesModal } from '../components/AtivoDetalhesModal';
 
 export function AtivosPage() {
   const [busca, setBusca] = useState('');
@@ -23,8 +24,8 @@ export function AtivosPage() {
   const [wizardAberto, setWizardAberto] = useState(false);
   const [ativoEditando, setAtivoEditando] = useState<AtivoResponse | null>(null);
   const [ativoExcluindo, setAtivoExcluindo] = useState<AtivoResponse | null>(null);
+  const [ativoDetalhes, setAtivoDetalhes] = useState<string | null>(null);
 
-  // Reset de página quando filtros mudam
   useEffect(() => {
     setPage(1);
   }, [busca, filtroContrato, pageSize]);
@@ -37,9 +38,6 @@ export function AtivosPage() {
   const ativos = data?.items ?? [];
   const total = data?.total ?? 0;
 
-  // Busca local (client-side) apenas na página atual — para busca global,
-  // seria preciso um endpoint /ativos?busca=xxx. Como o volume é baixo, filtramos
-  // apenas a página. Se virar problema, migramos para server-side.
   const filtrados = useMemo(() => {
     const termo = busca.trim().toLowerCase();
     return ativos.filter((a) => {
@@ -72,10 +70,7 @@ export function AtivosPage() {
       await editar.mutateAsync({ codigo: ativoEditando.codigo, dados });
       toast.success(`Ativo ${ativoEditando.codigo} atualizado`);
     } else {
-      // Remove qualquer resquício de código (o backend gera)
-      const { codigo: _ignorado, ...resto } = dados as Record<string, unknown>;
-      void _ignorado;
-      const novo = await criar.mutateAsync(resto);
+      const novo = await criar.mutateAsync(dados);
       const codigo = (novo as AtivoResponse).codigo;
       toast.success(`Ativo ${codigo} criado`);
       setPage(1);
@@ -88,11 +83,8 @@ export function AtivosPage() {
     try {
       const resultado = await excluir.mutateAsync(ativoExcluindo.codigo);
       const qtdSubs = resultado?.subAtivosExcluidos ?? 0;
-      const extra =
-        qtdSubs > 0 ? ` e ${qtdSubs} sub-ativo${qtdSubs > 1 ? 's' : ''}` : '';
-      toast.success(
-        `${ativoExcluindo.codigo}${extra} movido${qtdSubs > 0 ? 's' : ''} para a lixeira`,
-      );
+      const extra = qtdSubs > 0 ? ` e ${qtdSubs} sub-ativo${qtdSubs > 1 ? 's' : ''}` : '';
+      toast.success(`${ativoExcluindo.codigo}${extra} movido${qtdSubs > 0 ? 's' : ''} para a lixeira`);
       setAtivoExcluindo(null);
     } catch (err) {
       const msg = err instanceof Error ? err.message : 'Erro ao excluir';
@@ -102,7 +94,6 @@ export function AtivosPage() {
 
   return (
     <div className="space-y-4">
-      {/* Header */}
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h1 className="text-xl font-bold tracking-tight text-text">Ativos</h1>
@@ -122,7 +113,6 @@ export function AtivosPage() {
         </button>
       </div>
 
-      {/* Filtros */}
       <div className="flex flex-wrap items-center gap-2 rounded-lg border border-border bg-card px-3 py-2.5 shadow-sm">
         <div className="flex min-w-[200px] flex-1 items-center gap-2 rounded border border-border bg-subcard px-2.5 py-1.5 focus-within:border-accent focus-within:ring-2 focus-within:ring-accent/20">
           <Search size={14} className="shrink-0 text-text-ter" />
@@ -139,21 +129,20 @@ export function AtivosPage() {
           value={filtroContrato}
           onChange={(e) => setFiltroContrato(e.target.value)}
           className="rounded border border-border bg-subcard px-2.5 py-1.5 text-xs font-medium text-text outline-none focus:border-accent"
+          style={{ colorScheme: 'light dark' }}
         >
           <option value="todos">Todos os contratos</option>
           {CONTRATOS.map((c) => (
-            <option key={c} value={c}>
-              {c}
-            </option>
+            <option key={c} value={c}>{c}</option>
           ))}
         </select>
       </div>
 
-      {/* Tabela + paginação */}
       <div className="overflow-hidden rounded-lg border border-border bg-card shadow-sm">
         <AtivosTable
           ativos={filtrados}
           carregando={isLoading}
+          onVerDetalhes={(a) => setAtivoDetalhes(a.codigo)}
           onEditar={abrirEdicao}
           onExcluir={setAtivoExcluindo}
         />
@@ -172,7 +161,6 @@ export function AtivosPage() {
         )}
       </div>
 
-      {/* Wizard */}
       <AtivoForm
         aberto={wizardAberto}
         modo={ativoEditando ? 'editar' : 'criar'}
@@ -181,7 +169,27 @@ export function AtivosPage() {
         onSalvar={salvar}
       />
 
-      {/* Confirmação de exclusão */}
+<AtivoDetalhesModal
+  ativoCodigo={ativoDetalhes}
+  aberto={!!ativoDetalhes}
+  onFechar={() => setAtivoDetalhes(null)}
+  onEditar={(codigo) => {
+    const ativo = ativos.find((a) => a.codigo === codigo);
+    if (ativo) {
+      setAtivoDetalhes(null);
+      setAtivoEditando(ativo);
+      setWizardAberto(true);
+    }
+  }}
+  onExcluir={(codigo) => {
+    const ativo = ativos.find((a) => a.codigo === codigo);
+    if (ativo) {
+      setAtivoDetalhes(null);
+      setAtivoExcluindo(ativo);
+    }
+  }}
+/>
+
       <ConfirmDialog
         aberto={!!ativoExcluindo}
         titulo={`Excluir ${ativoExcluindo?.codigo ?? ''}?`}

@@ -1,4 +1,4 @@
-import { Pencil, Trash2 } from 'lucide-react';
+import { Eye, Pencil, Trash2 } from 'lucide-react';
 import { CORES_CLASSE, LABELS_CLASSE, type Classe } from '@/lib/classes-config';
 import { cn } from '@/lib/utils';
 import type { AtivoResponse } from '../hooks/useAtivosMutations';
@@ -6,6 +6,7 @@ import type { AtivoResponse } from '../hooks/useAtivosMutations';
 type Props = {
   ativos: AtivoResponse[];
   carregando: boolean;
+  onVerDetalhes: (ativo: AtivoResponse) => void;
   onEditar: (ativo: AtivoResponse) => void;
   onExcluir: (ativo: AtivoResponse) => void;
 };
@@ -26,7 +27,13 @@ function ClassePill({ classe }: { classe: Classe }) {
   );
 }
 
-export function AtivosTable({ ativos, carregando, onEditar, onExcluir }: Props) {
+export function AtivosTable({
+  ativos,
+  carregando,
+  onVerDetalhes,
+  onEditar,
+  onExcluir,
+}: Props) {
   if (carregando && ativos.length === 0) {
     return (
       <div className="rounded-lg border border-border bg-card p-10 text-center text-sm text-text-ter">
@@ -49,27 +56,13 @@ export function AtivosTable({ ativos, carregando, onEditar, onExcluir }: Props) 
         <table className="w-full min-w-[900px] border-collapse text-xs">
           <thead>
             <tr className="border-b border-border bg-subcard">
-              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.06em] text-text-sec">
-                Código
-              </th>
-              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.06em] text-text-sec">
-                Placa
-              </th>
-              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.06em] text-text-sec">
-                Contrato
-              </th>
-              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.06em] text-text-sec">
-                Tipo
-              </th>
-              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.06em] text-text-sec">
-                Classe
-              </th>
-              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.06em] text-text-sec">
-                Disponível
-              </th>
-              <th className="whitespace-nowrap px-3 py-2.5 text-right text-[10px] font-semibold uppercase tracking-[0.06em] text-text-sec">
-                Ações
-              </th>
+              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.06em] text-text-sec">Código</th>
+              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.06em] text-text-sec">Placa</th>
+              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.06em] text-text-sec">Contrato</th>
+              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.06em] text-text-sec">Tipo</th>
+              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.06em] text-text-sec">Classe</th>
+              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.06em] text-text-sec">Disponível</th>
+              <th className="whitespace-nowrap px-3 py-2.5 text-right text-[10px] font-semibold uppercase tracking-[0.06em] text-text-sec">Ações</th>
             </tr>
           </thead>
           <tbody>
@@ -82,16 +75,12 @@ export function AtivosTable({ ativos, carregando, onEditar, onExcluir }: Props) 
                 <td className="px-3 py-2.5 text-text">{a.placa ?? '—'}</td>
                 <td className="px-3 py-2.5 text-text">{a.contrato ?? '—'}</td>
                 <td className="px-3 py-2.5 text-text-sec">{a.tipo ?? '—'}</td>
-                <td className="px-3 py-2.5">
-                  <ClassePill classe={a.classe} />
-                </td>
+                <td className="px-3 py-2.5"><ClassePill classe={a.classe} /></td>
                 <td className="px-3 py-2.5">
                   <span
                     className={cn(
                       'inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold',
-                      a.disponivel
-                        ? 'bg-a/20 text-[#2FA861]'
-                        : 'bg-d/20 text-[#D45555]',
+                      a.disponivel ? 'bg-a/20 text-[#2FA861]' : 'bg-d/20 text-[#D45555]',
                     )}
                   >
                     {a.disponivel ? 'Disponível' : 'Indisponível'}
@@ -99,6 +88,15 @@ export function AtivosTable({ ativos, carregando, onEditar, onExcluir }: Props) 
                 </td>
                 <td className="px-3 py-2.5">
                   <div className="flex items-center justify-end gap-1">
+                    <button
+                      type="button"
+                      onClick={() => onVerDetalhes(a)}
+                      title="Ver detalhes"
+                      aria-label={`Ver detalhes de ${a.codigo}`}
+                      className="flex h-7 w-7 items-center justify-center rounded text-text-sec transition hover:bg-accent/10 hover:text-accent"
+                    >
+                      <Eye size={14} />
+                    </button>
                     <button
                       type="button"
                       onClick={() => onEditar(a)}

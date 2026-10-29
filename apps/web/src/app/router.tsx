@@ -4,41 +4,23 @@ import { DashboardPage } from '@/features/dashboard/pages/DashboardPage';
 import { AtivosPage } from '@/features/ativos/pages/AtivosPage';
 import { SubAtivosPage } from '@/features/sub-ativos/pages/SubAtivosPage';
 import { PneusPage } from '@/features/pneus/pages/PneusPage';
-import { PlaceholderPage } from '@/pages/PlaceholderPage';
+import { EventosPage } from '@/features/eventos/pages/EventosPage';
+import { ImportarPage } from '@/features/imports/pages/ImportarPage';
+import { LixeiraPage } from '@/features/lixeira/pages/LixeiraPage';
+import { ConfiguracoesPage } from '@/features/configuracoes/pages/ConfiguracoesPage';
 
 const router = createBrowserRouter([
   {
     path: '/',
-    element: (
-      <AppShell>
-        <DashboardPage />
-      </AppShell>
-    ),
+    element: <AppShell><DashboardPage /></AppShell>,
   },
-  {
-    path: '/ativos',
-    element: <AppShell><AtivosPage /></AppShell>,
-  },
-  {
-    path: '/sub-ativos',
-    element: <AppShell><SubAtivosPage /></AppShell>,
-  },
-  {
-    path: '/pneus',
-    element: <AppShell><PneusPage /></AppShell>,
-  },
-  {
-    path: '/eventos',
-    element: <AppShell><PlaceholderPage titulo="Eventos" /></AppShell>,
-  },
-  {
-    path: '/lixeira',
-    element: <AppShell><PlaceholderPage titulo="Lixeira" /></AppShell>,
-  },
-  {
-    path: '/importar',
-    element: <AppShell><PlaceholderPage titulo="Importar" /></AppShell>,
-  },
+  { path: '/ativos', element: <AppShell><AtivosPage /></AppShell> },
+  { path: '/sub-ativos', element: <AppShell><SubAtivosPage /></AppShell> },
+  { path: '/pneus', element: <AppShell><PneusPage /></AppShell> },
+  { path: '/eventos', element: <AppShell><EventosPage /></AppShell> },
+  { path: '/importar', element: <AppShell><ImportarPage /></AppShell> },
+  { path: '/lixeira', element: <AppShell><LixeiraPage /></AppShell> },
+  { path: '/configuracoes', element: <AppShell><ConfiguracoesPage /></AppShell> },
 ]);
 
 export function Router() {
