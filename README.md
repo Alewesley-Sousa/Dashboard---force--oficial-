@@ -1,0 +1,68 @@
+# FORCE Dashboard
+
+Dashboard de gestão de frota (ativos, sub-ativos, pneus e eventos) com importação de planilhas.
+
+Monorepo com **pnpm + Turborepo**:
+
+| Pacote | Caminho | Função |
+|---|---|---|
+| `@force/api` | `apps/api` | API REST (Hono) |
+| `@force/web` | `apps/web` | Frontend (React + Vite + Tailwind) |
+| `@force/db` | `packages/db` | Schema, migrations e conexão SQLite (Drizzle) |
+| `@force/shared` | `packages/shared` | Regras de domínio e schemas Zod usados por API e web |
+
+## Requisitos
+
+- Node.js 20 ou superior
+- pnpm (a versão exata está em `packageManager` no `package.json`)
+
+## Primeira execução
+
+```bash
+pnpm install
+pnpm db:migrate   # cria data/force.sqlite com as tabelas
+pnpm db:seed      # cadastra os contratos iniciais
+pnpm dev          # sobe API e web juntos
+```
+
+- Web: http://localhost:5173
+- API: http://localhost:3001 (teste com `GET /health`)
+
+Ativos, sub-ativos, pneus e eventos entram pela tela **Importar** (planilha `.xlsx` ou `.csv`) ou pelos formulários.
+
+## Comandos
+
+| Comando | O que faz |
+|---|---|
+| `pnpm dev` | API e web em modo desenvolvimento |
+| `pnpm build` | Build de todos os pacotes |
+| `pnpm typecheck` | Checagem de tipos em todos os pacotes |
+| `pnpm test` | Testes (hoje: regras de domínio e schemas de `@force/shared`) |
+| `pnpm lint` | Lint (hoje só o `web` tem configuração) |
+| `pnpm db:generate` | Gera uma migration a partir de `packages/db/src/schema.ts` |
+| `pnpm db:migrate` | Aplica as migrations no banco |
+| `pnpm db:seed` | Popula os contratos iniciais |
+| `pnpm db:studio` | Abre o Drizzle Studio para inspecionar o banco |
+
+## Variáveis de ambiente
+
+| Variável | Padrão | Uso |
+|---|---|---|
+| `PORT` | `3001` | Porta da API |
+| `DATABASE_PATH` | `<repo>/data/force.sqlite` | Arquivo SQLite (API, seed e CLI do Drizzle) |
+| `VITE_API_URL` | `http://localhost:3001` em dev (`apps/web/.env.development`) | URL da API no frontend. **Obrigatória no build de produção**: o cliente chama a API direto, sem o proxy do Vite |
+
+O projeto não carrega arquivos `.env` sozinho: defina as variáveis no terminal, ou use `node --env-file`.
+
+## Backup
+
+Todo o dado está em um único arquivo SQLite. Para copiar, pare a API e copie `data/force.sqlite` (e os arquivos `-wal` e `-shm`, se existirem). O banco **não** é versionado no git.
+
+## Estrutura da API
+
+Cada recurso fica em `apps/api/src/modules/<recurso>/`, com `<recurso>.routes.ts` (HTTP) e `<recurso>.service.ts` (regras e queries). Erros de negócio usam `AppError` (`apps/api/src/shared/errors.ts`).
+
+## Documentação
+
+- `arquitetura.md` — fluxo de dados e receitas operacionais (parcialmente desatualizado, veja o aviso no topo).
+- `documentação.md` — planejamento e roadmap originais (rascunho).

@@ -27,8 +27,6 @@
 import { db } from './client.js';
 import { contratos } from './schema.js';
 
-// ... (código idêntico ao atual)
-
 /**
  * Seed mínimo: só popula a tabela `contratos`.
  *

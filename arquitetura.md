@@ -5,6 +5,13 @@
 > **Público:** desenvolvedores que vão manter/evoluir o sistema.
 > **Status atual:** Fase 0 concluída (base + hello world). Fase 1 em andamento (seed + leitura de assets).
 
+> ⚠️ **Este documento está parcialmente desatualizado.** O código atual difere do que está descrito abaixo:
+> - Não existem `apps/api/src/routes/` nem `packages/db/src/repositories/`. Cada recurso fica em `apps/api/src/modules/<recurso>/` com `<recurso>.routes.ts` e `<recurso>.service.ts`, e o service faz as queries direto com `db` (importando `drizzle-orm`).
+> - `@force/db` exporta só `schema` e `client`. O caminho do banco vem de `DATABASE_PATH` (padrão `<repo>/data/force.sqlite`).
+> - O projeto está além da Fase 1: já há CRUD de ativos, sub-ativos, pneus e eventos, importação de planilha, lixeira e dashboard.
+> - As "Regras de ouro" 2 e 4 (queries só em `packages/db`, barrel de `repositories/`) não refletem a prática atual.
+> - O README da raiz tem o passo a passo atual de instalação e execução.
+
 ---
 
 ## Sumário
