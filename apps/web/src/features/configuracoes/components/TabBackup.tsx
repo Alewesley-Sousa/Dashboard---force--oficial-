@@ -20,6 +20,8 @@ import {
 import { toast } from 'sonner';
 import { useQuery } from '@tanstack/react-query';
 import { ConfigCard } from './ConfigCard';
+import { BackupsCard } from './BackupsCard';
+import { useBackups } from '../hooks/useBackups';
 import { apiFetch } from '@/lib/api/client';
 import { cn } from '@/lib/utils';
 
@@ -111,6 +113,8 @@ export function TabBackup() {
     pneus: 0,
     eventos: 0,
   };
+
+  const bancoQ = useBackups();
 
   const total = c.ativos + c.sub_ativos + c.pneus + c.eventos;
 
@@ -353,6 +357,9 @@ export function TabBackup() {
         </div>
       </ConfigCard>
 
+      {/* BACKUPS */}
+      <BackupsCard />
+
       {/* INTEGRIDADE */}
       <ConfigCard
         icone={HardDrive}
@@ -387,7 +394,7 @@ export function TabBackup() {
                 Localização
               </span>
               <span className="block font-mono text-[9px] text-text">
-                db/force.sqlite
+                {bancoQ.data?.banco.arquivo ?? '—'}
               </span>
             </div>
             <div className="rounded border border-border-sub bg-subcard px-2 py-1.5">

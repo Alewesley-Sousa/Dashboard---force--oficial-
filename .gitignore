@@ -7,3 +7,5 @@ data/*.sqlite-*
 .env.local
 *.log
 *.tsbuildinfo
+
+data/backups/

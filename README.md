@@ -50,6 +50,9 @@ Ativos, sub-ativos, pneus e eventos entram pela tela **Importar** (planilha `.xl
 |---|---|---|
 | `PORT` | `3001` | Porta da API |
 | `CORS_ORIGINS` | `http://localhost:5173,http://127.0.0.1:5173` | Origens do frontend autorizadas pela API (lista separada por vírgula) |
+| `BACKUP_DIR` | `<pasta do banco>/backups` | Onde ficam os backups |
+| `BACKUP_INTERVALO_HORAS` | `24` | Intervalo do backup automático (`0` desliga) |
+| `BACKUP_MANTER` | `14` | Quantos backups automáticos manter |
 | `DATABASE_PATH` | `<repo>/data/force.sqlite` | Arquivo SQLite (API, seed e CLI do Drizzle) |
 | `VITE_API_URL` | `http://localhost:3001` em dev (`apps/web/.env.development`) | URL da API no frontend. **Obrigatória no build de produção**: o cliente chama a API direto, sem o proxy do Vite |
 
@@ -58,6 +61,8 @@ O projeto não carrega arquivos `.env` sozinho: defina as variáveis no terminal
 ## Backup
 
 Todo o dado está em um único arquivo SQLite. Para copiar, pare a API e copie `data/force.sqlite` (e os arquivos `-wal` e `-shm`, se existirem). O banco **não** é versionado no git.
+
+**Backup automático:** a API cria uma cópia do banco a cada `BACKUP_INTERVALO_HORAS` (a primeira logo após iniciar) em `data/backups/`, sem precisar parar nada. Em Configurações → Backup dá para ver a lista, baixar e fazer um backup na hora. Backups manuais nunca são apagados sozinhos. Para restaurar: pare a API e substitua `data/force.sqlite` pelo backup (apague os `-wal`/`-shm`). Guarde também uma cópia fora do computador (pen drive, nuvem).
 
 ## Estrutura da API
 
