@@ -12,6 +12,7 @@ import {
   renderizarMensagem,
   variaveisDe,
   campoDe,
+  linhaSoComCodigo,
   type RegraAlerta,
 } from '../index.js';
 
@@ -156,3 +157,10 @@ test('mensagens: campos relacionados e entidade contrato existem', () => {
   assert.ok(variaveisDe('evento').some((v) => v.chave === 'item'));
 });
 
+
+test('importação: linha só com ID é detectada', () => {
+  assert.equal(linhaSoComCodigo({ codigo: 'P-001', marca: '', medida: '  ', dot: '-' }), true);
+  assert.equal(linhaSoComCodigo({ codigo: 'P-001' }), true);
+  assert.equal(linhaSoComCodigo({ codigo: 'P-001', marca: 'Pirelli' }), false);
+  assert.equal(linhaSoComCodigo({ codigo: '', marca: '' }), false);
+});

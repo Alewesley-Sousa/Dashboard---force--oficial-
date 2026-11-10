@@ -10,6 +10,7 @@ import {
   EventoImportSchema,
   derivarTipoPosse,
   normalizarLinha,
+  linhaSoComCodigo,
 } from '@force/shared';
 import { ZodError } from 'zod';
 import type { LinhaCrua } from './leitor-planilha.js';
@@ -74,6 +75,11 @@ export function importarAtivosDeLinhas(linhas: LinhaCrua[]): ResumoImport {
     const linha = linhas[i];
     const norm = normalizarLinha(linha, 'ativo');
 
+    if (linhaSoComCodigo(norm)) {
+      resumo.ignorados++;
+      continue;
+    }
+
     const codigo = ((norm as Record<string, unknown>).codigo ?? '').toString().trim();
     if (!codigo) continue;
 
@@ -137,6 +143,11 @@ export function importarSubAtivosDeLinhas(linhas: LinhaCrua[]): ResumoImport {
     const linha = linhas[i];
     const norm = normalizarLinha(linha, 'sub_ativo');
 
+    if (linhaSoComCodigo(norm)) {
+      resumo.ignorados++;
+      continue;
+    }
+
     const codigo = ((norm as Record<string, unknown>).codigo ?? '').toString().trim();
     const ativoPai = ((norm as Record<string, unknown>).ativo_pai ?? '').toString().trim();
 
@@ -196,6 +207,11 @@ export function importarPneusDeLinhas(linhas: LinhaCrua[]): ResumoImport {
   for (let i = 0; i < linhas.length; i++) {
     const linha = linhas[i];
     const norm = normalizarLinha(linha, 'pneu');
+
+    if (linhaSoComCodigo(norm)) {
+      resumo.ignorados++;
+      continue;
+    }
 
     const codigo = ((norm as Record<string, unknown>).codigo ?? '').toString().trim();
     if (!codigo) continue;

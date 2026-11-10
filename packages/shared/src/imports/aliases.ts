@@ -126,3 +126,16 @@ export function normalizarLinha(
 
   return out;
 }
+/**
+ * Linha "só com ID": tem o código preenchido e todo o resto vazio (ou "-").
+ * As planilhas trazem vários IDs pré-preenchidos para uso futuro; essas
+ * linhas não devem virar cadastro.
+ */
+export function linhaSoComCodigo(normalizada: Record<string, unknown>): boolean {
+  const vazio = (v: unknown) => {
+    const t = v === null || v === undefined ? '' : String(v).trim();
+    return t === '' || t === '-';
+  };
+  if (vazio(normalizada.codigo)) return false;
+  return Object.entries(normalizada).every(([chave, valor]) => chave === 'codigo' || vazio(valor));
+}
