@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
   Bell,
   Keyboard,
@@ -115,12 +116,8 @@ function ToggleLinha({
 const ATALHOS = [
   { teclas: ['/'], descricao: 'Focar na busca' },
   { teclas: ['ESC'], descricao: 'Fechar modal / sair do foco' },
-  { teclas: ['Ctrl', 'K'], descricao: 'Command palette (planejado)' },
-  { teclas: ['Ctrl', 'N'], descricao: 'Novo registro (contexto da página)' },
-  { teclas: ['Ctrl', 'S'], descricao: 'Salvar formulário aberto' },
-  { teclas: ['↑', '↓'], descricao: 'Navegar em listas' },
-  { teclas: ['Enter'], descricao: 'Confirmar / abrir detalhes' },
-  { teclas: ['?'], descricao: 'Mostrar esta ajuda' },
+  { teclas: ['↑', '↓'], descricao: 'Navegar nos resultados da busca' },
+  { teclas: ['Enter'], descricao: 'Abrir o resultado selecionado' },
 ];
 
 function Kbd({ children }: { children: React.ReactNode }) {
@@ -136,13 +133,7 @@ function Kbd({ children }: { children: React.ReactNode }) {
    ============================================================ */
 
 function AcoesRapidas() {
-  function acao(titulo: string, url?: string) {
-    if (url) {
-      window.location.href = url;
-      return;
-    }
-    toast.info(`${titulo} — em breve`);
-  }
+  const navigate = useNavigate();
 
   const acoes = [
     {
@@ -179,7 +170,7 @@ function AcoesRapidas() {
           <button
             key={a.titulo}
             type="button"
-            onClick={() => acao(a.titulo, a.url)}
+            onClick={() => navigate(a.url)}
             className="group flex flex-col items-start gap-1.5 rounded-lg border border-border bg-card p-2.5 text-left transition-all hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-sm"
           >
             <div className="flex h-7 w-7 items-center justify-center rounded-md bg-accent/10 text-accent transition group-hover:bg-accent group-hover:text-white">

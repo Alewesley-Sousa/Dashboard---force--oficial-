@@ -6,6 +6,7 @@ import subAtivosRoutes from './modules/sub-ativos/sub-ativos.routes.js';
 import pneusRoutes from './modules/pneus/pneus.routes.js';
 import eventosRoutes from './modules/eventos/eventos.routes.js';
 import dashboardRoutes from './modules/dashboard/dashboard.routes.js';
+import contratosRoutes from './modules/contratos/contratos.routes.js';
 
 const app = new OpenAPIHono();
 
@@ -21,5 +22,6 @@ app.route('/sub-ativos', subAtivosRoutes);
 app.route('/pneus', pneusRoutes);
 app.route('/eventos', eventosRoutes);
 app.route('/dashboard', dashboardRoutes);
+app.route('/contratos', contratosRoutes);
 
 export default app;

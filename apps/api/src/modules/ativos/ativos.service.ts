@@ -125,6 +125,15 @@ export function obterOpcoes() {
     .filter(notEmpty)
     .sort();
 
+  const marcasList = db
+    .selectDistinct({ v: ativos.marca })
+    .from(ativos)
+    .where(and(isNull(ativos.excluido_em), isNotNull(ativos.marca)))
+    .all()
+    .map((r) => r.v)
+    .filter(notEmpty)
+    .sort();
+
   const statusList = db
     .selectDistinct({ v: ativos.status })
     .from(ativos)
@@ -134,7 +143,7 @@ export function obterOpcoes() {
     .filter(notEmpty)
     .sort();
 
-  return { contratos: contratosList, tipos: tiposList, status: statusList };
+  return { contratos: contratosList, tipos: tiposList, marcas: marcasList, status: statusList };
 }
 
 /* ============================================================

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import {
   Settings,
   Layers,
@@ -67,7 +68,9 @@ const ABAS: Array<{
 ];
 
 export function ConfiguracoesPage() {
-  const [abaAtiva, setAbaAtiva] = useState<Aba>('geral');
+  const [params] = useSearchParams();
+  const abaDaUrl = ABAS.find((a) => a.id === params.get('aba'))?.id;
+  const [abaAtiva, setAbaAtiva] = useState<Aba>(abaDaUrl ?? 'geral');
 
   return (
     <div className="space-y-4">
