@@ -46,7 +46,7 @@ export const DATABASE_PATH = process.env.DATABASE_PATH
 mkdirSync(path.dirname(DATABASE_PATH), { recursive: true });
 
 /** Conexão bruta (usada p/ backup online via `sqlite.backup()`). */
-export const sqlite = new Database(DATABASE_PATH);
+export const sqlite: Database.Database = new Database(DATABASE_PATH);
 sqlite.pragma('journal_mode = WAL');
 sqlite.pragma('foreign_keys = ON');
 
