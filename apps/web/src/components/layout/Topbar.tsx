@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import {
   Search,
   Moon,
@@ -256,9 +256,12 @@ export function Topbar() {
     }
   }
 
+  const emPainel = useLocation().pathname === '/';
+
   return (
     <header className="flex flex-wrap items-center justify-between gap-4 py-1">
-      {/* Saudação */}
+      {/* Saudação: só no Painel; nas demais telas o título da página já situa o usuário */}
+      {emPainel ? (
       <div className="min-w-0">
         <h1 className="mb-px text-[17px] font-bold tracking-tight text-text">
           Olá, Gestor!
@@ -267,6 +270,9 @@ export function Topbar() {
           Acompanhe a condição dos seus ativos por contrato
         </p>
       </div>
+      ) : (
+        <div aria-hidden />
+      )}
 
       {/* Ações */}
       <div className="flex items-center gap-2">

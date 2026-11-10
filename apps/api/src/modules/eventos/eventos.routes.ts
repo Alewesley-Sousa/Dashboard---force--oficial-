@@ -1,5 +1,6 @@
 import { Hono } from 'hono';
 import * as service from './eventos.service.js';
+import { comCodigos } from './eventos.service.js';
 import { EventoCreateSchema, EventoUpdateSchema } from '@force/shared';
 import { notFound, badRequest } from '../../shared/errors.js';
 
@@ -22,7 +23,7 @@ r.get('/:idOuCodigo', (c) => {
     c.req.query('incluirExcluido') === 'true',
   );
   if (!item) throw notFound(`Evento "${c.req.param('idOuCodigo')}" não encontrado`);
-  return c.json(item);
+  return c.json(comCodigos([item])[0]);
 });
 
 r.post('/', async (c) => {

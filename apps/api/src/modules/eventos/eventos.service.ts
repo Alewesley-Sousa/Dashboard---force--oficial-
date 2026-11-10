@@ -6,6 +6,19 @@ import { conflito, notFound, badRequest } from '../../shared/errors.js';
 
 /* ---------- LEITURA ---------- */
 
+type EventoRow = typeof eventos.$inferSelect;
+
+/** Acrescenta os códigos do ativo/sub-ativo alvo (a tela exibe o código, não o id). */
+export function comCodigos<T extends EventoRow>(rows: T[]) {
+  const codAtivos = new Map(db.select({ id: ativos.id, codigo: ativos.codigo }).from(ativos).all().map((a) => [a.id, a.codigo]));
+  const codSubs = new Map(db.select({ id: subAtivos.id, codigo: subAtivos.codigo }).from(subAtivos).all().map((s) => [s.id, s.codigo]));
+  return rows.map((e) => ({
+    ...e,
+    ativo_codigo: e.ativo_id != null ? (codAtivos.get(e.ativo_id) ?? null) : null,
+    sub_ativo_codigo: e.sub_ativo_id != null ? (codSubs.get(e.sub_ativo_id) ?? null) : null,
+  }));
+}
+
 export function listar(q: {
   ativo?: string;
   sub_ativo?: string;
@@ -38,7 +51,7 @@ export function listar(q: {
   }
 
   const where = conditions.length ? and(...conditions) : undefined;
-  const items = db.select().from(eventos).where(where).all();
+  const items = comCodigos(db.select().from(eventos).where(where).all());
   return { items, total: items.length };
 }
 

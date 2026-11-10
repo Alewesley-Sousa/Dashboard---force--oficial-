@@ -103,8 +103,8 @@ export function LixeiraTabs({ tipo, onChange, contagens }: Props) {
       <div className="flex items-center gap-1.5 text-[10.5px] text-text-ter">
         <Trash2 size={10} />
         <span>
-          <strong className="text-text">{total}</strong> item
-          {total !== 1 ? 's' : ''} na lixeira
+          <strong className="text-text">{total}</strong>{' '}
+          {total === 1 ? 'item' : 'itens'} na lixeira
         </span>
       </div>
     </div>
