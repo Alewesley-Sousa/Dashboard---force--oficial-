@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   Server, Activity, CheckCircle2, XCircle, Loader2, RefreshCw,
   Clock, Zap, AlertTriangle, ExternalLink, Plug, Wifi, Database,
@@ -31,6 +31,15 @@ export function TabApi() {
   const [testando, setTestando] = useState(false);
   const [logs, setLogs] = useState<LogEntry[]>([]);
   const [view, setView] = useState<'main' | 'docs'>('main');
+  // Painel que já saiu de cena: depois do slide ele deixa de ocupar altura
+  // (senão o painel visível esticava até a altura do outro, como a lista de 60 rotas).
+  const [oculto, setOculto] = useState<'main' | 'docs' | null>('docs');
+
+  useEffect(() => {
+    setOculto(null); // durante o slide os dois aparecem
+    const t = setTimeout(() => setOculto(view === 'docs' ? 'main' : 'docs'), 320);
+    return () => clearTimeout(t);
+  }, [view]);
 
   const healthQ = useQuery({
     queryKey: ['api-health'],
@@ -76,11 +85,17 @@ export function TabApi() {
     // Container com overflow-hidden para o slide
     <div className="overflow-hidden">
       <div
-        className="flex w-[200%] transition-transform duration-300 ease-out"
+        className="flex w-[200%] items-start transition-transform duration-300 ease-out"
         style={{ transform: view === 'docs' ? 'translateX(-50%)' : 'translateX(0)' }}
       >
         {/* ───────── PAINEL 1: conteúdo atual ───────── */}
-        <div className="w-1/2 shrink-0 grid grid-cols-1 gap-3 pr-3 lg:grid-cols-2">
+        <div
+          className={cn(
+            'w-1/2 shrink-0 grid grid-cols-1 gap-3 pr-3 lg:grid-cols-2',
+            oculto === 'main' && 'h-0 overflow-hidden',
+          )}
+          inert={oculto === 'main'}
+        >
           {/* STATUS */}
           <ConfigCard
             icone={Server}
@@ -299,7 +314,7 @@ export function TabApi() {
         </div>
 
         {/* ───────── PAINEL 2: documentação ───────── */}
-        <div className="w-1/2 shrink-0">
+        <div className={cn('w-1/2 shrink-0', oculto === 'docs' && 'h-0 overflow-hidden')} inert={oculto === 'docs'}>
           <ApiDocs onVoltar={() => setView('main')} />
         </div>
       </div>
