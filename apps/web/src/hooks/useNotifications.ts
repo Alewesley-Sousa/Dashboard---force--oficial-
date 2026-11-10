@@ -37,6 +37,7 @@ type AlertaPersonalizado = {
   plural: string;
   total: number;
   amostra: string[];
+  mensagens: string[];
 };
 
 type NotificacoesResponse = {
@@ -322,15 +323,15 @@ const q = useQuery({
     d.personalizados.forEach((a) => {
       const tipo: TipoNotificacao =
         a.severidade === 'critico' ? 'alerta' : a.severidade === 'atencao' ? 'aviso' : 'info';
-      const exemplos = a.amostra.join(', ');
+      const mostradas = a.mensagens.slice(0, 3);
       lista.push({
         id: `alerta-${a.id}:${a.total}`,
         tipo,
         titulo: `${a.total} ${a.plural} — ${a.nome}`,
-        descricao: `Alerta personalizado. Ex.: ${exemplos}${a.total > a.amostra.length ? '…' : ''}`,
+        descricao: `${mostradas.join(' · ')}${a.total > mostradas.length ? ' …' : ''}`,
         tempo: 'agora',
         lida: false,
-        acao: { label: `Ver ${a.plural}`, href: a.href },
+        acao: { label: 'Abrir central de alertas', href: '/alertas' },
       });
     });
 

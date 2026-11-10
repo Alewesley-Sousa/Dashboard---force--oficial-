@@ -10,7 +10,7 @@
  * mesmo catálogo para montar os formulários.
  */
 
-export type Entidade = 'pneu' | 'ativo' | 'sub_ativo' | 'evento';
+export type Entidade = 'pneu' | 'ativo' | 'sub_ativo' | 'evento' | 'contrato';
 export type TipoCampo = 'numero' | 'texto' | 'booleano' | 'enum';
 export type Severidade = 'info' | 'atencao' | 'critico';
 export type Combinador = 'todas' | 'qualquer';
@@ -24,6 +24,8 @@ export type CampoDef = {
   tipo: TipoCampo;
   unidade?: string;
   dica?: string;
+  /** Agrupa o campo no seletor: "Do veículo", "Pneus do veículo"… Sem grupo = do próprio item. */
+  grupo?: string;
   opcoes?: Array<{ valor: string; label: string }>;
 };
 
@@ -60,6 +62,10 @@ export const ENTIDADES: Record<Entidade, EntidadeDef> = {
       { chave: 'idade_dot_anos', label: 'Idade pelo DOT', tipo: 'numero', unidade: 'anos' },
       { chave: 'dias_instalado', label: 'Tempo desde a instalação', tipo: 'numero', unidade: 'dias' },
       { chave: 'km_instalacao', label: 'Km na instalação', tipo: 'numero', unidade: 'km' },
+      { chave: 'ativo_classe', label: 'Classe do veículo', tipo: 'enum', grupo: 'Do veículo', opcoes: [...CLASSES_OPCOES, { valor: 'ND', label: 'N/D' }] },
+      { chave: 'ativo_disponivel', label: 'Veículo disponível', tipo: 'booleano', grupo: 'Do veículo' },
+      { chave: 'ativo_contrato', label: 'Contrato do veículo', tipo: 'texto', grupo: 'Do veículo' },
+      { chave: 'ativo_tipo', label: 'Tipo do veículo', tipo: 'texto', grupo: 'Do veículo' },
     ],
   },
   ativo: {
@@ -88,8 +94,16 @@ export const ENTIDADES: Record<Entidade, EntidadeDef> = {
       { chave: 'disponivel', label: 'Disponível', tipo: 'booleano' },
       { chave: 'pendencias', label: 'Pendências abertas', tipo: 'numero' },
       { chave: 'sem_checklist', label: 'Sem link de checklist', tipo: 'booleano' },
-      { chave: 'eventos_abertos', label: 'Eventos em aberto', tipo: 'numero' },
       { chave: 'dias_sem_atualizacao', label: 'Sem atualização há', tipo: 'numero', unidade: 'dias' },
+      { chave: 'pneus', label: 'Quantidade de pneus', tipo: 'numero', grupo: 'Pneus do veículo' },
+      { chave: 'pneus_criticos', label: 'Pneus com sulco crítico', tipo: 'numero', grupo: 'Pneus do veículo', dica: 'Usa o limite de Configurações → Regras' },
+      { chave: 'pneus_atencao', label: 'Pneus com sulco em atenção', tipo: 'numero', grupo: 'Pneus do veículo' },
+      { chave: 'pneus_dot_vencido', label: 'Pneus com DOT vencido', tipo: 'numero', grupo: 'Pneus do veículo' },
+      { chave: 'menor_sulco_mm', label: 'Menor sulco entre os pneus', tipo: 'numero', unidade: 'mm', grupo: 'Pneus do veículo' },
+      { chave: 'sub_ativos', label: 'Quantidade de sub-ativos', tipo: 'numero', grupo: 'Sub-ativos' },
+      { chave: 'eventos_abertos', label: 'Eventos em aberto', tipo: 'numero', grupo: 'Eventos' },
+      { chave: 'eventos_atrasados', label: 'Eventos com prazo vencido', tipo: 'numero', grupo: 'Eventos' },
+      { chave: 'dias_proximo_prazo', label: 'Dias até o prazo mais próximo', tipo: 'numero', unidade: 'dias', grupo: 'Eventos', dica: 'Negativo = já venceu' },
     ],
   },
   sub_ativo: {
@@ -109,6 +123,11 @@ export const ENTIDADES: Record<Entidade, EntidadeDef> = {
       },
       { chave: 'disponivel', label: 'Disponível', tipo: 'booleano' },
       { chave: 'dias_sem_atualizacao', label: 'Sem atualização há', tipo: 'numero', unidade: 'dias' },
+      { chave: 'ativo_pai_classe', label: 'Classe do ativo pai', tipo: 'enum', grupo: 'Do ativo pai', opcoes: [...CLASSES_OPCOES, { valor: 'ND', label: 'N/D' }] },
+      { chave: 'ativo_pai_disponivel', label: 'Ativo pai disponível', tipo: 'booleano', grupo: 'Do ativo pai' },
+      { chave: 'ativo_pai_contrato', label: 'Contrato do ativo pai', tipo: 'texto', grupo: 'Do ativo pai' },
+      { chave: 'eventos_abertos', label: 'Eventos em aberto', tipo: 'numero', grupo: 'Eventos' },
+      { chave: 'eventos_atrasados', label: 'Eventos com prazo vencido', tipo: 'numero', grupo: 'Eventos' },
     ],
   },
   evento: {
@@ -132,6 +151,27 @@ export const ENTIDADES: Record<Entidade, EntidadeDef> = {
         dica: 'Negativo = atrasado. Só conta eventos em aberto com prazo',
       },
       { chave: 'atrasado', label: 'Prazo vencido', tipo: 'booleano' },
+      { chave: 'ativo', label: 'Ativo (código)', tipo: 'texto', grupo: 'Do alvo' },
+      { chave: 'sub_ativo', label: 'Sub-ativo (código)', tipo: 'texto', grupo: 'Do alvo' },
+      { chave: 'alvo_classe', label: 'Classe do ativo', tipo: 'enum', grupo: 'Do alvo', opcoes: [...CLASSES_OPCOES, { valor: 'ND', label: 'N/D' }], dica: 'Do ativo do evento (ou do ativo pai, se o alvo for sub-ativo)' },
+      { chave: 'alvo_contrato', label: 'Contrato do ativo', tipo: 'texto', grupo: 'Do alvo' },
+      { chave: 'alvo_disponivel', label: 'Ativo disponível', tipo: 'booleano', grupo: 'Do alvo' },
+    ],
+  },
+  contrato: {
+    label: 'Contrato',
+    plural: 'contratos',
+    href: '/ativos',
+    campos: [
+      { chave: 'sigla', label: 'Sigla', tipo: 'texto' },
+      { chave: 'nome', label: 'Nome', tipo: 'texto' },
+      { chave: 'total_ativos', label: 'Quantidade de ativos', tipo: 'numero' },
+      { chave: 'ativos_indisponiveis', label: 'Ativos indisponíveis (qtd.)', tipo: 'numero' },
+      { chave: 'pct_indisponiveis', label: 'Ativos indisponíveis (%)', tipo: 'numero', unidade: '%', dica: 'Percentual do total de ativos do contrato' },
+      { chave: 'ativos_classe_d', label: 'Ativos na classe D', tipo: 'numero' },
+      { chave: 'pneus_criticos', label: 'Pneus com sulco crítico', tipo: 'numero', grupo: 'Pneus' },
+      { chave: 'eventos_abertos', label: 'Eventos em aberto', tipo: 'numero', grupo: 'Eventos' },
+      { chave: 'eventos_atrasados', label: 'Eventos com prazo vencido', tipo: 'numero', grupo: 'Eventos' },
     ],
   },
 };
@@ -177,12 +217,51 @@ export type RegraAlerta = {
   severidade: Severidade;
   combinador: Combinador;
   condicoes: Condicao[];
+  /** Modelo da mensagem, com variáveis `{campo}`. Vazio = mensagem padrão. */
+  mensagem?: string | null;
 };
 
 /** Linha já com os campos calculados (ex.: `sulco_mm`). */
 export type Registro = Record<string, Valor | undefined>;
 
 export const MAX_CONDICOES = 10;
+export const MAX_MENSAGEM = 200;
+
+/** Variáveis disponíveis numa mensagem: `{item}` (identificação) + todos os campos da entidade. */
+export function variaveisDe(entidade: Entidade): { chave: string; label: string }[] {
+  return [
+    { chave: 'item', label: 'Identificação do item' },
+    ...ENTIDADES[entidade].campos.map((c) => ({ chave: c.chave, label: c.label })),
+  ];
+}
+
+function formatarValor(campo: CampoDef | undefined, v: Valor | undefined): string {
+  if (v === null || v === undefined || (typeof v === 'string' && v.trim() === '')) return '—';
+  if (typeof v === 'boolean') return v ? 'sim' : 'não';
+  if (typeof v === 'number') {
+    const n = Number.isInteger(v) ? String(v) : String(Math.round(v * 100) / 100).replace('.', ',');
+    return campo?.unidade ? `${n} ${campo.unidade}` : n;
+  }
+  if (campo?.tipo === 'enum') return campo.opcoes?.find((o) => o.valor === v)?.label ?? v;
+  return v;
+}
+
+const RE_VARIAVEL = /\{([a-z0-9_]+)\}/gi;
+
+/** Troca `{campo}` pelo valor do registro. Variável desconhecida fica como escrita. */
+export function renderizarMensagem(entidade: Entidade, modelo: string, registro: Registro): string {
+  return modelo.replace(RE_VARIAVEL, (trecho, chave: string) => {
+    if (chave === 'item') return formatarValor(undefined, registro.item);
+    const campo = campoDe(entidade, chave);
+    return campo ? formatarValor(campo, registro[chave]) : trecho;
+  }).trim();
+}
+
+/** Mensagem padrão quando o alerta não tem modelo próprio. */
+export function mensagemPadrao(entidade: Entidade, nome: string, registro: Registro): string {
+  const item = formatarValor(undefined, registro.item);
+  return `${nome}: ${ENTIDADES[entidade].label} ${item}`;
+}
 
 export function campoDe(entidade: Entidade, chave: string): CampoDef | undefined {
   return ENTIDADES[entidade].campos.find((c) => c.chave === chave);
@@ -321,6 +400,17 @@ export function validarRegra(entrada: unknown): ResultadoValidacao {
     });
   }
 
+  let mensagem: string | null = null;
+  if (typeof e.mensagem === 'string' && e.mensagem.trim()) {
+    mensagem = e.mensagem.trim();
+    if (mensagem.length > MAX_MENSAGEM) erros.push(`A mensagem pode ter no máximo ${MAX_MENSAGEM} caracteres`);
+    else if (ENTIDADES_VALIDAS.includes(entidade)) {
+      const validas = new Set(variaveisDe(entidade).map((v) => v.chave));
+      const desconhecidas = [...mensagem.matchAll(RE_VARIAVEL)].map((m) => m[1]!).filter((k) => !validas.has(k));
+      if (desconhecidas.length) erros.push(`Variável desconhecida: {${[...new Set(desconhecidas)].join('}, {')}}`);
+    }
+  }
+
   if (erros.length) return { ok: false, erros };
-  return { ok: true, regra: { nome, entidade, severidade, combinador, condicoes } };
+  return { ok: true, regra: { nome, entidade, severidade, combinador, condicoes, mensagem } };
 }

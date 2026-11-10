@@ -2,11 +2,11 @@
 import { Hono } from 'hono';
 import { and, isNull, isNotNull, eq, lt, sql } from 'drizzle-orm';
 import { db } from '@force/db';
-import { eventoEncerrado, idadeDotEmAnos, ENTIDADES, type Entidade } from '@force/shared';
+import { eventoEncerrado, idadeDotEmAnos, ENTIDADES } from '@force/shared';
 import { ativos, eventos, pneus, subAtivos } from '@force/db/schema';
 import { criarRelogio, paraISO } from '../../shared/relogio.js';
 import { obterConfig } from '../configuracoes/configuracoes.service.js';
-import { avaliar, listarAtivas, type RegistroComRotulo } from '../alertas/alertas.service.js';
+import { criarContexto, resumoParaNotificacoes } from '../alertas/alertas.service.js';
 import { listar as listarBackups } from '../backup/backup.service.js';
 
 /* Limites (sulco, DOT, prazos, lixeira) e fuso vêm das configurações
@@ -134,22 +134,19 @@ notificacoesRouter.get('/', (c) => {
 
   /* ---------- ALERTAS PERSONALIZADOS ---------- */
 
-  const cache = new Map<Entidade, RegistroComRotulo[]>();
-  const personalizados = listarAtivas()
-    .map((regra) => {
-      const { total, amostra } = avaliar(regra, config, cache);
-      return {
-        id: regra.id,
-        nome: regra.nome,
-        severidade: regra.severidade,
-        entidade: regra.entidade,
-        href: ENTIDADES[regra.entidade].href,
-        plural: ENTIDADES[regra.entidade].plural,
-        total,
-        amostra,
-      };
-    })
-    .filter((a) => a.total > 0);
+  const personalizados = resumoParaNotificacoes(criarContexto(config))
+    .filter((x) => x.total > 0)
+    .map(({ regra, total, amostra, mensagens }) => ({
+      id: regra.id,
+      nome: regra.nome,
+      severidade: regra.severidade,
+      entidade: regra.entidade,
+      href: ENTIDADES[regra.entidade].href,
+      plural: ENTIDADES[regra.entidade].plural,
+      total,
+      amostra,
+      mensagens,
+    }));
 
   /* ---------- BACKUP ---------- */
 

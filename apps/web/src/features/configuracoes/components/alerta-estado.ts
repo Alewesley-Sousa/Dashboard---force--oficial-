@@ -23,6 +23,7 @@ export type EstadoEditor = {
   severidade: Severidade;
   combinador: Combinador;
   condicoes: CondicaoEd[];
+  mensagem?: string;
 };
 
 export function valorInicial(campo: CampoDef): string | boolean {
@@ -43,6 +44,7 @@ export function editorVazio(): EstadoEditor {
     severidade: 'atencao',
     combinador: 'todas',
     condicoes: [condicaoNova('pneu')],
+    mensagem: '',
   };
 }
 
@@ -53,6 +55,7 @@ export function editorDe(a: AlertaSalvo): EstadoEditor {
     entidade: a.entidade,
     severidade: a.severidade,
     combinador: a.combinador,
+    mensagem: a.mensagem ?? '',
     condicoes: a.condicoes.map((c) => {
       const campo = campoDe(a.entidade, c.campo);
       return {
@@ -71,6 +74,7 @@ export function paraRascunho(e: EstadoEditor): RascunhoAlerta & { id?: number } 
     entidade: e.entidade,
     severidade: e.severidade,
     combinador: e.combinador,
+    mensagem: (e.mensagem ?? '').trim(),
     condicoes: e.condicoes.map((c) =>
       c.operador === 'vazio' || c.operador === 'preenchido'
         ? { campo: c.campo, operador: c.operador }
@@ -79,3 +83,13 @@ export function paraRascunho(e: EstadoEditor): RascunhoAlerta & { id?: number } 
   };
 }
 
+
+/** Campos agrupados para o seletor: primeiro os do próprio item, depois um grupo por tabela relacionada. */
+export function camposAgrupados(entidade: Entidade): Array<{ grupo: string | null; campos: CampoDef[] }> {
+  const grupos = new Map<string | null, CampoDef[]>();
+  for (const c of ENTIDADES[entidade].campos) {
+    const g = c.grupo ?? null;
+    grupos.set(g, [...(grupos.get(g) ?? []), c]);
+  }
+  return [...grupos.entries()].map(([grupo, campos]) => ({ grupo, campos }));
+}

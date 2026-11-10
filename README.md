@@ -80,6 +80,10 @@ Em **Configurações → Regras** o dono ajusta, sem mexer no código: limites d
 
 Em **Configurações → Alertas** é possível criar alertas próprios por condições (ex.: "Pneu · sulco < 4 mm **e** sem veículo"). Os campos disponíveis por tipo de item ficam em `packages/shared/src/domain/alertas.ts`. Alertas ativos aparecem no painel de notificações.
 
+Um alerta pode olhar para **campos de outras tabelas** (ex.: ativo → pneus críticos, pneu → classe do veículo, evento → contrato do ativo; o tipo "Contrato" resume ativos parados, pneus críticos e eventos atrasados por contrato) e ter uma **mensagem própria com variáveis**, como `Veículo {item} tem {pneus_criticos} pneu(s) crítico(s)`.
+
+A **Central de alertas** (`/alertas`) lista todos os itens que cada alerta está pegando. Cada item pode ser *adiado* (1, 7 ou 30 dias) ou marcado como *tratado*; adiados e tratados saem do sino. "Tratado" se limpa sozinho quando o item deixa de bater na regra, e adiamentos voltam ao vencer.
+
 Contratos são editáveis em **Configurações → Constantes**.
 
-Depois de atualizar o código, rode `pnpm db:migrate` para criar as tabelas novas (`configuracoes` e `alertas_regras`).
+Depois de atualizar o código, rode `pnpm db:migrate` para criar as tabelas novas (`configuracoes`, `alertas_regras` e `alertas_baixas`).

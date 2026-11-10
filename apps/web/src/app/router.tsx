@@ -6,6 +6,7 @@ import { SubAtivosPage } from '@/features/sub-ativos/pages/SubAtivosPage';
 import { PneusPage } from '@/features/pneus/pages/PneusPage';
 import { EventosPage } from '@/features/eventos/pages/EventosPage';
 import { ImportarPage } from '@/features/imports/pages/ImportarPage';
+import { AlertasPage } from '@/features/alertas/pages/AlertasPage';
 import { LixeiraPage } from '@/features/lixeira/pages/LixeiraPage';
 import { ConfiguracoesPage } from '@/features/configuracoes/pages/ConfiguracoesPage';
 
@@ -19,6 +20,7 @@ const router = createBrowserRouter([
   { path: '/pneus', element: <AppShell><PneusPage /></AppShell> },
   { path: '/eventos', element: <AppShell><EventosPage /></AppShell> },
   { path: '/importar', element: <AppShell><ImportarPage /></AppShell> },
+  { path: '/alertas', element: <AppShell><AlertasPage /></AppShell> },
   { path: '/lixeira', element: <AppShell><LixeiraPage /></AppShell> },
   { path: '/configuracoes', element: <AppShell><ConfiguracoesPage /></AppShell> },
 ]);

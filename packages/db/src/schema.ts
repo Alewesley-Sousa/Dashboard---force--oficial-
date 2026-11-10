@@ -39,7 +39,7 @@
  * ```
  */
 
-import { sqliteTable, text, integer, index } from 'drizzle-orm/sqlite-core';
+import { sqliteTable, text, integer, index, uniqueIndex } from 'drizzle-orm/sqlite-core';
 import { sql } from 'drizzle-orm';
 
 /* ---------- CONTRATOS ---------- */
@@ -163,11 +163,31 @@ export const configuracoes = sqliteTable('configuracoes', {
 export const alertasRegras = sqliteTable('alertas_regras', {
   id: integer('id').primaryKey({ autoIncrement: true }),
   nome: text('nome').notNull(),
-  entidade: text('entidade', { enum: ['pneu', 'ativo', 'sub_ativo', 'evento'] }).notNull(),
+  entidade: text('entidade', { enum: ['pneu', 'ativo', 'sub_ativo', 'evento', 'contrato'] }).notNull(),
   severidade: text('severidade', { enum: ['info', 'atencao', 'critico'] }).notNull(),
   combinador: text('combinador', { enum: ['todas', 'qualquer'] }).notNull(),
   condicoes: text('condicoes').notNull(),
+  mensagem: text('mensagem'),
   ativa: integer('ativa', { mode: 'boolean' }).notNull().default(true),
   criado_em: text('criado_em').notNull().default(sql`(datetime('now'))`),
   atualizado_em: text('atualizado_em').notNull().default(sql`(datetime('now'))`),
 });
+
+export const alertasBaixas = sqliteTable(
+  'alertas_baixas',
+  {
+    id: integer('id').primaryKey({ autoIncrement: true }),
+    alerta_id: integer('alerta_id')
+      .notNull()
+      .references(() => alertasRegras.id, { onDelete: 'cascade' }),
+    /** Identificação do item na entidade (ex.: código do ativo, id do pneu). */
+    item: text('item').notNull(),
+    tipo: text('tipo', { enum: ['adiado', 'tratado'] }).notNull(),
+    /** Para 'adiado': até quando (YYYY-MM-DD). */
+    ate: text('ate'),
+    criado_em: text('criado_em').notNull().default(sql`(datetime('now'))`),
+  },
+  (t) => ({
+    unico: uniqueIndex('alertas_baixas_alerta_item_unico').on(t.alerta_id, t.item),
+  }),
+);

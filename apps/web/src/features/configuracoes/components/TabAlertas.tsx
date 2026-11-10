@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { BellPlus, Pencil, Sparkles, Trash2 } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { BellPlus, BellRing, Pencil, Sparkles, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 import {
   ENTIDADES,
@@ -103,13 +104,21 @@ export function TabAlertas() {
             seguem os limites de <strong>Regras</strong>.
           </span>
         </div>
+        <div className="flex shrink-0 gap-2">
+        <Link
+          to="/alertas"
+          className="flex items-center gap-1.5 rounded-md border border-border px-3 py-1.5 text-[11px] font-semibold text-text-sec transition hover:bg-hover"
+        >
+          <BellRing size={13} /> Central de alertas
+        </Link>
         <button
           type="button"
           onClick={() => setEditor(editorVazio())}
-          className="flex shrink-0 items-center gap-1.5 rounded-md bg-accent px-3 py-1.5 text-[11px] font-semibold text-white transition hover:bg-accent-hover"
+          className="flex items-center gap-1.5 rounded-md bg-accent px-3 py-1.5 text-[11px] font-semibold text-white transition hover:bg-accent-hover"
         >
           <BellPlus size={13} /> Novo alerta
         </button>
+        </div>
       </div>
 
       {isError && (

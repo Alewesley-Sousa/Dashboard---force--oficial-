@@ -190,6 +190,9 @@ export const ENDPOINTS: Endpoint[] = [
 
   /* ---------------- Alertas ---------------- */
   { modulo: 'Alertas', metodo: 'GET', rota: '/alertas', resumo: 'Listar alertas personalizados' },
+  { modulo: 'Alertas', metodo: 'GET', rota: '/alertas/central', resumo: 'Central de alertas', desc: 'Cada alerta ativo com todos os itens que ele pega e o estado de cada um (pendente, adiado, tratado).' },
+  { modulo: 'Alertas', metodo: 'POST', rota: '/alertas/:id/baixas', resumo: 'Adiar ou marcar como tratado', desc: 'tipo "adiado" exige dias (1, 7 ou 30). "tratado" some sozinho quando o item deixa de bater na regra.', path: [{ nome: 'id', tipo: 'número', obrigatorio: true }], corpoExemplo: { item: 'AT-001', tipo: 'adiado', dias: 7 } },
+  { modulo: 'Alertas', metodo: 'DELETE', rota: '/alertas/:id/baixas', resumo: 'Desfazer adiamento/tratado', path: [{ nome: 'id', tipo: 'número', obrigatorio: true }], query: [{ nome: 'item', tipo: 'texto', obrigatorio: true }], semTeste: true },
   { modulo: 'Alertas', metodo: 'POST', rota: '/alertas/testar', resumo: 'Simular um alerta', desc: 'Avalia a regra com os dados de hoje, sem salvar.', body: [
     { nome: 'nome', tipo: 'texto', obrigatorio: true }, { nome: 'entidade', tipo: 'pneu | ativo | sub_ativo | evento', obrigatorio: true },
     { nome: 'severidade', tipo: 'info | atencao | critico', obrigatorio: true }, { nome: 'combinador', tipo: 'todas | qualquer', obrigatorio: true },

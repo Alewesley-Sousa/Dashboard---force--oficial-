@@ -9,6 +9,9 @@ import {
   avaliarRegra,
   validarRegra,
   descreverCondicao,
+  renderizarMensagem,
+  variaveisDe,
+  campoDe,
   type RegraAlerta,
 } from '../index.js';
 
@@ -117,3 +120,39 @@ test('alertas: descreverCondicao em português', () => {
   assert.equal(descreverCondicao('pneu', { campo: 'sulco_mm', operador: 'lt', valor: 4 }), 'Sulco menor que 4 mm');
   assert.equal(descreverCondicao('ativo', { campo: 'disponivel', operador: 'eq', valor: false }), 'Disponível é igual a não');
 });
+
+
+const reg = { item: 'AT-01', sulco_mm: 2.5, disponivel: false, classe: 'D', ativo_contrato: null };
+
+test('mensagens: substitui variáveis formatando por tipo', () => {
+  const txt = renderizarMensagem('pneu', 'Pneu {item} com {sulco_mm} no contrato {ativo_contrato}', reg);
+  assert.equal(txt, 'Pneu AT-01 com 2,5 mm no contrato —');
+});
+
+test('mensagens: booleano vira sim/não e variável desconhecida fica como escrita', () => {
+  assert.equal(renderizarMensagem('ativo', '{disponivel} {xyz}', reg), 'não {xyz}');
+});
+
+test('mensagens: enum usa o rótulo', () => {
+  assert.match(renderizarMensagem('ativo', '{classe}', reg), /D/);
+});
+
+test('mensagens: validarRegra rejeita variável desconhecida e mensagem longa', () => {
+  const base = {
+    nome: 'x', entidade: 'ativo', severidade: 'info', combinador: 'todas',
+    condicoes: [{ campo: 'pneus_criticos', operador: 'gt', valor: 0 }],
+  };
+  const ruim = validarRegra({ ...base, mensagem: 'oi {nao_existe}' });
+  assert.equal(ruim.ok, false);
+  assert.equal(validarRegra({ ...base, mensagem: 'a'.repeat(201) }).ok, false);
+  const boa = validarRegra({ ...base, mensagem: 'Ativo {item} tem {pneus_criticos} pneus críticos' });
+  assert.equal(boa.ok, true);
+});
+
+test('mensagens: campos relacionados e entidade contrato existem', () => {
+  assert.ok(campoDe('ativo', 'pneus_criticos'));
+  assert.ok(campoDe('pneu', 'ativo_classe'));
+  assert.ok(campoDe('contrato', 'pct_indisponiveis'));
+  assert.ok(variaveisDe('evento').some((v) => v.chave === 'item'));
+});
+

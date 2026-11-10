@@ -9,7 +9,7 @@ export type AlertaSalvo = RegraAlerta & {
   atualizado_em: string;
 };
 
-export type ResultadoTeste = { total: number; amostra: string[] };
+export type ResultadoTeste = { total: number; amostra: string[]; mensagens: string[] };
 
 const CHAVE = ['alertas'] as const;
 

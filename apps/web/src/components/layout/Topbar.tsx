@@ -14,6 +14,7 @@ import {
   Trash2,
   Settings,
   ChevronRight,
+  BellRing,
 } from 'lucide-react';
 import { useThemeStore } from '@/stores/theme-store';
 import { NotificationPanel } from './NotificationPanel';
@@ -94,6 +95,14 @@ function useComandos(): Comando[] {
       descricao: 'Upload de Excel ou CSV',
       icone: Upload,
       rota: '/importar',
+    },
+    {
+      id: 'ir-alertas',
+      categoria: 'Ações',
+      titulo: 'Abrir Central de alertas',
+      descricao: 'Itens que seus alertas estão pegando',
+      icone: BellRing,
+      rota: '/alertas',
     },
     {
       id: 'ir-lixeira',

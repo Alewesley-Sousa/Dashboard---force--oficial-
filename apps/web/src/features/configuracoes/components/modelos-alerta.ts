@@ -44,4 +44,31 @@ export const MODELOS_ALERTA: Array<{ titulo: string; descricao: string; estado: 
       ],
     },
   },
+  {
+    titulo: 'Veículo com pneu crítico',
+    descricao: 'Ativo disponível com pneus no limite (cruza com pneus)',
+    estado: {
+      nome: 'Veículo rodando com pneu crítico',
+      entidade: 'ativo',
+      severidade: 'critico',
+      combinador: 'todas',
+      condicoes: [
+        { campo: 'pneus_criticos', operador: 'gt', valor: '0' },
+        { campo: 'disponivel', operador: 'eq', valor: true },
+      ],
+      mensagem: 'Veículo {item} tem {pneus_criticos} pneu(s) crítico(s); menor sulco {menor_sulco_mm}',
+    },
+  },
+  {
+    titulo: 'Contrato com muitos parados',
+    descricao: 'Mais de 20% dos ativos indisponíveis',
+    estado: {
+      nome: 'Contrato com muitos ativos parados',
+      entidade: 'contrato',
+      severidade: 'atencao',
+      combinador: 'todas',
+      condicoes: [{ campo: 'pct_indisponiveis', operador: 'gt', valor: '20' }],
+      mensagem: 'Contrato {item}: {ativos_indisponiveis} de {total_ativos} ativos parados ({pct_indisponiveis})',
+    },
+  },
 ];

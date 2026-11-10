@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { FlaskConical, Plus, Trash2, X } from 'lucide-react';
 import {
   ENTIDADES,
@@ -9,6 +9,8 @@ import {
   ROTULO_SEVERIDADE,
   campoDe,
   validarRegra,
+  variaveisDe,
+  MAX_MENSAGEM,
   type Combinador,
   type Entidade,
   type Operador,
@@ -18,6 +20,7 @@ import { ApiError } from '@/lib/api/client';
 import { cn } from '@/lib/utils';
 import { useTestarAlerta, type RascunhoAlerta, type ResultadoTeste } from '../hooks/useAlertas';
 import {
+  camposAgrupados,
   condicaoNova,
   paraRascunho,
   valorInicial,
@@ -51,6 +54,9 @@ export function AlertaEditor({ inicial, salvando, onSalvar, onFechar }: Props) {
   const [erroTeste, setErroTeste] = useState<string | null>(null);
   const testar = useTestarAlerta();
   const def = ENTIDADES[e.entidade];
+  const grupos = useMemo(() => camposAgrupados(e.entidade), [e.entidade]);
+  const variaveis = useMemo(() => variaveisDe(e.entidade), [e.entidade]);
+  const refMensagem = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
     const onKey = (ev: KeyboardEvent) => {
@@ -71,7 +77,7 @@ export function AlertaEditor({ inicial, salvando, onSalvar, onFechar }: Props) {
   }
 
   function trocarEntidade(entidade: Entidade) {
-    mudou((x) => ({ ...x, entidade, condicoes: [condicaoNova(entidade)] }));
+    mudou((x) => ({ ...x, entidade, mensagem: '', condicoes: [condicaoNova(entidade)] }));
   }
 
   function atualizarCondicao(i: number, parcial: Partial<CondicaoEd>) {
@@ -82,6 +88,18 @@ export function AlertaEditor({ inicial, salvando, onSalvar, onFechar }: Props) {
     const campo = campoDe(e.entidade, chave);
     if (!campo) return;
     atualizarCondicao(i, { campo: chave, operador: OPERADORES_POR_TIPO[campo.tipo][0]!, valor: valorInicial(campo) });
+  }
+
+  function inserirVariavel(chave: string) {
+    const area = refMensagem.current;
+    const ficha = `{${chave}}`;
+    mudou((x) => {
+      const atual = x.mensagem ?? '';
+      const ini = area?.selectionStart ?? atual.length;
+      const fim = area?.selectionEnd ?? atual.length;
+      return { ...x, mensagem: atual.slice(0, ini) + ficha + atual.slice(fim) };
+    });
+    requestAnimationFrame(() => area?.focus());
   }
 
   function executarTeste() {
@@ -191,9 +209,15 @@ export function AlertaEditor({ inicial, salvando, onSalvar, onFechar }: Props) {
                     </span>
                   )}
                   <select value={c.campo} onChange={(ev) => trocarCampo(i, ev.target.value)} className={SELECT} aria-label="Campo">
-                    {def.campos.map((f) => (
-                      <option key={f.chave} value={f.chave}>{f.label}</option>
-                    ))}
+                    {grupos.map(({ grupo, campos }) =>
+                      grupo === null ? (
+                        campos.map((f) => <option key={f.chave} value={f.chave}>{f.label}</option>)
+                      ) : (
+                        <optgroup key={grupo} label={grupo}>
+                          {campos.map((f) => <option key={f.chave} value={f.chave}>{f.label}</option>)}
+                        </optgroup>
+                      ),
+                    )}
                   </select>
                   <select
                     value={c.operador}
@@ -277,6 +301,36 @@ export function AlertaEditor({ inicial, salvando, onSalvar, onFechar }: Props) {
             )}
           </div>
 
+          {/* Mensagem */}
+          <div className="flex flex-col gap-1.5">
+            <span className="text-[11px] font-semibold text-text">
+              Mensagem <span className="font-normal text-text-ter">(opcional)</span>
+            </span>
+            <textarea
+              ref={refMensagem}
+              value={e.mensagem ?? ''}
+              onChange={(ev) => mudou((x) => ({ ...x, mensagem: ev.target.value }))}
+              rows={2}
+              maxLength={MAX_MENSAGEM}
+              placeholder="Ex.: Pneu {item} está com {sulco_mm} de sulco"
+              className={`${SELECT} w-full resize-none py-1.5 text-[12px]`}
+            />
+            <div className="flex flex-wrap items-center gap-1">
+              <span className="text-[9.5px] text-text-ter">Inserir:</span>
+              {variaveis.map((v) => (
+                <button
+                  key={v.chave}
+                  type="button"
+                  onClick={() => inserirVariavel(v.chave)}
+                  title={v.label}
+                  className="rounded border border-border bg-subcard px-1.5 py-0.5 font-mono text-[9.5px] text-text-sec transition hover:border-accent hover:text-accent"
+                >
+                  {v.chave}
+                </button>
+              ))}
+            </div>
+          </div>
+
           {/* Teste */}
           <div className="flex flex-col gap-1.5">
             <button
@@ -295,6 +349,11 @@ export function AlertaEditor({ inicial, salvando, onSalvar, onFechar }: Props) {
                   <>
                     <strong>{teste.total}</strong> {def.plural} pegariam. Ex.: <span className="font-mono">{teste.amostra.join(', ')}</span>
                     {teste.total > teste.amostra.length && '…'}
+                    {teste.mensagens[0] && (
+                      <div className="mt-1.5 border-t border-border-sub pt-1.5 text-text-sec">
+                        Prévia: <span className="text-text">{teste.mensagens[0]}</span>
+                      </div>
+                    )}
                   </>
                 )}
               </div>
