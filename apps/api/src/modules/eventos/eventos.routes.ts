@@ -11,6 +11,7 @@ r.get('/', (c) =>
       ativo: c.req.query('ativo'),
       sub_ativo: c.req.query('sub_ativo'),
       incluirExcluidos: c.req.query('incluirExcluidos') === 'true',
+      somenteExcluidos: c.req.query('somenteExcluidos') === 'true',
     }),
   ),
 );

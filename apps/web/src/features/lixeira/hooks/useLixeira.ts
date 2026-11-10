@@ -37,7 +37,7 @@ export function useListarAtivosExcluidos(opcoes?: OpcoesLista) {
     queryFn: () =>
       apiFetch<RespostaLista<AtivoResponse>>('/ativos', {
         query: {
-          incluirExcluidos: 'true',
+          somenteExcluidos: 'true',
           page: opcoes?.page ?? 1,
           pageSize: opcoes?.pageSize ?? 20,
         },
@@ -52,7 +52,7 @@ export function useListarSubAtivosExcluidos(opcoes?: OpcoesLista) {
     queryFn: () =>
       apiFetch<RespostaLista<SubAtivoResponse>>('/sub-ativos', {
         query: {
-          incluirExcluidos: 'true',
+          somenteExcluidos: 'true',
           page: opcoes?.page ?? 1,
           pageSize: opcoes?.pageSize ?? 20,
         },
@@ -67,7 +67,7 @@ export function useListarPneusExcluidos(opcoes?: OpcoesLista) {
     queryFn: () =>
       apiFetch<RespostaLista<PneuResponse>>('/pneus', {
         query: {
-          incluirExcluidos: 'true',
+          somenteExcluidos: 'true',
           page: opcoes?.page ?? 1,
           pageSize: opcoes?.pageSize ?? 20,
         },
@@ -82,7 +82,7 @@ export function useListarEventosExcluidos(opcoes?: OpcoesLista) {
     queryFn: () =>
       apiFetch<RespostaLista<EventoResponse>>('/eventos', {
         query: {
-          incluirExcluidos: 'true',
+          somenteExcluidos: 'true',
           page: opcoes?.page ?? 1,
           pageSize: opcoes?.pageSize ?? 20,
         },

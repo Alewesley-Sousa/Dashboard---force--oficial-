@@ -49,6 +49,8 @@ export function listarAtivos(q: {
   tipo_posse?: 'proprio' | 'terceirizado';
   busca?: string;
   incluirExcluidos?: boolean;
+  /** Só itens da lixeira (ignora `incluirExcluidos`). */
+  somenteExcluidos?: boolean;
   page?: number;
   pageSize?: number;
 }) {
@@ -61,7 +63,8 @@ export function listarAtivos(q: {
   if (q.classe) conditions.push(eq(ativos.classe, q.classe as any));
   if (q.tipo_posse) conditions.push(eq(ativos.tipo_posse, q.tipo_posse));
   if (q.busca) conditions.push(like(ativos.codigo, `%${q.busca}%`));
-  if (!q.incluirExcluidos) conditions.push(isNull(ativos.excluido_em));
+  if (q.somenteExcluidos) conditions.push(isNotNull(ativos.excluido_em));
+  else if (!q.incluirExcluidos) conditions.push(isNull(ativos.excluido_em));
 
   const where = conditions.length ? and(...conditions) : undefined;
 

@@ -36,6 +36,8 @@ export function listar(q: {
   ativo?: string;
   classe?: string;
   incluirExcluidos?: boolean;
+  /** Só itens da lixeira (ignora `incluirExcluidos`). */
+  somenteExcluidos?: boolean;
   page?: number;
   pageSize?: number;
 }) {
@@ -44,7 +46,8 @@ export function listar(q: {
   const offset = (page - 1) * pageSize;
 
   const conditions = [];
-  if (!q.incluirExcluidos) conditions.push(isNull(subAtivos.excluido_em));
+  if (q.somenteExcluidos) conditions.push(isNotNull(subAtivos.excluido_em));
+  else if (!q.incluirExcluidos) conditions.push(isNull(subAtivos.excluido_em));
 
   if (q.ativo) {
     const pai = db

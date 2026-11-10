@@ -16,6 +16,7 @@ ativosRoutes.get('/', (c) => {
       tipo_posse: c.req.query('tipo_posse') as any,
       busca: c.req.query('busca'),
       incluirExcluidos: c.req.query('incluirExcluidos') === 'true',
+      somenteExcluidos: c.req.query('somenteExcluidos') === 'true',
       page,
       pageSize,
     }),

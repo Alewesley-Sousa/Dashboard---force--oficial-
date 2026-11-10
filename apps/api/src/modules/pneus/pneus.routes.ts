@@ -31,6 +31,7 @@ r.get('/', (c) => {
       sulcoMax: num(c.req.query('sulcoMax')),
       situacao,
       incluirExcluidos: c.req.query('incluirExcluidos') === 'true',
+      somenteExcluidos: c.req.query('somenteExcluidos') === 'true',
       page,
       pageSize,
     }),

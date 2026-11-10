@@ -8,13 +8,12 @@ type Classe = 'A' | 'B' | 'C' | 'D' | 'ND';
 
 const CLASSE_VAZIA = (): Record<Classe, number> => ({ A: 0, B: 0, C: 0, D: 0, ND: 0 });
 
-const HOJE = new Date();
-
+/** Dias desde a data. "Agora" é lido a cada chamada (não no boot do servidor). */
 function diasDesde(dataISO: string | null | undefined): number {
   if (!dataISO) return 0;
   const d = new Date(dataISO);
   if (isNaN(d.getTime())) return 0;
-  return Math.floor((HOJE.getTime() - d.getTime()) / (1000 * 60 * 60 * 24));
+  return Math.floor((Date.now() - d.getTime()) / (1000 * 60 * 60 * 24));
 }
 
 function resolverFoco(codigo?: string) {

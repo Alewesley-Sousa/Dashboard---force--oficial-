@@ -14,6 +14,7 @@ r.get('/', (c) => {
       ativo: c.req.query('ativo'),
       classe: c.req.query('classe'),
       incluirExcluidos: c.req.query('incluirExcluidos') === 'true',
+      somenteExcluidos: c.req.query('somenteExcluidos') === 'true',
       page,
       pageSize,
     }),
