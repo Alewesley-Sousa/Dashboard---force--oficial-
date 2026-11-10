@@ -2,12 +2,6 @@
 import { useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { apiFetch } from '@/lib/api/client';
-import {
-  DOT_ATENCAO_ANOS,
-  DOT_VENCIDO_ANOS,
-  SULCO_ATENCAO_MM,
-  SULCO_CRITICO_MM,
-} from '@force/shared';
 
 /* ============================================================
    TIPOS
@@ -34,10 +28,30 @@ type EventoProximo = {
   diasRestantes: number;
 };
 
+type AlertaPersonalizado = {
+  id: number;
+  nome: string;
+  severidade: 'info' | 'atencao' | 'critico';
+  entidade: string;
+  href: string;
+  plural: string;
+  total: number;
+  amostra: string[];
+};
+
 type NotificacoesResponse = {
+  /** Regras em vigor (Configurações → Regras), usadas nos textos. */
+  config: {
+    sulco_critico_mm: number;
+    sulco_atencao_mm: number;
+    dot_atencao_anos: number;
+    dot_vencido_anos: number;
+    evento_vencendo_dias: number;
+    lixeira_antiga_dias: number;
+  };
   eventos: {
     vencidos: number;
-    vencendo7d: number;
+    vencendo: number;
     proximos: EventoProximo[];
   };
   pneus: {
@@ -46,13 +60,15 @@ type NotificacoesResponse = {
     dotVencido: number;
     dotAtencao: number;
   };
-  lixeira: { antigos30d: number };
+  lixeira: { antigos: number };
   ativos: {
     bloqueados: number;
     comPendencias: number;
     semChecklist: number;
   };
   subAtivos: { semClasse: number };
+  personalizados: AlertaPersonalizado[];
+  backup: { ultimoEm: string | null; intervaloHoras: number };
 };
 
 /* ============================================================
@@ -72,28 +88,6 @@ function formatarTempo(dataISO: string): string {
   const dias = Math.floor(diff / 86400000);
   if (dias < 7) return `há ${dias}d`;
   return d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
-}
-
-/* ============================================================
-   BACKUP — localStorage
-   ============================================================ */
-
-const CHAVE_BACKUP = 'force:ultimo-backup';
-
-export function registrarBackup() {
-  try {
-    localStorage.setItem(CHAVE_BACKUP, new Date().toISOString());
-  } catch {
-    /* ignora */
-  }
-}
-
-function lerUltimoBackup(): string | null {
-  try {
-    return localStorage.getItem(CHAVE_BACKUP);
-  } catch {
-    return null;
-  }
 }
 
 /* ============================================================
@@ -158,6 +152,7 @@ const q = useQuery({
     const lista: Notificacao[] = [];
     const d = q.data;
     if (!d) return lista;
+    const cfg = d.config;
 
     /* ---------- 1) EVENTOS VENCIDOS ---------- */
     if (d.eventos.vencidos > 0) {
@@ -173,12 +168,12 @@ const q = useQuery({
       });
     }
 
-    /* ---------- 2) EVENTOS VENCENDO EM 7 DIAS ---------- */
-    if (d.eventos.vencendo7d > 0) {
+    /* ---------- 2) EVENTOS VENCENDO ---------- */
+    if (d.eventos.vencendo > 0) {
       lista.push({
-        id: `eventos-vencendo:${d.eventos.vencendo7d}`,
+        id: `eventos-vencendo:${d.eventos.vencendo}`,
         tipo: 'aviso',
-        titulo: `${d.eventos.vencendo7d} evento${d.eventos.vencendo7d > 1 ? 's' : ''} vence${d.eventos.vencendo7d > 1 ? 'm' : ''} em até 7 dias`,
+        titulo: `${d.eventos.vencendo} evento${d.eventos.vencendo > 1 ? 's' : ''} vence${d.eventos.vencendo > 1 ? 'm' : ''} em até ${cfg.evento_vencendo_dias} dias`,
         descricao:
           'Eventos com prazo próximo. Priorize a resolução para evitar atrasos.',
         tempo: 'agora',
@@ -206,7 +201,7 @@ const q = useQuery({
       lista.push({
         id: `pneus-sulco-critico:${d.pneus.sulcoCritico}`,
         tipo: 'alerta',
-        titulo: `${d.pneus.sulcoCritico} pneu${d.pneus.sulcoCritico > 1 ? 's' : ''} com sulco crítico (< ${SULCO_CRITICO_MM}mm)`,
+        titulo: `${d.pneus.sulcoCritico} pneu${d.pneus.sulcoCritico > 1 ? 's' : ''} com sulco crítico (< ${cfg.sulco_critico_mm}mm)`,
         descricao:
           'Pneus abaixo do limite de segurança. Providencie substituição imediata.',
         tempo: 'agora',
@@ -220,7 +215,7 @@ const q = useQuery({
       lista.push({
         id: `pneus-sulco-atencao:${d.pneus.sulcoAtencao}`,
         tipo: 'aviso',
-        titulo: `${d.pneus.sulcoAtencao} pneu${d.pneus.sulcoAtencao > 1 ? 's' : ''} com sulco entre ${SULCO_CRITICO_MM}–${SULCO_ATENCAO_MM}mm`,
+        titulo: `${d.pneus.sulcoAtencao} pneu${d.pneus.sulcoAtencao > 1 ? 's' : ''} com sulco entre ${cfg.sulco_critico_mm}–${cfg.sulco_atencao_mm}mm`,
         descricao:
           'Pneus próximos do limite. Planeje a substituição nas próximas revisões.',
         tempo: 'agora',
@@ -234,9 +229,9 @@ const q = useQuery({
       lista.push({
         id: `pneus-dot-vencido:${d.pneus.dotVencido}`,
         tipo: 'alerta',
-        titulo: `${d.pneus.dotVencido} pneu${d.pneus.dotVencido > 1 ? 's' : ''} com DOT vencido (≥ ${DOT_VENCIDO_ANOS} anos)`,
+        titulo: `${d.pneus.dotVencido} pneu${d.pneus.dotVencido > 1 ? 's' : ''} com DOT vencido (≥ ${cfg.dot_vencido_anos} anos)`,
         descricao:
-          `Pneus com ${DOT_VENCIDO_ANOS} anos ou mais de fabricação. Risco de falha estrutural.`,
+          `Pneus com ${cfg.dot_vencido_anos} anos ou mais de fabricação. Risco de falha estrutural.`,
         tempo: 'agora',
         lida: false,
         acao: { label: 'Ver pneus', href: '/pneus' },
@@ -248,7 +243,7 @@ const q = useQuery({
       lista.push({
         id: `pneus-dot-atencao:${d.pneus.dotAtencao}`,
         tipo: 'aviso',
-        titulo: `${d.pneus.dotAtencao} pneu${d.pneus.dotAtencao > 1 ? 's' : ''} com DOT entre ${DOT_ATENCAO_ANOS}–${DOT_VENCIDO_ANOS} anos`,
+        titulo: `${d.pneus.dotAtencao} pneu${d.pneus.dotAtencao > 1 ? 's' : ''} com DOT entre ${cfg.dot_atencao_anos}–${cfg.dot_vencido_anos} anos`,
         descricao: 'Pneus se aproximando do limite de validade.',
         tempo: 'agora',
         lida: false,
@@ -310,11 +305,11 @@ const q = useQuery({
     }
 
     /* ---------- 12) LIXEIRA COM ITENS ANTIGOS ---------- */
-    if (d.lixeira.antigos30d > 0) {
+    if (d.lixeira.antigos > 0) {
       lista.push({
-        id: `lixeira-antiga:${d.lixeira.antigos30d}`,
+        id: `lixeira-antiga:${d.lixeira.antigos}`,
         tipo: 'info',
-        titulo: `${d.lixeira.antigos30d} item${d.lixeira.antigos30d > 1 ? 'ns' : ''} na lixeira há 30+ dias`,
+        titulo: `${d.lixeira.antigos} item${d.lixeira.antigos > 1 ? 'ns' : ''} na lixeira há mais de ${cfg.lixeira_antiga_dias} dias`,
         descricao:
           'Itens antigos na lixeira. Considere excluir permanentemente ou restaurar.',
         tempo: 'agora',
@@ -323,36 +318,52 @@ const q = useQuery({
       });
     }
 
-    /* ---------- 13) BACKUP ANTIGO ---------- */
-    const ultimoBackup = lerUltimoBackup();
-    if (ultimoBackup) {
-      const dias = Math.floor(
-        (Date.now() - new Date(ultimoBackup).getTime()) / 86400000,
-      );
-      if (dias >= 30) {
+    /* ---------- 13) ALERTAS PERSONALIZADOS ---------- */
+    d.personalizados.forEach((a) => {
+      const tipo: TipoNotificacao =
+        a.severidade === 'critico' ? 'alerta' : a.severidade === 'atencao' ? 'aviso' : 'info';
+      const exemplos = a.amostra.join(', ');
+      lista.push({
+        id: `alerta-${a.id}:${a.total}`,
+        tipo,
+        titulo: `${a.total} ${a.plural} — ${a.nome}`,
+        descricao: `Alerta personalizado. Ex.: ${exemplos}${a.total > a.amostra.length ? '…' : ''}`,
+        tempo: 'agora',
+        lida: false,
+        acao: { label: `Ver ${a.plural}`, href: a.href },
+      });
+    });
+
+    /* ---------- 14) BACKUP (feito pelo servidor) ---------- */
+    if (d.backup.intervaloHoras > 0) {
+      const ultimo = d.backup.ultimoEm;
+      const horas = ultimo ? (Date.now() - new Date(ultimo).getTime()) / 3600000 : Infinity;
+      if (horas > d.backup.intervaloHoras * 2 + 1) {
         lista.push({
-          id: `backup-antigo:${dias}`,
+          id: ultimo ? `backup-atrasado:${Math.floor(horas / 24)}` : 'backup-nunca',
           tipo: 'aviso',
-          titulo: `Último backup há ${dias} dias`,
-          descricao: 'Recomendado fazer backup a cada 30 dias.',
-          tempo: formatarTempo(ultimoBackup),
+          titulo: ultimo
+            ? `Último backup há ${Math.floor(horas / 24)} dia(s)`
+            : 'Nenhum backup do banco ainda',
+          descricao: 'O backup automático deveria ter rodado. Verifique se a API está ligada e a pasta de backups.',
+          tempo: ultimo ? formatarTempo(ultimo) : 'agora',
           lida: false,
-          acao: { label: 'Fazer backup', href: '/configuracoes' },
+          acao: { label: 'Ver backups', href: '/configuracoes?aba=backup' },
         });
       }
     } else {
       lista.push({
-        id: 'backup-nunca',
+        id: 'backup-desligado',
         tipo: 'info',
-        titulo: 'Nenhum backup registrado',
-        descricao: 'Recomendado exportar o banco periodicamente.',
+        titulo: 'Backup automático desligado',
+        descricao: 'Ligue em Configurações → Regras para não depender de lembrar de exportar.',
         tempo: 'agora',
         lida: false,
-        acao: { label: 'Fazer backup', href: '/configuracoes' },
+        acao: { label: 'Abrir regras', href: '/configuracoes?aba=regras' },
       });
     }
 
-    /* ---------- 14) IMPORTAÇÕES RECENTES ---------- */
+    /* ---------- 15) IMPORTAÇÕES RECENTES ---------- */
     const importacoes = lerImportacoes();
     importacoes.slice(0, 2).forEach((imp) => {
       const total = imp.ativos + imp.subAtivos + imp.pneus + imp.eventos;

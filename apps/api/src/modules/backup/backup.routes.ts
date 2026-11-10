@@ -9,8 +9,8 @@ r.get('/', (c) =>
   c.json({
     banco: service.statusDoBanco(),
     config: {
-      intervalo_horas: service.INTERVALO_HORAS,
-      manter: service.MANTER,
+      intervalo_horas: service.configBackup().intervaloHoras,
+      manter: service.configBackup().manter,
       pasta: service.BACKUP_DIR,
     },
     backups: service.listar(),

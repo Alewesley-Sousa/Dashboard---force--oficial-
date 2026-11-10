@@ -1,7 +1,7 @@
 /**
  * @module @force/db/schema
  *
- * Definição das 5 tabelas do SQLite (Drizzle ORM).
+ * Definição das tabelas do SQLite (Drizzle ORM).
  *
  * **Tabelas:**
  * - `contratos` — siglas e nomes dos contratos (SPS, BNB, DSEI/SESAI, etc.)
@@ -12,6 +12,10 @@
  *   `ativo_pai_id` nullable (permite pneu em estoque)
  * - `eventos` — ocorrências em ativos **ou** sub-ativos (mutuamente
  *   exclusivos, regra garantida na aplicação, não no schema)
+ * - `configuracoes` — regras ajustáveis pelo dono (chave → valor em JSON);
+ *   chave ausente = vale o padrão de `@force/shared`
+ * - `alertas_regras` — alertas personalizados montados na tela
+ *   (condições em JSON, validadas por `@force/shared`)
  *
  * **Convenções:**
  * - Nomes de coluna em **snake_case** (espelham o SQL, não o TypeScript)
@@ -147,3 +151,23 @@ export const eventos = sqliteTable('eventos', {
   idxData: index('idx_eventos_data').on(t.data_evento),
   idxExcluido: index('idx_eventos_excluido').on(t.excluido_em),
 }));
+
+/* ---------- CONFIGURAÇÕES ---------- */
+export const configuracoes = sqliteTable('configuracoes', {
+  chave: text('chave').primaryKey(),
+  valor: text('valor').notNull(),
+  atualizado_em: text('atualizado_em').notNull().default(sql`(datetime('now'))`),
+});
+
+/* ---------- ALERTAS PERSONALIZADOS ---------- */
+export const alertasRegras = sqliteTable('alertas_regras', {
+  id: integer('id').primaryKey({ autoIncrement: true }),
+  nome: text('nome').notNull(),
+  entidade: text('entidade', { enum: ['pneu', 'ativo', 'sub_ativo', 'evento'] }).notNull(),
+  severidade: text('severidade', { enum: ['info', 'atencao', 'critico'] }).notNull(),
+  combinador: text('combinador', { enum: ['todas', 'qualquer'] }).notNull(),
+  condicoes: text('condicoes').notNull(),
+  ativa: integer('ativa', { mode: 'boolean' }).notNull().default(true),
+  criado_em: text('criado_em').notNull().default(sql`(datetime('now'))`),
+  atualizado_em: text('atualizado_em').notNull().default(sql`(datetime('now'))`),
+});

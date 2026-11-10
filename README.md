@@ -51,8 +51,8 @@ Ativos, sub-ativos, pneus e eventos entram pela tela **Importar** (planilha `.xl
 | `PORT` | `3001` | Porta da API |
 | `CORS_ORIGINS` | `http://localhost:5173,http://127.0.0.1:5173` | Origens do frontend autorizadas pela API (lista separada por vírgula) |
 | `BACKUP_DIR` | `<pasta do banco>/backups` | Onde ficam os backups |
-| `BACKUP_INTERVALO_HORAS` | `24` | Intervalo do backup automático (`0` desliga) |
-| `BACKUP_MANTER` | `14` | Quantos backups automáticos manter |
+| `BACKUP_INTERVALO_HORAS` | `24` | Padrão inicial do intervalo do backup (`0` desliga). Depois, ajuste em Configurações → Regras |
+| `BACKUP_MANTER` | `14` | Padrão inicial de quantos backups automáticos manter (ajustável na tela) |
 | `DATABASE_PATH` | `<repo>/data/force.sqlite` | Arquivo SQLite (API, seed e CLI do Drizzle) |
 | `VITE_API_URL` | `http://localhost:3001` em dev (`apps/web/.env.development`) | URL da API no frontend. **Obrigatória no build de produção**: o cliente chama a API direto, sem o proxy do Vite |
 
@@ -62,7 +62,7 @@ O projeto não carrega arquivos `.env` sozinho: defina as variáveis no terminal
 
 Todo o dado está em um único arquivo SQLite. Para copiar, pare a API e copie `data/force.sqlite` (e os arquivos `-wal` e `-shm`, se existirem). O banco **não** é versionado no git.
 
-**Backup automático:** a API cria uma cópia do banco a cada `BACKUP_INTERVALO_HORAS` (a primeira logo após iniciar) em `data/backups/`, sem precisar parar nada. Em Configurações → Backup dá para ver a lista, baixar e fazer um backup na hora. Backups manuais nunca são apagados sozinhos. Para restaurar: pare a API e substitua `data/force.sqlite` pelo backup (apague os `-wal`/`-shm`). Guarde também uma cópia fora do computador (pen drive, nuvem).
+**Backup automático:** a API cria uma cópia do banco a cada 24 h por padrão, ajustável em Configurações → Regras (a primeira logo após iniciar) em `data/backups/`, sem precisar parar nada. Em Configurações → Backup dá para ver a lista, baixar e fazer um backup na hora. Backups manuais nunca são apagados sozinhos. Para restaurar: pare a API e substitua `data/force.sqlite` pelo backup (apague os `-wal`/`-shm`). Guarde também uma cópia fora do computador (pen drive, nuvem).
 
 ## Estrutura da API
 
@@ -72,3 +72,14 @@ Cada recurso fica em `apps/api/src/modules/<recurso>/`, com `<recurso>.routes.ts
 
 - `arquitetura.md` — fluxo de dados e receitas operacionais (parcialmente desatualizado, veja o aviso no topo).
 - `documentação.md` — planejamento e roadmap originais (rascunho).
+
+
+## Regras e alertas ajustáveis
+
+Em **Configurações → Regras** o dono ajusta, sem mexer no código: limites de sulco (crítico/atenção), idade do DOT (atenção/vencido), antecedência dos alertas de prazo de evento, dias para a Lixeira considerar um item antigo, fuso horário e backup (intervalo e quantidade). Os valores padrão ficam em `packages/shared/src/domain/configuracoes.ts`; o que for salvo na tela vai para a tabela `configuracoes`. Alterar os dias da Lixeira pede digitar uma frase de confirmação.
+
+Em **Configurações → Alertas** é possível criar alertas próprios por condições (ex.: "Pneu · sulco < 4 mm **e** sem veículo"). Os campos disponíveis por tipo de item ficam em `packages/shared/src/domain/alertas.ts`. Alertas ativos aparecem no painel de notificações.
+
+Contratos são editáveis em **Configurações → Constantes**.
+
+Depois de atualizar o código, rode `pnpm db:migrate` para criar as tabelas novas (`configuracoes` e `alertas_regras`).

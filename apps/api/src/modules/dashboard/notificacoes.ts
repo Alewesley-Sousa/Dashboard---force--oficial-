@@ -1,132 +1,75 @@
 // apps/api/src/modules/dashboard/notificacoes.ts
 import { Hono } from 'hono';
-import { and, isNull, isNotNull, eq, gt, lt, sql } from 'drizzle-orm';
+import { and, isNull, isNotNull, eq, lt, sql } from 'drizzle-orm';
 import { db } from '@force/db';
-import {
-  DOT_ATENCAO_ANOS,
-  DOT_VENCIDO_ANOS,
-  LIXEIRA_ANTIGA_DIAS,
-  SULCO_ATENCAO_MM,
-  SULCO_CRITICO_MM,
-  idadeDotEmAnos,
-} from '@force/shared';
+import { eventoEncerrado, idadeDotEmAnos, ENTIDADES, type Entidade } from '@force/shared';
 import { ativos, eventos, pneus, subAtivos } from '@force/db/schema';
+import { criarRelogio, paraISO } from '../../shared/relogio.js';
+import { obterConfig } from '../configuracoes/configuracoes.service.js';
+import { avaliar, listarAtivas, type RegistroComRotulo } from '../alertas/alertas.service.js';
+import { listar as listarBackups } from '../backup/backup.service.js';
 
-/* ============================================================
-   CONSTANTES DE REGRA DE NEGÓCIO
-   ============================================================ */
-
-// Limites de pneu e de lixeira: ver @force/shared (domain/pneu-limites).
-const EVENTO_VENCENDO_DIAS = 7;
-
-/* ============================================================
-   HELPERS
-   ============================================================ */
-
-/** Fuso em que "hoje" é calculado (o servidor roda em UTC; a operação é no Brasil). */
-const FUSO_APP = process.env.APP_TIMEZONE ?? 'America/Sao_Paulo';
-
-const formatadorData = new Intl.DateTimeFormat('en-CA', {
-  timeZone: FUSO_APP,
-  year: 'numeric',
-  month: '2-digit',
-  day: '2-digit',
-});
-
-/** Data (YYYY-MM-DD) de um instante, no fuso da aplicação. */
-function dataISONoFuso(d: Date): string {
-  return formatadorData.format(d);
-}
-
-function hojeISO(): string {
-  return dataISONoFuso(new Date());
-}
-
-function daquiXDiasISO(dias: number): string {
-  return dataISONoFuso(new Date(Date.now() + dias * 86_400_000));
-}
-
-/** Dias inteiros entre duas datas YYYY-MM-DD (sem influência de fuso/hora). */
-function diasEntre(deISO: string, ateISO: string): number {
-  const ms = (iso: string) => Date.parse(`${iso.slice(0, 10)}T00:00:00Z`);
-  return Math.round((ms(ateISO) - ms(deISO)) / 86_400_000);
-}
-
-/* ============================================================
-   ROTA
-   ============================================================ */
-
-type EventoVencendoRow = {
-  id: number;
-  codigo: string | null;
-  tipo: string;
-  descricao: string | null;
-  prazo: string | null;
-};
+/* Limites (sulco, DOT, prazos, lixeira) e fuso vêm das configurações
+   (Configurações → Regras); os padrões ficam em @force/shared. */
 
 export const notificacoesRouter = new Hono();
 
-notificacoesRouter.get('/', async (c) => {
-  const hoje = hojeISO();
-  const limite7d = daquiXDiasISO(EVENTO_VENCENDO_DIAS);
+notificacoesRouter.get('/', (c) => {
+  const config = obterConfig();
+  const relogio = criarRelogio(config.fuso_horario);
+  const hoje = relogio.hojeISO();
 
-  /* ---------- EVENTOS ---------- */
+  /* ---------- EVENTOS (em aberto, com prazo) ---------- */
 
-  const eventosVencidos = await db
-    .select({ n: sql<number>`count(*)` })
-    .from(eventos)
-    .where(
-      and(
-        isNull(eventos.excluido_em),
-        isNotNull(eventos.prazo),
-        lt(eventos.prazo, hoje),
-        sql`${eventos.status} != 'fechado'`,
-      ),
-    );
-
-  const eventosVencendo = await db
+  const comPrazo = db
     .select({
       id: eventos.id,
       codigo: eventos.codigo,
       tipo: eventos.tipo,
       descricao: eventos.descricao,
       prazo: eventos.prazo,
+      status: eventos.status,
     })
     .from(eventos)
-    .where(
-      and(
-        isNull(eventos.excluido_em),
-        isNotNull(eventos.prazo),
-        gt(eventos.prazo, hoje),
-        lt(eventos.prazo, limite7d),
-        sql`${eventos.status} != 'fechado'`,
-      ),
-    )
-    .orderBy(eventos.prazo)
-    .limit(10);
+    .where(and(isNull(eventos.excluido_em), isNotNull(eventos.prazo)))
+    .all();
 
-  const proximos = (eventosVencendo as EventoVencendoRow[]).map((e) => {
-    const diff = diasEntre(hoje, e.prazo!);
-    return {
-      id: e.id,
-      codigo: e.codigo,
-      tipo: e.tipo,
-      descricao: e.descricao ?? '',
-      prazo: e.prazo!,
-      diasRestantes: diff,
-    };
-  });
+  let vencidos = 0;
+  const proximos: Array<{
+    id: number;
+    codigo: string | null;
+    tipo: string;
+    descricao: string;
+    prazo: string;
+    diasRestantes: number;
+  }> = [];
+
+  for (const e of comPrazo) {
+    if (eventoEncerrado(e.status)) continue;
+    const prazo = paraISO(e.prazo);
+    if (!prazo) continue;
+    const dias = relogio.diasEntre(hoje, prazo);
+    if (dias < 0) vencidos++;
+    else if (dias > 0 && dias <= config.evento_vencendo_dias) {
+      proximos.push({
+        id: e.id,
+        codigo: e.codigo,
+        tipo: e.tipo,
+        descricao: e.descricao ?? '',
+        prazo,
+        diasRestantes: dias,
+      });
+    }
+  }
+  proximos.sort((a, b) => a.diasRestantes - b.diasRestantes);
 
   /* ---------- PNEUS ---------- */
 
-  const todosPneus = await db
-    .select({
-      id: pneus.id,
-      sulco_atual: pneus.sulco_atual,
-      dot: pneus.dot,
-    })
+  const todosPneus = db
+    .select({ sulco_atual: pneus.sulco_atual, dot: pneus.dot })
     .from(pneus)
-    .where(isNull(pneus.excluido_em));
+    .where(isNull(pneus.excluido_em))
+    .all();
 
   let sulcoCritico = 0;
   let sulcoAtencao = 0;
@@ -135,129 +78,102 @@ notificacoesRouter.get('/', async (c) => {
 
   for (const p of todosPneus) {
     const s = p.sulco_atual != null ? Number(p.sulco_atual) : null;
-    if (s != null) {
-      if (s < SULCO_CRITICO_MM) sulcoCritico++;
-      else if (s < SULCO_ATENCAO_MM) sulcoAtencao++;
+    if (s != null && Number.isFinite(s)) {
+      if (s < config.sulco_critico_mm) sulcoCritico++;
+      else if (s < config.sulco_atencao_mm) sulcoAtencao++;
     }
 
     const anos = idadeDotEmAnos(p.dot);
     if (anos !== null) {
-      if (anos >= DOT_VENCIDO_ANOS) dotVencido++;
-      else if (anos >= DOT_ATENCAO_ANOS) dotAtencao++;
+      if (anos >= config.dot_vencido_anos) dotVencido++;
+      else if (anos >= config.dot_atencao_anos) dotAtencao++;
     }
   }
 
-  /* ---------- LIXEIRA (30+ dias) ---------- */
+  /* ---------- LIXEIRA (antigos) ---------- */
 
-  const limiteLixeira = daquiXDiasISO(-LIXEIRA_ANTIGA_DIAS);
-
-  const [lixeiraAtivos, lixeiraSub, lixeiraPneus, lixeiraEventos] =
-    await Promise.all([
-      db
-        .select({ n: sql<number>`count(*)` })
-        .from(ativos)
-        .where(
-          and(
-            isNotNull(ativos.excluido_em),
-            lt(ativos.excluido_em, limiteLixeira),
-          ),
-        ),
-      db
-        .select({ n: sql<number>`count(*)` })
-        .from(subAtivos)
-        .where(
-          and(
-            isNotNull(subAtivos.excluido_em),
-            lt(subAtivos.excluido_em, limiteLixeira),
-          ),
-        ),
-      db
-        .select({ n: sql<number>`count(*)` })
-        .from(pneus)
-        .where(
-          and(
-            isNotNull(pneus.excluido_em),
-            lt(pneus.excluido_em, limiteLixeira),
-          ),
-        ),
-      db
-        .select({ n: sql<number>`count(*)` })
-        .from(eventos)
-        .where(
-          and(
-            isNotNull(eventos.excluido_em),
-            lt(eventos.excluido_em, limiteLixeira),
-          ),
-        ),
-    ]);
-
-  const lixeiraAntigos30d =
-    Number(lixeiraAtivos[0]?.n ?? 0) +
-    Number(lixeiraSub[0]?.n ?? 0) +
-    Number(lixeiraPneus[0]?.n ?? 0) +
-    Number(lixeiraEventos[0]?.n ?? 0);
+  const limiteLixeira = relogio.daquiXDiasISO(-config.lixeira_antiga_dias);
+  const n = (linha: { n: number } | undefined) => Number(linha?.n ?? 0);
+  const lixeiraAntigos =
+    n(db.select({ n: sql<number>`count(*)` }).from(ativos)
+      .where(and(isNotNull(ativos.excluido_em), lt(ativos.excluido_em, limiteLixeira))).get()) +
+    n(db.select({ n: sql<number>`count(*)` }).from(subAtivos)
+      .where(and(isNotNull(subAtivos.excluido_em), lt(subAtivos.excluido_em, limiteLixeira))).get()) +
+    n(db.select({ n: sql<number>`count(*)` }).from(pneus)
+      .where(and(isNotNull(pneus.excluido_em), lt(pneus.excluido_em, limiteLixeira))).get()) +
+    n(db.select({ n: sql<number>`count(*)` }).from(eventos)
+      .where(and(isNotNull(eventos.excluido_em), lt(eventos.excluido_em, limiteLixeira))).get());
 
   /* ---------- ATIVOS ---------- */
 
-  const ativosBloqueados = await db
-    .select({ n: sql<number>`count(*)` })
-    .from(ativos)
-    .where(and(isNull(ativos.excluido_em), eq(ativos.disponivel, false)));
-
-  const ativosComPendencias = await db
-    .select({ n: sql<number>`count(*)` })
-    .from(ativos)
-    .where(
-      and(
-        isNull(ativos.excluido_em),
-        sql`CAST(${ativos.pendencias_abertas} AS INTEGER) > 0`,
-      ),
+  const contar = (cond: ReturnType<typeof sql>) =>
+    Number(
+      db
+        .select({ n: sql<number>`count(*)` })
+        .from(ativos)
+        .where(and(isNull(ativos.excluido_em), cond))
+        .get()?.n ?? 0,
     );
 
-  const ativosSemChecklist = await db
-    .select({ n: sql<number>`count(*)` })
-    .from(ativos)
-    .where(
-      and(
-        isNull(ativos.excluido_em),
-        sql`(${ativos.link_checklist} IS NULL OR ${ativos.link_checklist} = '')`,
-      ),
-    );
+  const bloqueados = contar(eq(ativos.disponivel, false));
+  const comPendencias = contar(sql`CAST(${ativos.pendencias_abertas} AS INTEGER) > 0`);
+  const semChecklist = contar(sql`(${ativos.link_checklist} IS NULL OR ${ativos.link_checklist} = '')`);
 
-  /* ---------- SUB-ATIVOS SEM CLASSE ---------- */
+  const subSemClasse = Number(
+    db
+      .select({ n: sql<number>`count(*)` })
+      .from(subAtivos)
+      .where(
+        and(
+          isNull(subAtivos.excluido_em),
+          sql`(${subAtivos.classe} IS NULL OR ${subAtivos.classe} = 'ND')`,
+        ),
+      )
+      .get()?.n ?? 0,
+  );
 
-  const subSemClasse = await db
-    .select({ n: sql<number>`count(*)` })
-    .from(subAtivos)
-    .where(
-      and(
-        isNull(subAtivos.excluido_em),
-        sql`(${subAtivos.classe} IS NULL OR ${subAtivos.classe} = 'ND')`,
-      ),
-    );
+  /* ---------- ALERTAS PERSONALIZADOS ---------- */
+
+  const cache = new Map<Entidade, RegistroComRotulo[]>();
+  const personalizados = listarAtivas()
+    .map((regra) => {
+      const { total, amostra } = avaliar(regra, config, cache);
+      return {
+        id: regra.id,
+        nome: regra.nome,
+        severidade: regra.severidade,
+        entidade: regra.entidade,
+        href: ENTIDADES[regra.entidade].href,
+        plural: ENTIDADES[regra.entidade].plural,
+        total,
+        amostra,
+      };
+    })
+    .filter((a) => a.total > 0);
+
+  /* ---------- BACKUP ---------- */
+
+  const ultimoBackup = listarBackups()[0]?.criado_em ?? null;
 
   return c.json({
+    config: {
+      sulco_critico_mm: config.sulco_critico_mm,
+      sulco_atencao_mm: config.sulco_atencao_mm,
+      dot_atencao_anos: config.dot_atencao_anos,
+      dot_vencido_anos: config.dot_vencido_anos,
+      evento_vencendo_dias: config.evento_vencendo_dias,
+      lixeira_antiga_dias: config.lixeira_antiga_dias,
+    },
     eventos: {
-      vencidos: Number(eventosVencidos[0]?.n ?? 0),
-      vencendo7d: proximos.length,
-      proximos,
+      vencidos,
+      vencendo: proximos.length,
+      proximos: proximos.slice(0, 10),
     },
-    pneus: {
-      sulcoCritico,
-      sulcoAtencao,
-      dotVencido,
-      dotAtencao,
-    },
-    lixeira: {
-      antigos30d: lixeiraAntigos30d,
-    },
-    ativos: {
-      bloqueados: Number(ativosBloqueados[0]?.n ?? 0),
-      comPendencias: Number(ativosComPendencias[0]?.n ?? 0),
-      semChecklist: Number(ativosSemChecklist[0]?.n ?? 0),
-    },
-    subAtivos: {
-      semClasse: Number(subSemClasse[0]?.n ?? 0),
-    },
+    pneus: { sulcoCritico, sulcoAtencao, dotVencido, dotAtencao },
+    lixeira: { antigos: lixeiraAntigos },
+    ativos: { bloqueados, comPendencias, semChecklist },
+    subAtivos: { semClasse: subSemClasse },
+    personalizados,
+    backup: { ultimoEm: ultimoBackup, intervaloHoras: config.backup_intervalo_horas },
   });
 });

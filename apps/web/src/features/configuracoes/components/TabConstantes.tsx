@@ -9,6 +9,7 @@ import {
   Search,
 } from 'lucide-react';
 import { ConfigCard } from './ConfigCard';
+import { ContratosCard } from './ContratosCard';
 import { useQuery } from '@tanstack/react-query';
 import { apiFetch } from '@/lib/api/client';
 
@@ -16,7 +17,7 @@ import { apiFetch } from '@/lib/api/client';
    TIPOS DE CONSTANTES
    ============================================================ */
 
-type TipoConstante = 'contratos' | 'tipos' | 'marcas' | 'status' | 'posicoes';
+type TipoConstante = 'tipos' | 'marcas' | 'status' | 'posicoes';
 
 type ConstanteConfig = {
   id: TipoConstante;
@@ -29,15 +30,6 @@ type ConstanteConfig = {
 };
 
 const CONSTANTES: ConstanteConfig[] = [
-  {
-    id: 'contratos',
-    titulo: 'Contratos',
-    descricao: 'Siglas de contratos usadas nos ativos',
-    icone: Layers,
-    cor: 'accent',
-    endpoint: '/contratos',
-    campo: 'sigla',
-  },
   {
     id: 'tipos',
     titulo: 'Tipos de Ativo',
@@ -91,13 +83,6 @@ function BlocoConstante({ config }: { config: ConstanteConfig }) {
 
   const valores: string[] = useMemo(() => {
     if (!data) return [];
-    // /contratos devolve uma lista de objetos; os demais, { campo: string[] }
-    if (Array.isArray(data)) {
-      return data
-        .map((c) => (c as Record<string, unknown>)[config.campo])
-        .filter((v): v is string => typeof v === 'string' && v.trim() !== '')
-        .sort();
-    }
     const v = (data as Record<string, unknown>)[config.campo];
     return Array.isArray(v) ? [...(v as string[])].sort() : [];
   }, [config, data]);
@@ -167,8 +152,9 @@ export function TabConstantes() {
             Constantes do sistema
           </span>
           <span className="text-[10px] leading-snug text-text-sec">
-            Valores que já aparecem nos dados cadastrados (somente leitura).
-            Eles surgem sozinhos ao cadastrar ou importar registros. As listas
+            Os contratos podem ser criados, renomeados e excluídos aqui. As demais
+            listas só mostram o que já aparece nos dados cadastrados (somente
+            leitura): surgem sozinhas ao cadastrar ou importar. As listas
             de sugestões dos formulários ficam em{' '}
             <code className="rounded bg-hover px-1">src/config/opcoes.json</code>.
           </span>
@@ -176,6 +162,7 @@ export function TabConstantes() {
       </div>
 
       <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
+        <ContratosCard />
         {CONSTANTES.map((c) => (
           <BlocoConstante key={c.id} config={c} />
         ))}

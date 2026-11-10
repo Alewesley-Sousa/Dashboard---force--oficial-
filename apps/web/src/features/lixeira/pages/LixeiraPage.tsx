@@ -29,7 +29,7 @@ import {
   type ItemGenerico,
 } from '../hooks/useLixeira';
 import { cn } from '@/lib/utils';
-import { LIXEIRA_ANTIGA_DIAS } from '@force/shared';
+import { useConfiguracoes } from '@/features/configuracoes/hooks/useConfiguracoes';
 
 /* ============================================================
    HELPERS
@@ -93,6 +93,8 @@ function StatCard({
    ============================================================ */
 
 export function LixeiraPage() {
+  const { config } = useConfiguracoes();
+  const diasAntigo = config.lixeira_antiga_dias;
   const [tipo, setTipo] = useState<TipoLixeira>('ativos');
   const [busca, setBusca] = useState('');
   const [buscaDebounced, setBuscaDebounced] = useState('');
@@ -223,7 +225,7 @@ export function LixeiraPage() {
     (i) => formatarTempoExcluido(i.excluido_em).diasAtras <= 7,
   ).length;
   const antigos = itemsMapeados.filter(
-    (i) => formatarTempoExcluido(i.excluido_em).diasAtras > LIXEIRA_ANTIGA_DIAS,
+    (i) => formatarTempoExcluido(i.excluido_em).diasAtras > diasAntigo,
   ).length;
 
   const temFiltro = !!busca || filtroPeriodo !== 'todos';
@@ -308,7 +310,7 @@ export function LixeiraPage() {
         />
         <StatCard
           icone={AlertTriangle}
-          label="Antigos (>30d)"
+          label={`Antigos (>${diasAntigo}d)`}
           valor={antigos}
           cor={antigos > 0 ? 'ruim' : 'neutro'}
         />

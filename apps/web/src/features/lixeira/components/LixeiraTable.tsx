@@ -1,3 +1,4 @@
+import { useConfiguracoes } from '@/features/configuracoes/hooks/useConfiguracoes';
 import { useState } from 'react';
 import {
   RotateCcw,
@@ -180,6 +181,8 @@ export function LixeiraTable({
   onRestaurar,
   restaurando,
 }: Props) {
+  const { config } = useConfiguracoes();
+  const diasAntigo = config.lixeira_antiga_dias;
   const [expandidos, setExpandidos] = useState<Set<string | number>>(new Set());
   const config = ENTIDADES_CONFIG[tipo];
 
@@ -237,7 +240,7 @@ export function LixeiraTable({
           <tbody>
             {items.map((item, index) => {
               const tempo = formatarTempoExcluido(item.excluido_em);
-              const corTempo = corTempoExcluido(tempo.diasAtras);
+              const corTempo = corTempoExcluido(tempo.diasAtras, diasAntigo);
               const estaExpandido = expandidos.has(item.id);
               const estaRestaurando = restaurando === item.codigo;
 

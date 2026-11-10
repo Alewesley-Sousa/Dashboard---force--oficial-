@@ -1,4 +1,4 @@
-import { classificarSulco } from '@force/shared';
+import { classificarSulco, type LimitesSulco } from '@force/shared';
 import { type EixoParseado, PALETA_SUAVE, type Pneu, type SaudePneu, type VeiculoInfo } from './tipos';
 
 /* ============================================================
@@ -54,11 +54,11 @@ export function classificarTipoEixo(
    3) MÉTRICAS POR PNEU
    ============================================================ */
 
-export function calcularSaude(sulcoStr: string | null): SaudePneu {
+export function calcularSaude(sulcoStr: string | null, limites?: LimitesSulco): SaudePneu {
   if (!sulcoStr) return 'sem-dado';
   const sulco = Number.parseFloat(sulcoStr);
   if (!Number.isFinite(sulco)) return 'sem-dado';
-  return classificarSulco(sulco);
+  return classificarSulco(sulco, limites);
 }
 
 export function paletaSaude(s: SaudePneu) {

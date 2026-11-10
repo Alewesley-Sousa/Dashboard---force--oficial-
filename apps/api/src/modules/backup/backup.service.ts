@@ -1,6 +1,7 @@
 import { mkdirSync, readdirSync, renameSync, statSync, unlinkSync } from 'node:fs';
 import path from 'node:path';
 import { DATABASE_PATH, sqlite } from '@force/db/client';
+import { obterConfig } from '../configuracoes/configuracoes.service.js';
 
 /**
  * Backups do banco SQLite.
@@ -8,10 +9,10 @@ import { DATABASE_PATH, sqlite } from '@force/db/client';
  * Usa `sqlite.backup()` (API online do SQLite): gera uma cópia consistente
  * com a API rodando, sem precisar parar nada.
  *
- * Variáveis de ambiente:
- * - `BACKUP_DIR`             pasta dos backups (padrão: `<pasta do banco>/backups`)
- * - `BACKUP_INTERVALO_HORAS` intervalo do backup automático (padrão 24; 0 desliga)
- * - `BACKUP_MANTER`          quantos backups automáticos manter (padrão 14)
+ * Intervalo (0 desliga) e quantidade a manter vêm das configurações
+ * (Configurações → Regras); as variáveis `BACKUP_INTERVALO_HORAS` e
+ * `BACKUP_MANTER` servem de padrão inicial. `BACKUP_DIR` define a pasta
+ * (padrão: `<pasta do banco>/backups`).
  *
  * Backups manuais (botão na tela) nunca são apagados automaticamente.
  */
@@ -27,17 +28,14 @@ export type BackupInfo = {
 
 const NOME_RE = /^force-\d{8}-\d{6}-(auto|manual)\.sqlite$/;
 
-function numeroEnv(nome: string, padrao: number): number {
-  const n = Number(process.env[nome]);
-  return Number.isFinite(n) && n >= 0 ? n : padrao;
-}
-
 export const BACKUP_DIR = process.env.BACKUP_DIR
   ? path.resolve(process.env.BACKUP_DIR)
   : path.join(path.dirname(DATABASE_PATH), 'backups');
 
-export const INTERVALO_HORAS = numeroEnv('BACKUP_INTERVALO_HORAS', 24);
-export const MANTER = Math.max(1, Math.floor(numeroEnv('BACKUP_MANTER', 14)));
+export function configBackup() {
+  const c = obterConfig();
+  return { intervaloHoras: c.backup_intervalo_horas, manter: c.backup_manter };
+}
 
 export function nomeValido(nome: string): boolean {
   return NOME_RE.test(nome);
@@ -90,8 +88,9 @@ function carimbo(d = new Date()): string {
 }
 
 function rotacionar() {
+  const { manter } = configBackup();
   const automaticos = listar().filter((b) => b.origem === 'auto');
-  for (const antigo of automaticos.slice(MANTER)) {
+  for (const antigo of automaticos.slice(manter)) {
     try {
       unlinkSync(path.join(BACKUP_DIR, antigo.nome));
     } catch {
@@ -128,17 +127,18 @@ export function criarBackup(origem: Origem): Promise<BackupInfo> {
   return emAndamento;
 }
 
-/** Checa a cada 10 min; se o último backup passou do intervalo, cria um. */
+/**
+ * Checa a cada 10 min; se o último backup passou do intervalo configurado,
+ * cria um. O intervalo é relido a cada checagem, então mudar na tela vale
+ * sem reiniciar a API.
+ */
 export function iniciarAgendadorBackup() {
-  if (INTERVALO_HORAS <= 0) {
-    console.log('Backup automático desligado (BACKUP_INTERVALO_HORAS=0)');
-    return;
-  }
-  const intervaloMs = INTERVALO_HORAS * 3_600_000;
-
   const verificar = () => {
+    const { intervaloHoras } = configBackup();
+    if (intervaloHoras <= 0) return;
     const ultimo = listar()[0];
-    const vencido = !ultimo || Date.now() - new Date(ultimo.criado_em).getTime() >= intervaloMs;
+    const vencido =
+      !ultimo || Date.now() - new Date(ultimo.criado_em).getTime() >= intervaloHoras * 3_600_000;
     if (!vencido) return;
     criarBackup('auto')
       .then((b) => console.log(`Backup automático criado: ${b.nome}`))
@@ -147,5 +147,10 @@ export function iniciarAgendadorBackup() {
 
   setTimeout(verificar, 5_000).unref();
   setInterval(verificar, 600_000).unref();
-  console.log(`Backup automático a cada ${INTERVALO_HORAS}h em ${BACKUP_DIR} (mantém ${MANTER})`);
+  const { intervaloHoras, manter } = configBackup();
+  console.log(
+    intervaloHoras > 0
+      ? `Backup automático a cada ${intervaloHoras}h em ${BACKUP_DIR} (mantém ${manter})`
+      : 'Backup automático desligado (ligue em Configurações → Regras)',
+  );
 }

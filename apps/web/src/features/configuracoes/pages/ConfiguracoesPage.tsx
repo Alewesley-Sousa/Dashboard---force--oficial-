@@ -6,16 +6,19 @@ import {
   HardDrive,
   Plug,
   Info,
-  ShieldCheck,
+  SlidersHorizontal,
+  BellRing,
 } from 'lucide-react';
 import { TabGeral } from '../components/TabGeral';
 import { TabConstantes } from '../components/TabConstantes';
 import { TabBackup } from '../components/TabBackup';
+import { TabRegras } from '../components/TabRegras';
+import { TabAlertas } from '../components/TabAlertas';
 import { TabApi } from '../components/TabApi';
 import { TabSobre } from '../components/TabSobre';
 import { cn } from '@/lib/utils';
 
-type Aba = 'geral' | 'constantes' | 'backup' | 'api' | 'sobre';
+type Aba = 'geral' | 'regras' | 'alertas' | 'constantes' | 'backup' | 'api' | 'sobre';
 
 const ABAS: Array<{
   id: Aba;
@@ -32,6 +35,22 @@ const ABAS: Array<{
     descricao: 'Notificações, atalhos, ações',
     cor: 'text-accent',
     bg: 'bg-accent/10',
+  },
+  {
+    id: 'regras',
+    label: 'Regras',
+    icone: SlidersHorizontal,
+    descricao: 'Limites de pneu, prazos, lixeira',
+    cor: 'text-[#8F6D2E]',
+    bg: 'bg-c/10',
+  },
+  {
+    id: 'alertas',
+    label: 'Alertas',
+    icone: BellRing,
+    descricao: 'Crie alertas por condições',
+    cor: 'text-d',
+    bg: 'bg-d/10',
   },
   {
     id: 'constantes',
@@ -86,20 +105,16 @@ export function ConfiguracoesPage() {
                 Configurações
               </h1>
               <p className="text-[11.5px] text-text-sec">
-                Gerencie o sistema, constantes, backup e integrações
+                Gerencie regras, alertas, contratos, backup e integrações
               </p>
             </div>
           </div>
         </div>
 
-        <div className="flex items-center gap-1.5 rounded-lg border border-a/25 bg-a/[0.04] px-3 py-1.5 text-[10.5px] text-[#376F51]">
-          <ShieldCheck size={11} />
-          <span>Alterações salvas automaticamente</span>
-        </div>
       </div>
 
       {/* Abas como cards verticais (desktop) / pills (mobile) */}
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-7">
         {ABAS.map((aba) => {
           const ativa = abaAtiva === aba.id;
           const Icone = aba.icone;
@@ -147,6 +162,8 @@ export function ConfiguracoesPage() {
       {/* Conteúdo */}
       <div key={abaAtiva} style={{ animation: 'config-fade-in 250ms ease-out' }}>
         {abaAtiva === 'geral' && <TabGeral />}
+        {abaAtiva === 'regras' && <TabRegras />}
+        {abaAtiva === 'alertas' && <TabAlertas />}
         {abaAtiva === 'constantes' && <TabConstantes />}
         {abaAtiva === 'backup' && <TabBackup />}
         {abaAtiva === 'api' && <TabApi />}

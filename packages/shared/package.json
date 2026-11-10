@@ -9,7 +9,7 @@
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "test": "tsx --test src/domain/domain.test.ts src/schemas/schemas.test.ts"
+    "test": "tsx --test src/domain/domain.test.ts src/domain/regras.test.ts src/schemas/schemas.test.ts"
   },
   "dependencies": {
     "zod": "^3.23.8"

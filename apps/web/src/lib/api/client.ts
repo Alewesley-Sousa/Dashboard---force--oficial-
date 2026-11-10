@@ -14,7 +14,7 @@ export class ApiError extends Error {
   }
 }
 
-type Metodo = 'GET' | 'POST' | 'PATCH' | 'DELETE';
+type Metodo = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 
 type Opcoes = {
   method?: Metodo;
@@ -64,6 +64,8 @@ export async function apiFetch<T>(path: string, opts: Opcoes = {}): Promise<T> {
       erroBody?.error?.details,
     );
   }
+
+  if (res.status === 204) return undefined as T;
 
   const data = await res.json();
 

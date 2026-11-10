@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { type EixoParseado, PALETA_SUAVE, type Pneu } from './tipos';
+import { useLimitesSulco } from '@/features/configuracoes/hooks/useConfiguracoes';
 import { calcularSaude, codigoCurto, paletaSaude, posicaoRodagem, tooltipPneu } from './dados';
 
 /* ============================================================
@@ -66,7 +67,8 @@ export function PneuDesenhado({
   w?: number;
   h?: number;
 }) {
-  const saude = calcularSaude(pneu.sulco_atual);
+  const limites = useLimitesSulco();
+  const saude = calcularSaude(pneu.sulco_atual, limites);
   const paleta = paletaSaude(saude);
   const [hovered, setHovered] = useState(false);
 
@@ -259,8 +261,9 @@ export function EixoVisual({
         ? 'rgba(90, 98, 112, 0.45)'
         : 'rgba(152, 160, 174, 0.40)';
 
+  const limites = useLimitesSulco();
   const todasSaude = [...eixo.pneusEsq, ...eixo.pneusDir].map((p) =>
-    calcularSaude(p.sulco_atual),
+    calcularSaude(p.sulco_atual, limites),
   );
   const temCritico = todasSaude.includes('critico');
   const temAtencao = todasSaude.includes('atencao');
@@ -360,7 +363,8 @@ export function Chassi({
    ============================================================ */
 
 export function PneuRealista({ pneu, size = 80 }: { pneu: Pneu; size?: number }) {
-  const saude = calcularSaude(pneu.sulco_atual);
+  const limites = useLimitesSulco();
+  const saude = calcularSaude(pneu.sulco_atual, limites);
   const paleta = paletaSaude(saude);
   const [hovered, setHovered] = useState(false);
 

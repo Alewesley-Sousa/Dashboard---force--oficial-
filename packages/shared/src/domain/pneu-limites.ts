@@ -1,9 +1,9 @@
 /**
  * @module @force/shared/domain/pneu-limites
  *
- * Limites de sulco e de idade (DOT) dos pneus. É a **única** definição:
- * a API (notificações) e o frontend (esquema de pneus, textos de alerta)
- * usam estes valores. Para mudar um limite, mude aqui.
+ * Limites de sulco e de idade (DOT) dos pneus. Os valores abaixo são os
+ * **padrões**; o dono pode ajustá-los em Configurações → Regras (ver
+ * `configuracoes.ts`). Quem classifica deve receber os limites em vigor.
  */
 
 /** Sulco abaixo disto (mm) é crítico: trocar já. */
@@ -17,10 +17,15 @@ export const DOT_ATENCAO_ANOS = 4;
 
 export type SaudeSulco = 'critico' | 'atencao' | 'bom';
 
-/** Classifica o sulco (mm): `< 3` crítico, `< 5` atenção, senão bom. */
-export function classificarSulco(sulcoMm: number): SaudeSulco {
-  if (sulcoMm < SULCO_CRITICO_MM) return 'critico';
-  if (sulcoMm < SULCO_ATENCAO_MM) return 'atencao';
+export type LimitesSulco = { critico: number; atencao: number };
+
+/** Classifica o sulco (mm): abaixo do crítico, abaixo da atenção, senão bom. */
+export function classificarSulco(
+  sulcoMm: number,
+  limites: LimitesSulco = { critico: SULCO_CRITICO_MM, atencao: SULCO_ATENCAO_MM },
+): SaudeSulco {
+  if (sulcoMm < limites.critico) return 'critico';
+  if (sulcoMm < limites.atencao) return 'atencao';
   return 'bom';
 }
 

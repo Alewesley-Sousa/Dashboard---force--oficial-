@@ -1,5 +1,5 @@
 import { Truck } from 'lucide-react';
-import { SULCO_ATENCAO_MM, SULCO_CRITICO_MM } from '@force/shared';
+import { useLimitesSulco } from '@/features/configuracoes/hooks/useConfiguracoes';
 import { cn } from '@/lib/utils';
 import { PALETA_SUAVE, type VeiculoInfo } from './tipos';
 import { type Agrupamento } from './dados';
@@ -60,19 +60,20 @@ export function PainelEstatisticas({
    ============================================================ */
 
 export function Legenda() {
+  const limites = useLimitesSulco();
   return (
     <div className="flex flex-wrap items-center justify-center gap-3 rounded-lg border border-border-sub bg-subcard px-3 py-2 text-[10px]">
       <span className="flex items-center gap-1.5">
         <span className="h-3 w-3 rounded-sm border" style={{ borderColor: PALETA_SUAVE.bom.stroke, backgroundColor: PALETA_SUAVE.bom.fill }} />
-        <span className="text-text-sec">Bom (≥{SULCO_ATENCAO_MM}mm)</span>
+        <span className="text-text-sec">Bom (≥{limites.atencao}mm)</span>
       </span>
       <span className="flex items-center gap-1.5">
         <span className="h-3 w-3 rounded-sm border" style={{ borderColor: PALETA_SUAVE.atencao.stroke, backgroundColor: PALETA_SUAVE.atencao.fill }} />
-        <span className="text-text-sec">Atenção ({SULCO_CRITICO_MM}-{SULCO_ATENCAO_MM}mm)</span>
+        <span className="text-text-sec">Atenção ({limites.critico}-{limites.atencao}mm)</span>
       </span>
       <span className="flex items-center gap-1.5">
         <span className="h-3 w-3 rounded-sm border" style={{ borderColor: PALETA_SUAVE.critico.stroke, backgroundColor: PALETA_SUAVE.critico.fill }} />
-        <span className="text-text-sec">Crítico (&lt;{SULCO_CRITICO_MM}mm)</span>
+        <span className="text-text-sec">Crítico (&lt;{limites.critico}mm)</span>
       </span>
       <span className="flex items-center gap-1.5">
         <span className="h-3 w-3 rounded-sm border" style={{ borderColor: PALETA_SUAVE['sem-dado'].stroke, backgroundColor: PALETA_SUAVE['sem-dado'].fill }} />
