@@ -181,8 +181,8 @@ export function LixeiraTable({
   onRestaurar,
   restaurando,
 }: Props) {
-  const { config } = useConfiguracoes();
-  const diasAntigo = config.lixeira_antiga_dias;
+  const { config: regras } = useConfiguracoes();
+  const diasAntigo = regras.lixeira_antiga_dias;
   const [expandidos, setExpandidos] = useState<Set<string | number>>(new Set());
   const config = ENTIDADES_CONFIG[tipo];
 
