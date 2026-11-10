@@ -1,3 +1,4 @@
+import { CLASSES, LEGENDAS } from '@force/shared';
 import opcoes from '@/config/opcoes.json';
 
 /* ---------- Listas padrão (vindas do JSON) ---------- */
@@ -32,13 +33,7 @@ export const EIXOS_PNEU_OPCOES = toOpcoes(EIXOS_PNEU);
 export const LADOS_PNEU_OPCOES = toOpcoes(LADOS_PNEU);
 
 /* ---------- Classes (domínio fixo) ---------- */
-export const CLASSES_OPCOES = [
-  { valor: 'A', label: 'A — Apto' },
-  { valor: 'B', label: 'B — Apto c/ pendências' },
-  { valor: 'C', label: 'C — Crítico' },
-  { valor: 'D', label: 'D — Inapto' },
-  { valor: 'ND', label: 'N/D — Não definido' },
-];
+export const CLASSES_OPCOES = CLASSES.map((c) => ({ valor: c, label: LEGENDAS[c] }));
 
 /* ---------- Util ---------- */
 export function uniq(arr: string[]): string[] {

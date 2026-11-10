@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 
-export type Classe = 'A' | 'B' | 'C' | 'D' | 'ND';
+import type { Classe } from '@force/shared';
+export type { Classe };
 
 export type Filtros = {
   contrato: string;

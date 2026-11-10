@@ -2,17 +2,21 @@
 import { Hono } from 'hono';
 import { and, isNull, isNotNull, eq, gt, lt, sql } from 'drizzle-orm';
 import { db } from '@force/db';
+import {
+  DOT_ATENCAO_ANOS,
+  DOT_VENCIDO_ANOS,
+  LIXEIRA_ANTIGA_DIAS,
+  SULCO_ATENCAO_MM,
+  SULCO_CRITICO_MM,
+  idadeDotEmAnos,
+} from '@force/shared';
 import { ativos, eventos, pneus, subAtivos } from '@force/db/schema';
 
 /* ============================================================
    CONSTANTES DE REGRA DE NEGÓCIO
    ============================================================ */
 
-const SULCO_CRITICO_MM = 3;
-const SULCO_ATENCAO_MM = 5;
-const DOT_VENCIDO_ANOS = 5;
-const DOT_ATENCAO_ANOS = 4;
-const LIXEIRA_ANTIGA_DIAS = 30;
+// Limites de pneu e de lixeira: ver @force/shared (domain/pneu-limites).
 const EVENTO_VENCENDO_DIAS = 7;
 
 /* ============================================================
@@ -46,25 +50,6 @@ function daquiXDiasISO(dias: number): string {
 function diasEntre(deISO: string, ateISO: string): number {
   const ms = (iso: string) => Date.parse(`${iso.slice(0, 10)}T00:00:00Z`);
   return Math.round((ms(ateISO) - ms(deISO)) / 86_400_000);
-}
-
-/** Converte DOT "WWYY" (ex: "2318" = semana 23 de 2018) para Date. */
-function parseDOT(dot: string | null | undefined): Date | null {
-  if (!dot) return null;
-  const limpo = String(dot).replace(/\D/g, '');
-  if (limpo.length !== 4) return null;
-  const semana = Number(limpo.slice(0, 2));
-  const ano2 = Number(limpo.slice(2, 4));
-  if (semana < 1 || semana > 53) return null;
-  const ano = 2000 + ano2;
-  const base = new Date(ano, 0, 1);
-  base.setDate(base.getDate() + (semana - 1) * 7);
-  return base;
-}
-
-function anosDesde(d: Date): number {
-  const diffMs = Date.now() - d.getTime();
-  return diffMs / (365.25 * 86400000);
 }
 
 /* ============================================================
@@ -155,9 +140,8 @@ notificacoesRouter.get('/', async (c) => {
       else if (s < SULCO_ATENCAO_MM) sulcoAtencao++;
     }
 
-    const dotDate = parseDOT(p.dot);
-    if (dotDate) {
-      const anos = anosDesde(dotDate);
+    const anos = idadeDotEmAnos(p.dot);
+    if (anos !== null) {
       if (anos >= DOT_VENCIDO_ANOS) dotVencido++;
       else if (anos >= DOT_ATENCAO_ANOS) dotAtencao++;
     }

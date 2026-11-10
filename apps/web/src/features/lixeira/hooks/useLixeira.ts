@@ -4,6 +4,7 @@ import type { AtivoResponse } from '@/features/ativos/hooks/useAtivosMutations';
 import type { SubAtivoResponse } from '@/features/sub-ativos/hooks/useSubAtivosMutations';
 import type { PneuResponse } from '@/features/pneus/hooks/usePneusMutations';
 import type { EventoResponse } from '@/features/eventos/hooks/useEventosMutations';
+import { LIXEIRA_ANTIGA_DIAS } from '@force/shared';
 
 export type TipoLixeira = 'ativos' | 'sub-ativos' | 'pneus' | 'eventos';
 
@@ -155,7 +156,7 @@ export function formatarTempoExcluido(dataISO: string): {
 
 export function corTempoExcluido(diasAtras: number): string {
   if (diasAtras <= 7) return 'text-[#4A9E72]';
-  if (diasAtras <= 30) return 'text-[#8F6D2E]';
+  if (diasAtras <= LIXEIRA_ANTIGA_DIAS) return 'text-[#8F6D2E]';
   return 'text-[#B85450]';
 }
 

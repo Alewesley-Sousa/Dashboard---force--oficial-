@@ -14,6 +14,7 @@ import {
 import { apiFetch } from '@/lib/api/client';
 import { cn } from '@/lib/utils';
 import { AnimatedModal } from '@/components/ui/AnimatedModal';
+import { classificarSulco } from '@force/shared';
 
 /* ============================================================
    1) TIPOS E CONSTANTES
@@ -152,9 +153,7 @@ function calcularSaude(sulcoStr: string | null): SaudePneu {
   if (!sulcoStr) return 'sem-dado';
   const sulco = Number.parseFloat(sulcoStr);
   if (!Number.isFinite(sulco)) return 'sem-dado';
-  if (sulco < 3) return 'critico';
-  if (sulco < 6) return 'atencao';
-  return 'bom';
+  return classificarSulco(sulco);
 }
 
 function paletaSaude(s: SaudePneu) {

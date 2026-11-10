@@ -10,6 +10,14 @@ import {
   extrairNumeroCodigo,
   formatarCodigo,
   proximoCodigoDe,
+  classificarSulco,
+  dataFabricacaoDot,
+  idadeDotEmAnos,
+  SULCO_CRITICO_MM,
+  SULCO_ATENCAO_MM,
+  CLASSES,
+  LEGENDAS,
+  ORDEM_CLASSE,
 } from '../index.js';
 
 test('calcularDisponibilidade: ND fica fora do total e do percentual', () => {
@@ -111,4 +119,38 @@ test('proximoCodigoDe: usa o maior número, não a ordem alfabética', () => {
 test('proximoCodigoDe: ignora outros prefixos e códigos fora do padrão', () => {
   assert.equal(proximoCodigoDe(['VT0500', 'VP0003', 'VPX'], 'VP'), 'VP0004');
   assert.equal(proximoCodigoDe(['PNEU9', 'P0007'], 'P'), 'P0008');
+});
+
+test('classificarSulco: limites de 3 mm (crítico) e 5 mm (atenção)', () => {
+  assert.equal(SULCO_CRITICO_MM, 3);
+  assert.equal(SULCO_ATENCAO_MM, 5);
+  assert.equal(classificarSulco(2.9), 'critico');
+  assert.equal(classificarSulco(3), 'atencao');
+  assert.equal(classificarSulco(4.9), 'atencao');
+  assert.equal(classificarSulco(5), 'bom');
+  assert.equal(classificarSulco(12), 'bom');
+});
+
+test('dataFabricacaoDot: lê "WWYY" e rejeita formatos inválidos', () => {
+  const d = dataFabricacaoDot('2318');
+  assert.ok(d);
+  assert.equal(d.getFullYear(), 2018);
+  assert.equal(dataFabricacaoDot('23'), null);
+  assert.equal(dataFabricacaoDot('0018'), null);
+  assert.equal(dataFabricacaoDot('5418'), null);
+  assert.equal(dataFabricacaoDot('abcd'), null);
+  assert.equal(dataFabricacaoDot(null), null);
+});
+
+test('idadeDotEmAnos: calcula a idade a partir do DOT', () => {
+  const anos = idadeDotEmAnos('2318', new Date(2026, 0, 1));
+  assert.ok(anos !== null && anos > 7.5 && anos < 7.7);
+  assert.equal(idadeDotEmAnos('xx', new Date(2026, 0, 1)), null);
+});
+
+test('classes: toda classe tem legenda e ordem de gravidade única', () => {
+  for (const c of CLASSES) assert.ok(LEGENDAS[c]);
+  const ordens = CLASSES.map((c) => ORDEM_CLASSE[c]);
+  assert.equal(new Set(ordens).size, CLASSES.length);
+  assert.ok(ORDEM_CLASSE.D < ORDEM_CLASSE.C && ORDEM_CLASSE.C < ORDEM_CLASSE.A);
 });

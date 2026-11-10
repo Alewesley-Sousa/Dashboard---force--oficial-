@@ -2,6 +2,12 @@
 import { useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { apiFetch } from '@/lib/api/client';
+import {
+  DOT_ATENCAO_ANOS,
+  DOT_VENCIDO_ANOS,
+  SULCO_ATENCAO_MM,
+  SULCO_CRITICO_MM,
+} from '@force/shared';
 
 /* ============================================================
    TIPOS
@@ -200,7 +206,7 @@ const q = useQuery({
       lista.push({
         id: `pneus-sulco-critico:${d.pneus.sulcoCritico}`,
         tipo: 'alerta',
-        titulo: `${d.pneus.sulcoCritico} pneu${d.pneus.sulcoCritico > 1 ? 's' : ''} com sulco crítico (< 3mm)`,
+        titulo: `${d.pneus.sulcoCritico} pneu${d.pneus.sulcoCritico > 1 ? 's' : ''} com sulco crítico (< ${SULCO_CRITICO_MM}mm)`,
         descricao:
           'Pneus abaixo do limite de segurança. Providencie substituição imediata.',
         tempo: 'agora',
@@ -214,7 +220,7 @@ const q = useQuery({
       lista.push({
         id: `pneus-sulco-atencao:${d.pneus.sulcoAtencao}`,
         tipo: 'aviso',
-        titulo: `${d.pneus.sulcoAtencao} pneu${d.pneus.sulcoAtencao > 1 ? 's' : ''} com sulco entre 3–5mm`,
+        titulo: `${d.pneus.sulcoAtencao} pneu${d.pneus.sulcoAtencao > 1 ? 's' : ''} com sulco entre ${SULCO_CRITICO_MM}–${SULCO_ATENCAO_MM}mm`,
         descricao:
           'Pneus próximos do limite. Planeje a substituição nas próximas revisões.',
         tempo: 'agora',
@@ -228,9 +234,9 @@ const q = useQuery({
       lista.push({
         id: `pneus-dot-vencido:${d.pneus.dotVencido}`,
         tipo: 'alerta',
-        titulo: `${d.pneus.dotVencido} pneu${d.pneus.dotVencido > 1 ? 's' : ''} com DOT vencido (> 5 anos)`,
+        titulo: `${d.pneus.dotVencido} pneu${d.pneus.dotVencido > 1 ? 's' : ''} com DOT vencido (≥ ${DOT_VENCIDO_ANOS} anos)`,
         descricao:
-          'Pneus com mais de 5 anos de fabricação. Risco de falha estrutural.',
+          `Pneus com ${DOT_VENCIDO_ANOS} anos ou mais de fabricação. Risco de falha estrutural.`,
         tempo: 'agora',
         lida: false,
         acao: { label: 'Ver pneus', href: '/pneus' },
@@ -242,7 +248,7 @@ const q = useQuery({
       lista.push({
         id: `pneus-dot-atencao:${d.pneus.dotAtencao}`,
         tipo: 'aviso',
-        titulo: `${d.pneus.dotAtencao} pneu${d.pneus.dotAtencao > 1 ? 's' : ''} com DOT entre 4–5 anos`,
+        titulo: `${d.pneus.dotAtencao} pneu${d.pneus.dotAtencao > 1 ? 's' : ''} com DOT entre ${DOT_ATENCAO_ANOS}–${DOT_VENCIDO_ANOS} anos`,
         descricao: 'Pneus se aproximando do limite de validade.',
         tempo: 'agora',
         lida: false,

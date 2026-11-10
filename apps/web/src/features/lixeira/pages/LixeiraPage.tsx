@@ -29,6 +29,7 @@ import {
   type ItemGenerico,
 } from '../hooks/useLixeira';
 import { cn } from '@/lib/utils';
+import { LIXEIRA_ANTIGA_DIAS } from '@force/shared';
 
 /* ============================================================
    HELPERS
@@ -222,7 +223,7 @@ export function LixeiraPage() {
     (i) => formatarTempoExcluido(i.excluido_em).diasAtras <= 7,
   ).length;
   const antigos = itemsMapeados.filter(
-    (i) => formatarTempoExcluido(i.excluido_em).diasAtras > 30,
+    (i) => formatarTempoExcluido(i.excluido_em).diasAtras > LIXEIRA_ANTIGA_DIAS,
   ).length;
 
   const temFiltro = !!busca || filtroPeriodo !== 'todos';

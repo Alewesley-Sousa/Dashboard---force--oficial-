@@ -1,19 +1,17 @@
 import { and, eq, sql, asc, inArray, isNull } from 'drizzle-orm';
 import { db } from '@force/db/client';
 import { ativos, subAtivos, eventos } from '@force/db/schema';
-import { calcularDisponibilidade } from '@force/shared';
+import { ORDEM_CLASSE, calcularDisponibilidade, diasDesde as diasDesdeData } from '@force/shared';
+import type { Classe } from '@force/shared';
 import type { Filtros } from './dashboard.schemas.js';
-
-type Classe = 'A' | 'B' | 'C' | 'D' | 'ND';
 
 const CLASSE_VAZIA = (): Record<Classe, number> => ({ A: 0, B: 0, C: 0, D: 0, ND: 0 });
 
-/** Dias desde a data. "Agora" é lido a cada chamada (não no boot do servidor). */
+/** Dias desde a data; 0 se vazia ou inválida. "Agora" é lido a cada chamada. */
 function diasDesde(dataISO: string | null | undefined): number {
   if (!dataISO) return 0;
-  const d = new Date(dataISO);
-  if (isNaN(d.getTime())) return 0;
-  return Math.floor((Date.now() - d.getTime()) / (1000 * 60 * 60 * 24));
+  const n = diasDesdeData(dataISO);
+  return Number.isNaN(n) ? 0 : n;
 }
 
 function resolverFoco(codigo?: string) {
@@ -381,13 +379,11 @@ export function obterTopAtivos(f: Filtros) {
     .where(where)
     .all();
 
-  const ordemClasse: Record<Classe, number> = { D: 0, C: 1, B: 2, A: 3, ND: 4 };
-
   rows.sort((a, b) => {
     const classeA = (a.classe ?? 'ND') as Classe;
     const classeB = (b.classe ?? 'ND') as Classe;
-    const oa = ordemClasse[classeA];
-    const ob = ordemClasse[classeB];
+    const oa = ORDEM_CLASSE[classeA];
+    const ob = ORDEM_CLASSE[classeB];
     if (oa !== ob) return oa - ob;
     const da = a.dataMaisAntiga ?? '9999-12-31';
     const db2 = b.dataMaisAntiga ?? '9999-12-31';
@@ -446,13 +442,11 @@ export function obterTopSubativos(f: Filtros) {
     .where(where)
     .all();
 
-  const ordemClasse: Record<Classe, number> = { D: 0, C: 1, B: 2, A: 3, ND: 4 };
-
   rows.sort((a, b) => {
     const classeA = (a.classe ?? 'ND') as Classe;
     const classeB = (b.classe ?? 'ND') as Classe;
-    const oa = ordemClasse[classeA];
-    const ob = ordemClasse[classeB];
+    const oa = ORDEM_CLASSE[classeA];
+    const ob = ORDEM_CLASSE[classeB];
     if (oa !== ob) return oa - ob;
     const da = a.dataMaisAntiga ?? '9999-12-31';
     const db2 = b.dataMaisAntiga ?? '9999-12-31';

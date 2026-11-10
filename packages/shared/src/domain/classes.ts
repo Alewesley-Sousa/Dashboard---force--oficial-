@@ -28,6 +28,24 @@ export const LABELS: Record<Classe, string> = {
   A: 'A', B: 'B', C: 'C', D: 'D', ND: 'N/D',
 };
 
+/** Texto longo de cada classe (legendas, filtros, formulários). */
+export const LEGENDAS: Record<Classe, string> = {
+  A: 'A — Apto',
+  B: 'B — Apto c/ pendências',
+  C: 'C — Crítico',
+  D: 'D — Inapto',
+  ND: 'N/D — Não definido',
+};
+
+/** Ordem de gravidade para listas "piores primeiro" (menor = mais grave). */
+export const ORDEM_CLASSE: Record<Classe, number> = {
+  D: 0,
+  C: 1,
+  B: 2,
+  A: 3,
+  ND: 4,
+};
+
 export function labelClasse(c: Classe): string {
   return LABELS[c];
 }
