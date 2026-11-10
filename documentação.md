@@ -11,6 +11,8 @@ Abaixo está o documento completo, estruturado para ser salvo como `docs/MIGRATI
 **Última atualização:** 2026-10-26
 **Responsável:** _(preencher)_
 
+> ⚠️ **Documento de planejamento (rascunho).** Parte do que está aqui ainda não existe no código: por exemplo, a spec OpenAPI e a página `/api/docs` (as rotas usam `Hono` simples, sem `createRoute`) e as fases de produção (autenticação, backup, deploy). Confira o código e o README da raiz antes de tomar este texto como verdade.
+
 ---
 
 ## Sumário
