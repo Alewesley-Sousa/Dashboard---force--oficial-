@@ -1,4 +1,17 @@
 /**
+ * @module @force/shared/domain/pneu
+ *
+ * Parsing e junção de posição de pneu.
+ *
+ * A planilha original traz a posição como string única
+ * (`"EIXO 1 - esquerdo"`, `"Estepe"`, `"Lado motorista (dianteiro)"`).
+ * O schema separa em `eixo` + `lado` via `parsearPosicao`, e o backend
+ * remonta via `juntarPosicao` pra manter compatibilidade.
+ */
+
+
+
+/**
  * Converte a string de posição do import ("EIXO 1 - esquerdo", "Estepe", etc.)
  * em { eixo, lado } separados.
  *

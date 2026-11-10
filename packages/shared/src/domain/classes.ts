@@ -1,3 +1,18 @@
+/**
+ * @module @force/shared/domain/classes
+ *
+ * Classes de criticidade (A/B/C/D/ND) e utilitários de cor/label.
+ *
+ * A classificação indica saúde do ativo:
+ * - `A` (verde) — ótimo estado
+ * - `B` (amarelo) — atenção
+ * - `C` (laranja) — degradado
+ * - `D` (vermelho) — crítico
+ * - `ND` (cinza) — não definido (planilha sem classe)
+ *
+ * `CORES` e `LABELS` são usados no frontend (badges, gráficos).
+ */
+
 export const CLASSES = ['A', 'B', 'C', 'D', 'ND'] as const;
 export type Classe = (typeof CLASSES)[number];
 

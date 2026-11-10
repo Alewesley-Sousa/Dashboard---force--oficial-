@@ -1,10 +1,24 @@
-export * from './domain/classes.js';
-export * from './domain/datas.js';
-export * from './domain/ativos.js';
-export * from './domain/disponibilidade.js';
-export * from './schemas/comum.js';
-export * from './schemas/ativo.js';
-export * from './schemas/sub-ativos.js';
-export * from './schemas/pneu.js';
-export * from './schemas/evento.js';
-export * from './domain/pneu.js';
+/**
+ * @module @force/shared
+ *
+ * Ponto de entrada do pacote `@force/shared`.
+ *
+ * Reúne três camadas:
+ *
+ * - **domain** — lógica pura de negócio (classes, datas, disponibilidade,
+ *   tipo de posse, parsing de posição de pneu). Zero dependências externas.
+ *
+ * - **schemas** — validação Zod para entrada/saída da API
+ *   (import CSV/Excel, create, update).
+ *
+ * - **imports** — utilitários específicos de importação de planilha
+ *   (aliases de colunas do Excel → nomes canônicos do schema).
+ *
+ * Todos os arquivos internos são re-exportados pelos barrels de cada pasta,
+ * então o consumidor sempre importa do nome do pacote (`@force/shared`),
+ * nunca de caminhos internos.
+ */
+
+export * from './domain/index.js';
+export * from './schemas/index.js';
+export * from './imports/index.js';

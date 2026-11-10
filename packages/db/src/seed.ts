@@ -1,6 +1,33 @@
-// packages/db/src/seed.ts
+/**
+ * @module @force/db/seed
+ *
+ * Script de seed executável via `pnpm --filter @force/db seed`.
+ *
+ * **Escopo:** popula apenas a tabela `contratos` (10 siglas fixas).
+ * Ativos, sub-ativos, pneus e eventos entram via `POST /imports/*`
+ * (planilha CSV/Excel), mantendo o seed **idempotente** e a planilha
+ * como fonte de verdade.
+ *
+ * **Idempotência:** usa `onConflictDoNothing` no `sigla`, então rodar
+ * duas vezes não duplica registros nem falha.
+ *
+ * **Não remove dados existentes.** Se um contrato já existe com outro
+ * `nome`, mantém o antigo. Atualização de nome precisa ser manual.
+ *
+ * **Uso:**
+ * ```powershell
+ * pnpm --filter @force/db seed
+ * ```
+ *
+ * **Pré-requisito:** o banco precisa existir (`pnpm --filter @force/db migrate`
+ * rodou pelo menos uma vez). Se o arquivo `.sqlite` não existir, o SQLite
+ * cria vazio, mas as tabelas não estarão lá — o insert vai falhar.
+ */
+
 import { db } from './client.js';
 import { contratos } from './schema.js';
+
+// ... (código idêntico ao atual)
 
 /**
  * Seed mínimo: só popula a tabela `contratos`.

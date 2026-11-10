@@ -1,7 +1,26 @@
+/**
+ * @module @force/shared/schemas/ativo
+ *
+ * Schemas do ativo (VP/VT) — import, create e update.
+ *
+ * Um ativo é o veículo principal (caminhão, carreta, etc). O `codigo` segue
+ * o padrão `VPxxxx` (próprio) ou `VTxxxx` (terceirizado), gerado pelo backend
+ * a partir de `tipo_posse`.
+ *
+ * Três variantes:
+ * - `AtivoImportSchema` — linha de CSV/Excel. `codigo` obrigatório (vem da
+ *   planilha). Campos vazios normalizados pelos helpers.
+ * - `AtivoCreateSchema` — POST da UI. `codigo` **não** vem — backend gera.
+ *   `tipo_posse` obrigatório (define VP/VT). `contrato` e `tipo` obrigatórios.
+ * - `AtivoUpdateSchema` — PATCH parcial. Omite `tipo_posse` (não muda código
+ *   depois de criado). Todos os campos opcionais.
+ */
+
 import { z } from 'zod';
-import { textoOpcional, inteiroOpcional, classeOpcional, booleanoOpcional } from './comum.js';
+import { textoOpcional, inteiroOpcional, classeOpcional, booleanoOpcional } from './_helpers.js';
 
 /* ---------- IMPORT (CSV/Excel) ---------- */
+/** Linha de planilha de ativo, pronta pra upsert. */
 export const AtivoImportSchema = z.object({
   codigo: z.string().trim().min(1, 'codigo é obrigatório'),
   placa: textoOpcional,
@@ -25,6 +44,7 @@ export type AtivoImport = z.infer<typeof AtivoImportSchema>;
  * `codigo` NÃO vem no body — o backend gera automaticamente
  * a partir de `tipo_posse` (proprio → VPxxxx, terceirizado → VTxxxx).
  */
+/** Payload do `POST /ativos`. */
 export const AtivoCreateSchema = z.object({
   tipo_posse: z.enum(['proprio', 'terceirizado']),
   placa: z.string().trim().optional(),
@@ -45,6 +65,7 @@ export const AtivoCreateSchema = z.object({
 export type AtivoCreate = z.infer<typeof AtivoCreateSchema>;
 
 /* ---------- UPDATE (PATCH) ---------- */
+/** Payload do `PATCH /ativos/:codigo`. Tudo opcional; `tipo_posse` imutável. */
 export const AtivoUpdateSchema = AtivoCreateSchema
   .omit({ tipo_posse: true })
   .partial();

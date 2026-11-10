@@ -1,3 +1,15 @@
+/**
+ * @module @force/shared/domain/disponibilidade
+ *
+ * Cálculo de disponibilidade de frota.
+ *
+ * Regra de negócio central do dashboard:
+ * - `percentual` = disponíveis / (disponíveis + indisponíveis)
+ * - `ND` fica de fora do denominador (não penaliza frota sem classificação)
+ * - `semIndisponiveis` permite o front mostrar estado-neutro (ex: "tudo ok")
+ */
+
+
 export type Disponibilidade = {
   disponivel: number;      // quantidade de ativos/sub-ativos com disponivel = true
   indisponivel: number;    // quantidade com disponivel = false

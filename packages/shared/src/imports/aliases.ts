@@ -1,58 +1,37 @@
-import { z } from 'zod';
-
-/** Texto opcional → '-' quando vazio. Trim + null-safe. */
-export const textoOpcional = z
-  .union([z.string(), z.null(), z.undefined()])
-  .transform((v) => {
-    const t = (v ?? '').toString().trim();
-    return t === '' ? '-' : t;
-  });
-
-/** Inteiro opcional → null quando vazio. Aceita '2022', '2022.0'. */
-export const inteiroOpcional = z
-  .union([z.string(), z.number(), z.null(), z.undefined()])
-  .transform((v) => {
-    if (v === null || v === undefined) return null;
-    const s = v.toString().trim().replace(/\.0$/, '');
-    if (s === '' || s === '-') return null;
-    const n = Number(s);
-    return Number.isFinite(n) ? Math.trunc(n) : null;
-  });
-
-/** Enum opcional de classe; vazio → 'ND'. */
-export const classeOpcional = z
-  .union([z.enum(['A', 'B', 'C', 'D', 'ND']), z.string(), z.null(), z.undefined()])
-  .transform((v) => {
-    const t = (v ?? '').toString().trim().toUpperCase();
-    if (t === 'A' || t === 'B' || t === 'C' || t === 'D' || t === 'ND' || t === 'N/D') {
-      return t === 'N/D' ? 'ND' : t;
-    }
-    return 'ND';
-  });
-
 /**
- * Booleano opcional. Aceita:
- *  - true/false nativos
- *  - "Sim", "S", "TRUE", "1", "verdadeiro" → true
- *  - "Não", "Nao", "N", "FALSE", "0", "falso" → false
- *  - vazio / undefined / "-" → defaultTrue (padrão true)
+ * @module @force/shared/imports/aliases
+ *
+ * Aliases de colunas de planilha (CSV/Excel) → nomes canônicos do schema.
+ *
+ * O Excel não tem nomes de coluna padronizados — a mesma coluna pode vir
+ * como `'Asset ID'`, `'Ativo'`, `'Codigo'`. Este módulo centraliza o mapa
+ * para que o import funcione sem exigir planilha perfeita.
+ *
+ * **Fluxo típico:**
+ *
+ * 1. `lerPlanilha()` retorna `Record<string, unknown>[]` com nomes originais.
+ * 2. `normalizarLinha(linha, 'ativo')` traduz os nomes via `ALIASES`.
+ * 3. O Zod do schema (`AtivoImportSchema`, etc.) valida a linha normalizada.
+ *
+ * @example
+ * ```ts
+ * import { normalizarLinha } from '@force/shared';
+ *
+ * const linha = { 'Asset ID': 'VP0001', 'Placa': 'ABC-1234' };
+ * const normalizada = normalizarLinha(linha, 'ativo');
+ * // → { codigo: 'VP0001', placa: 'ABC-1234' }
+ * ```
  */
-export const booleanoOpcional = (defaultTrue = true) =>
-  z
-    .union([z.boolean(), z.string(), z.number(), z.null(), z.undefined()])
-    .transform((v) => {
-      if (typeof v === 'boolean') return v;
-      if (typeof v === 'number') return v !== 0;
-      const t = (v ?? '').toString().trim().toLowerCase();
-      if (t === '') return defaultTrue;
-      if (['sim', 's', 'true', '1', 'verdadeiro', 'yes', 'y'].includes(t)) return true;
-      if (['não', 'nao', 'n', 'false', '0', 'falso', 'no'].includes(t)) return false;
-      return defaultTrue;
-    });
 
 /**
- * Mapa de aliases: nomes de coluna "amigáveis" do Excel → nomes canônicos do schema.
- * Usado pelo import para normalizar o CSV/Excel antes do Zod validar.
+ * Mapa de aliases por entidade.
+ *
+ * Chaves de primeiro nível: `'ativo' | 'sub_ativo' | 'pneu' | 'evento'`.
+ * Chaves internas: nome da coluna na planilha (case-sensitive).
+ * Valores: nome canônico no schema.
+ *
+ * Se a planilha mudar de formato, adicione o novo nome aqui — os schemas
+ * e o backend não precisam mudar.
  */
 export const ALIASES: Record<string, Record<string, string>> = {
   ativo: {
@@ -121,6 +100,17 @@ export const ALIASES: Record<string, Record<string, string>> = {
   },
 };
 
+/**
+ * Normaliza uma linha de planilha traduzindo os nomes de coluna.
+ *
+ * - Remove espaços em volta do nome da coluna (`trim`).
+ * - Aplica o alias se existir; senão, mantém o nome original.
+ * - **Não valida tipos** — apenas traduz nomes. Validação fica no Zod.
+ *
+ * @param linha - Objeto `{ [nomeColunaExcel]: valor }`.
+ * @param tipo  - Entidade da planilha, usada pra escolher o mapa de aliases.
+ * @returns Objeto `{ [nomeCanonico]: valor }`, pronto pro Zod validar.
+ */
 export function normalizarLinha(
   linha: Record<string, unknown>,
   tipo: keyof typeof ALIASES,

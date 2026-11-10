@@ -1,7 +1,27 @@
+/**
+ * @module @force/shared/schemas/evento
+ *
+ * Schemas do evento — import, create e update.
+ *
+ * Um evento é qualquer ocorrência registrada num ativo ou sub-ativo
+ * (avaria, vistoria, movimentação, manutenção). O evento aponta pra
+ * **um** dos dois (ativo **ou** sub-ativo), nunca os dois ao mesmo tempo
+ * — a regra é garantida por `.refine(...)`.
+ *
+ * Três variantes:
+ * - `EventoImportSchema` — linha de CSV/Excel. `codigo` opcional. `data_evento`,
+ *   `tipo` e `descricao` obrigatórios.
+ * - `EventoCreateSchema` — POST da UI. `codigo` opcional (backend gera se vazio).
+ *   `refine` exige ao menos `ativo` ou `sub_ativo`.
+ * - `EventoUpdateSchema` — PATCH parcial. Sem `.refine` — o estado final
+ *   (após merge) que precisa ter ao menos um vínculo, não o payload.
+ */
+
 import { z } from 'zod';
-import { textoOpcional } from './comum.js';
+import { textoOpcional } from './_helpers.js';
 
 /* ---------- IMPORT ---------- */
+/** Linha de planilha de evento, pronta pra upsert. */
 export const EventoImportSchema = z.object({
   codigo: z.string().trim().optional(),
   data_evento: z.string().trim().min(1, 'data_evento é obrigatório'),
@@ -30,6 +50,7 @@ export const EventoImportSchema = z.object({
 export type EventoImport = z.infer<typeof EventoImportSchema>;
 
 /* ---------- CREATE ---------- */
+/** Payload do `POST /eventos`. */
 export const EventoCreateSchema = z
   .object({
     codigo: z.string().trim().optional(),
@@ -56,6 +77,7 @@ export const EventoCreateSchema = z
 export type EventoCreate = z.infer<typeof EventoCreateSchema>;
 
 /* ---------- UPDATE ---------- */
+/** Payload do `PATCH /eventos/:codigo`. Tudo opcional. */
 export const EventoUpdateSchema = z
   .object({
     data_evento: z.string().trim().min(1).optional(),

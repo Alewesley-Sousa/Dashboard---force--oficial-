@@ -1,6 +1,44 @@
-// packages/db/src/schema.ts
+/**
+ * @module @force/db/schema
+ *
+ * Definição das 5 tabelas do SQLite (Drizzle ORM).
+ *
+ * **Tabelas:**
+ * - `contratos` — siglas e nomes dos contratos (SPS, BNB, DSEI/SESAI, etc.)
+ * - `ativos` — veículos principais (VP/VT), com soft delete via `excluido_em`
+ * - `sub_ativos` — itens vinculados a um ativo pai (rádios, equipamentos)
+ *   com `ON DELETE CASCADE` no pai
+ * - `pneus` — pneus com `eixo`/`lado` separados; `posicao` derivada;
+ *   `ativo_pai_id` nullable (permite pneu em estoque)
+ * - `eventos` — ocorrências em ativos **ou** sub-ativos (mutuamente
+ *   exclusivos, regra garantida na aplicação, não no schema)
+ *
+ * **Convenções:**
+ * - Nomes de coluna em **snake_case** (espelham o SQL, não o TypeScript)
+ * - Todas as tabelas têm `excluido_em` (soft delete) exceto `contratos`
+ * - `disponivel` é `integer({ mode: 'boolean' })` — vira `0`/`1` no SQL,
+ *   `true`/`false` no TypeScript
+ * - Timestamps default usam `datetime('now')` do SQLite
+ * - Índices declarados no segundo argumento do `sqliteTable`
+ *
+ * **⚠️ Não editar sem regenerar migration.** Toda mudança aqui exige
+ * `pnpm --filter @force/db generate` e commit da migration em
+ * `packages/db/migrations/`.
+ *
+ * **Tipos derivados (para uso no consumidor):**
+ * ```ts
+ * import type { InferSelectModel, InferInsertModel } from 'drizzle-orm';
+ * import { ativos } from '@force/db';
+ *
+ * type Ativo = InferSelectModel<typeof ativos>;
+ * type NovoAtivo = InferInsertModel<typeof ativos>;
+ * ```
+ */
+
 import { sqliteTable, text, integer, index } from 'drizzle-orm/sqlite-core';
 import { sql } from 'drizzle-orm';
+
+// ... (as 5 tabelas idênticas ao atual)
 
 /* ---------- CONTRATOS ---------- */
 export const contratos = sqliteTable('contratos', {
