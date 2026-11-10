@@ -16,6 +16,7 @@ import {
   type Operador,
   type Severidade,
 } from '@force/shared';
+import { CampoMensagem } from './CampoMensagem';
 import { ApiError } from '@/lib/api/client';
 import { cn } from '@/lib/utils';
 import { useTestarAlerta, type RascunhoAlerta, type ResultadoTeste } from '../hooks/useAlertas';
@@ -56,6 +57,7 @@ export function AlertaEditor({ inicial, salvando, onSalvar, onFechar }: Props) {
   const def = ENTIDADES[e.entidade];
   const grupos = useMemo(() => camposAgrupados(e.entidade), [e.entidade]);
   const variaveis = useMemo(() => variaveisDe(e.entidade), [e.entidade]);
+  const chavesVariaveis = useMemo(() => new Set(variaveis.map((v) => v.chave)), [variaveis]);
   const refMensagem = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
@@ -306,14 +308,13 @@ export function AlertaEditor({ inicial, salvando, onSalvar, onFechar }: Props) {
             <span className="text-[11px] font-semibold text-text">
               Mensagem <span className="font-normal text-text-ter">(opcional)</span>
             </span>
-            <textarea
+            <CampoMensagem
               ref={refMensagem}
-              value={e.mensagem ?? ''}
-              onChange={(ev) => mudou((x) => ({ ...x, mensagem: ev.target.value }))}
-              rows={2}
+              valor={e.mensagem ?? ''}
+              validas={chavesVariaveis}
               maxLength={MAX_MENSAGEM}
               placeholder="Ex.: Pneu {item} está com {sulco_mm} de sulco"
-              className={`${SELECT} w-full resize-none py-1.5 text-[12px]`}
+              onChange={(mensagem) => mudou((x) => ({ ...x, mensagem }))}
             />
             <div className="flex flex-wrap items-center gap-1">
               <span className="text-[9.5px] text-text-ter">Inserir:</span>

@@ -93,3 +93,19 @@ export function camposAgrupados(entidade: Entidade): Array<{ grupo: string | nul
   }
   return [...grupos.entries()].map(([grupo, campos]) => ({ grupo, campos }));
 }
+
+export type TrechoMensagem = { texto: string; tipo: 'normal' | 'valida' | 'invalida' };
+
+/** Separa a mensagem em trechos; `{variavel}` fica "valida" se existir, senão "invalida". */
+export function partirMensagem(texto: string, validas: Set<string>): TrechoMensagem[] {
+  const trechos: TrechoMensagem[] = [];
+  let ultimo = 0;
+  for (const m of texto.matchAll(/\{([a-z0-9_]+)\}/gi)) {
+    const ini = m.index ?? 0;
+    if (ini > ultimo) trechos.push({ texto: texto.slice(ultimo, ini), tipo: 'normal' });
+    trechos.push({ texto: m[0], tipo: validas.has(m[1]!) ? 'valida' : 'invalida' });
+    ultimo = ini + m[0].length;
+  }
+  if (ultimo < texto.length) trechos.push({ texto: texto.slice(ultimo), tipo: 'normal' });
+  return trechos;
+}
