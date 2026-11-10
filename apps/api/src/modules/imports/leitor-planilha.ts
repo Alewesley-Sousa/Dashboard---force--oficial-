@@ -1,5 +1,6 @@
 import { parse as parseCsv } from 'csv-parse/sync';
 import * as XLSX from 'xlsx';
+import { badRequest } from '../../shared/errors.js';
 
 export type LinhaCrua = Record<string, string>;
 
@@ -57,14 +58,7 @@ export function extrairTodasAsAbas(
 
   // CSV: só pode ser 1 tipo por vez. Tenta descobrir qual pelas colunas.
   const csv = buffer.toString('utf-8');
-  const matrizBruta: string[][] = parseCsv(csv, {
-    columns: false,
-    skip_empty_lines: false,
-    trim: true,
-    bom: true,
-    relax_column_count: true,
-    relax_quotes: true,
-  });
+  const matrizBruta = parseCsvSeguro(csv);
 
   const tipoDetectado = detectarTipoPorCabecalho(matrizBruta);
   const linhas = lerCsv(csv, COLUNAS_POR_TIPO[tipoDetectado]);
@@ -79,18 +73,11 @@ export function extrairTodasAsAbas(
 
 /* ---------- CSV: uma aba ---------- */
 function lerCsv(csv: string, colunasObrigatorias: readonly string[]): LinhaCrua[] {
-  const matrizBruta: string[][] = parseCsv(csv, {
-    columns: false,
-    skip_empty_lines: false,
-    trim: true,
-    bom: true,
-    relax_column_count: true,
-    relax_quotes: true,
-  });
+  const matrizBruta = parseCsvSeguro(csv);
 
   const idxCabecalho = acharLinhaCabecalho(matrizBruta, colunasObrigatorias);
   if (idxCabecalho === -1) {
-    throw new Error(
+    throw badRequest(
       `Cabeçalho não encontrado. Esperava alguma destas colunas: ${colunasObrigatorias.join(', ')}`,
     );
   }
@@ -113,7 +100,7 @@ function lerCsv(csv: string, colunasObrigatorias: readonly string[]): LinhaCrua[
 
 /* ---------- XLSX: uma aba (endpoint individual) ---------- */
 function lerXlsxUmaAba(buffer: Buffer, colunasObrigatorias: readonly string[]): LinhaCrua[] {
-  const wb = XLSX.read(buffer, { type: 'buffer' });
+  const wb = lerWorkbook(buffer);
 
   for (const nomeAba of wb.SheetNames) {
     const sheet = wb.Sheets[nomeAba];
@@ -126,7 +113,7 @@ function lerXlsxUmaAba(buffer: Buffer, colunasObrigatorias: readonly string[]): 
     return matrizParaObjetos(matriz, idxCabecalho);
   }
 
-  throw new Error(
+  throw badRequest(
     `Nenhuma aba contém as colunas esperadas (${colunasObrigatorias.join(', ')}). ` +
     `Abas disponíveis: ${wb.SheetNames.join(', ')}`,
   );
@@ -134,7 +121,7 @@ function lerXlsxUmaAba(buffer: Buffer, colunasObrigatorias: readonly string[]): 
 
 /* ---------- XLSX: todas as abas (/imports/tudo) ---------- */
 function extrairXlsx(buffer: Buffer) {
-  const wb = XLSX.read(buffer, { type: 'buffer' });
+  const wb = lerWorkbook(buffer);
 
   const resultado = {
     ativos: [] as LinhaCrua[],
@@ -167,6 +154,30 @@ function extrairXlsx(buffer: Buffer) {
   }
 
   return resultado;
+}
+
+/* ---------- Helpers de leitura (arquivo inválido vira 400, não 500) ---------- */
+function parseCsvSeguro(csv: string): string[][] {
+  try {
+    return parseCsv(csv, {
+      columns: false,
+      skip_empty_lines: false,
+      trim: true,
+      bom: true,
+      relax_column_count: true,
+      relax_quotes: true,
+    });
+  } catch {
+    throw badRequest('Não foi possível ler o CSV. Verifique o formato do arquivo.');
+  }
+}
+
+function lerWorkbook(buffer: Buffer): XLSX.WorkBook {
+  try {
+    return XLSX.read(buffer, { type: 'buffer' });
+  } catch {
+    throw badRequest('Não foi possível ler a planilha. Envie um .xlsx ou .csv válido.');
+  }
 }
 
 /* ---------- Helpers ---------- */
@@ -218,7 +229,7 @@ function detectarTipoPorCabecalho(matriz: string[][]): TipoPlanilha {
   for (const tipo of tipos) {
     if (acharLinhaCabecalho(matriz, COLUNAS_POR_TIPO[tipo]) !== -1) return tipo;
   }
-  throw new Error(
+  throw badRequest(
     'Não foi possível detectar o tipo do CSV. Esperava uma das colunas: ' +
     'Asset ID, Sub-ativo ID, Pneu ID ou Evento ID.',
   );

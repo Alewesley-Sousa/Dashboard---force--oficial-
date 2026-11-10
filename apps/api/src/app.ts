@@ -1,5 +1,5 @@
 import { OpenAPIHono } from '@hono/zod-openapi';
-import { corsMw, errorHandler } from './shared/middleware.js';
+import { bodyLimitMw, corsMw, errorHandler } from './shared/middleware.js';
 import importsRoutes from './modules/imports/imports.routes.js';
 import ativosRoutes from './modules/ativos/ativos.routes.js';
 import subAtivosRoutes from './modules/sub-ativos/sub-ativos.routes.js';
@@ -10,6 +10,7 @@ import dashboardRoutes from './modules/dashboard/dashboard.routes.js';
 const app = new OpenAPIHono();
 
 app.use('*', corsMw());
+app.use('*', bodyLimitMw());
 app.onError(errorHandler);
 
 app.get('/health', (c) => c.json({ status: 'ok' }));

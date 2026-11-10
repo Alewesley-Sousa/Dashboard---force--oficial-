@@ -49,6 +49,7 @@ Ativos, sub-ativos, pneus e eventos entram pela tela **Importar** (planilha `.xl
 | Variável | Padrão | Uso |
 |---|---|---|
 | `PORT` | `3001` | Porta da API |
+| `CORS_ORIGINS` | `http://localhost:5173,http://127.0.0.1:5173` | Origens do frontend autorizadas pela API (lista separada por vírgula) |
 | `DATABASE_PATH` | `<repo>/data/force.sqlite` | Arquivo SQLite (API, seed e CLI do Drizzle) |
 | `VITE_API_URL` | `http://localhost:3001` em dev (`apps/web/.env.development`) | URL da API no frontend. **Obrigatória no build de produção**: o cliente chama a API direto, sem o proxy do Vite |
 

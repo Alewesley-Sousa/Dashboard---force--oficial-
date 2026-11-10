@@ -13,6 +13,7 @@ import {
 } from '@force/shared';
 import { ZodError } from 'zod';
 import type { LinhaCrua } from './leitor-planilha.js';
+import { badRequest } from '../../shared/errors.js';
 
 export type ResumoImport = {
   criados: number;
@@ -48,14 +49,18 @@ function obterLinhas(conteudo: string): LinhaCrua[] {
     }
   }
 
-  return parse(conteudo, {
-    columns: true,
-    skip_empty_lines: true,
-    trim: true,
-    bom: true,
-    relax_column_count: true,
-    relax_quotes: true,
-  });
+  try {
+    return parse(conteudo, {
+      columns: true,
+      skip_empty_lines: true,
+      trim: true,
+      bom: true,
+      relax_column_count: true,
+      relax_quotes: true,
+    });
+  } catch {
+    throw badRequest('Não foi possível ler o CSV. Verifique o formato do arquivo.');
+  }
 }
 
 /* ============================================================
@@ -361,20 +366,28 @@ export function importarEventosDeLinhas(linhas: LinhaCrua[]): ResumoImport {
 
 /* ============================================================
    WRAPPERS para os endpoints individuais
+
+   Cada importação roda numa única transação: ou entra tudo (com os erros
+   de linha reportados no resumo), ou nada, e é bem mais rápida do que um
+   commit por linha.
    ============================================================ */
 
 export function importarAtivos(csvOuJson: string): ResumoImport {
-  return importarAtivosDeLinhas(obterLinhas(csvOuJson));
+  const linhas = obterLinhas(csvOuJson);
+  return db.transaction(() => importarAtivosDeLinhas(linhas));
 }
 
 export function importarSubAtivos(csvOuJson: string): ResumoImport {
-  return importarSubAtivosDeLinhas(obterLinhas(csvOuJson));
+  const linhas = obterLinhas(csvOuJson);
+  return db.transaction(() => importarSubAtivosDeLinhas(linhas));
 }
 
 export function importarPneus(csvOuJson: string): ResumoImport {
-  return importarPneusDeLinhas(obterLinhas(csvOuJson));
+  const linhas = obterLinhas(csvOuJson);
+  return db.transaction(() => importarPneusDeLinhas(linhas));
 }
 
 export function importarEventos(csvOuJson: string): ResumoImport {
-  return importarEventosDeLinhas(obterLinhas(csvOuJson));
+  const linhas = obterLinhas(csvOuJson);
+  return db.transaction(() => importarEventosDeLinhas(linhas));
 }

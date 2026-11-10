@@ -5,6 +5,7 @@ import {
   importarEventosDeLinhas,
   type ResumoImport,
 } from './imports.service.js';
+import { db } from '@force/db/client';
 import { extrairTodasAsAbas } from './leitor-planilha.js';
 
 export type ResumoImportTudo = {
@@ -35,10 +36,14 @@ export function importarTudo(
 ): ResumoImportTudo {
   const abas = extrairTodasAsAbas(buffer, nomeArquivo);
 
-  const ativos = importarAtivosDeLinhas(abas.ativos);
-  const subAtivos = importarSubAtivosDeLinhas(abas.sub_ativos);
-  const pneus = importarPneusDeLinhas(abas.pneus);
-  const eventos = importarEventosDeLinhas(abas.eventos);
+  // Uma transação para as quatro abas: se algo inesperado falhar no meio,
+  // nada fica pela metade.
+  const { ativos, subAtivos, pneus, eventos } = db.transaction(() => ({
+    ativos: importarAtivosDeLinhas(abas.ativos),
+    subAtivos: importarSubAtivosDeLinhas(abas.sub_ativos),
+    pneus: importarPneusDeLinhas(abas.pneus),
+    eventos: importarEventosDeLinhas(abas.eventos),
+  }));
 
   const resumo_geral = {
     total_criados:
