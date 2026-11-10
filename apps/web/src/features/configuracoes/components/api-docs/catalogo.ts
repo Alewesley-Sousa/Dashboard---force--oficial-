@@ -1,6 +1,6 @@
 /**
  * Catálogo das rotas da API, usado pela documentação em Configurações → API.
- * Mantenha em sincronia com `apps/api/src/modules/*/*.routes.ts`.
+ * Mantenha em sincronia com os arquivos *.routes.ts de cada módulo da API.
  */
 
 export type Metodo = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
