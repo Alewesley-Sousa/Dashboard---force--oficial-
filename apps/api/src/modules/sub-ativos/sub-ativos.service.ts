@@ -1,6 +1,7 @@
-import { and, eq, sql, isNull, isNotNull, like, desc } from 'drizzle-orm';
+import { and, eq, sql, isNull, isNotNull, like } from 'drizzle-orm';
 import { db } from '@force/db/client';
 import { subAtivos, ativos } from '@force/db/schema';
+import { proximoCodigoDe } from '@force/shared';
 import type { SubAtivoCreate, SubAtivoUpdate } from '@force/shared';
 import { conflito, notFound, badRequest } from '../../shared/errors.js';
 
@@ -9,23 +10,14 @@ import { conflito, notFound, badRequest } from '../../shared/errors.js';
    ============================================================ */
 
 export function proximoCodigo(): string {
-  const ultimo = db
+  const codigos = db
     .select({ codigo: subAtivos.codigo })
     .from(subAtivos)
     .where(like(subAtivos.codigo, 'SAP%'))
-    .orderBy(desc(subAtivos.codigo))
-    .get();
+    .all()
+    .map((r) => r.codigo);
 
-  let numero = 1;
-  if (ultimo?.codigo) {
-    const match = ultimo.codigo.match(/^SAP(\d+)$/i);
-    if (match) {
-      const n = Number(match[1]);
-      if (Number.isFinite(n)) numero = n + 1;
-    }
-  }
-
-  return `SAP${String(numero).padStart(4, '0')}`;
+  return proximoCodigoDe(codigos, 'SAP');
 }
 
 /* ============================================================

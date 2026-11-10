@@ -1,7 +1,7 @@
-import { and, eq, sql, isNull, isNotNull, like, desc, gte, lte } from 'drizzle-orm';
+import { and, eq, sql, isNull, isNotNull, like, gte, lte } from 'drizzle-orm';
 import { db } from '@force/db/client';
 import { pneus, ativos } from '@force/db/schema';
-import { juntarPosicao } from '@force/shared';
+import { juntarPosicao, proximoCodigoDe } from '@force/shared';
 import type { PneuCreate, PneuUpdate } from '@force/shared';
 import { conflito, notFound, badRequest } from '../../shared/errors.js';
 
@@ -10,23 +10,14 @@ import { conflito, notFound, badRequest } from '../../shared/errors.js';
    ============================================================ */
 
 export function proximoCodigo(): string {
-  const ultimo = db
+  const codigos = db
     .select({ codigo: pneus.codigo })
     .from(pneus)
     .where(like(pneus.codigo, 'P%'))
-    .orderBy(desc(pneus.codigo))
-    .get();
+    .all()
+    .map((r) => r.codigo);
 
-  let numero = 1;
-  if (ultimo?.codigo) {
-    const match = ultimo.codigo.match(/^P(\d+)$/i);
-    if (match) {
-      const n = Number(match[1]);
-      if (Number.isFinite(n)) numero = n + 1;
-    }
-  }
-
-  return `P${String(numero).padStart(4, '0')}`;
+  return proximoCodigoDe(codigos, 'P');
 }
 
 /* ============================================================

@@ -1,7 +1,7 @@
-import { and, eq, like, sql, isNull, isNotNull, desc } from 'drizzle-orm';
+import { and, eq, like, sql, isNull, isNotNull } from 'drizzle-orm';
 import { db } from '@force/db/client';
 import { ativos, subAtivos, contratos } from '@force/db/schema';
-import { derivarTipoPosse } from '@force/shared';
+import { derivarTipoPosse, proximoCodigoDe } from '@force/shared';
 import type { AtivoCreate, AtivoUpdate } from '@force/shared';
 import { conflito, notFound } from '../../shared/errors.js';
 
@@ -20,23 +20,14 @@ import { conflito, notFound } from '../../shared/errors.js';
 export function proximoCodigo(tipo_posse: 'proprio' | 'terceirizado'): string {
   const prefixo = tipo_posse === 'proprio' ? 'VP' : 'VT';
 
-  const ultimo = db
+  const codigos = db
     .select({ codigo: ativos.codigo })
     .from(ativos)
     .where(like(ativos.codigo, `${prefixo}%`))
-    .orderBy(desc(ativos.codigo))
-    .get();
+    .all()
+    .map((r) => r.codigo);
 
-  let numero = 1;
-  if (ultimo?.codigo) {
-    const match = ultimo.codigo.match(/^VP(\d+)$|^VT(\d+)$/);
-    if (match) {
-      const n = Number(match[1] ?? match[2] ?? '0');
-      if (Number.isFinite(n)) numero = n + 1;
-    }
-  }
-
-  return `${prefixo}${String(numero).padStart(4, '0')}`;
+  return proximoCodigoDe(codigos, prefixo);
 }
 
 /* ============================================================

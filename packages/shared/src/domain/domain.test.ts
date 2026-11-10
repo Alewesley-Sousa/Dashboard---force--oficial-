@@ -7,6 +7,9 @@ import {
   diasDesde,
   parsearPosicao,
   juntarPosicao,
+  extrairNumeroCodigo,
+  formatarCodigo,
+  proximoCodigoDe,
 } from '../index.js';
 
 test('calcularDisponibilidade: ND fica fora do total e do percentual', () => {
@@ -78,4 +81,34 @@ test('juntarPosicao: junta, ou devolve só o que existir', () => {
 test('parsearPosicao e juntarPosicao são inversas para "EIXO N - lado"', () => {
   const { eixo, lado } = parsearPosicao('EIXO 3 - direito interno');
   assert.equal(juntarPosicao(eixo, lado), 'EIXO 3 - direito interno');
+});
+
+test('formatarCodigo: completa com zeros até 4 dígitos', () => {
+  assert.equal(formatarCodigo('VP', 7), 'VP0007');
+  assert.equal(formatarCodigo('SAP', 1234), 'SAP1234');
+  assert.equal(formatarCodigo('P', 10000), 'P10000');
+});
+
+test('extrairNumeroCodigo: só aceita <prefixo><dígitos>', () => {
+  assert.equal(extrairNumeroCodigo('VP0042', 'VP'), 42);
+  assert.equal(extrairNumeroCodigo('vp0042', 'VP'), 42);
+  assert.equal(extrairNumeroCodigo('VT0042', 'VP'), null);
+  assert.equal(extrairNumeroCodigo('VP00A2', 'VP'), null);
+  assert.equal(extrairNumeroCodigo('PNEU1', 'P'), null);
+});
+
+test('proximoCodigoDe: começa em 0001 quando não há códigos', () => {
+  assert.equal(proximoCodigoDe([], 'VP'), 'VP0001');
+  assert.equal(proximoCodigoDe([null, undefined, 'lixo'], 'VP'), 'VP0001');
+});
+
+test('proximoCodigoDe: usa o maior número, não a ordem alfabética', () => {
+  // Em ordem de texto, 'VP9999' vem depois de 'VP10000' e o gerador repetiria 10000.
+  assert.equal(proximoCodigoDe(['VP9999', 'VP10000'], 'VP'), 'VP10001');
+  assert.equal(proximoCodigoDe(['VP0002', 'VP0010', 'VP0003'], 'VP'), 'VP0011');
+});
+
+test('proximoCodigoDe: ignora outros prefixos e códigos fora do padrão', () => {
+  assert.equal(proximoCodigoDe(['VT0500', 'VP0003', 'VPX'], 'VP'), 'VP0004');
+  assert.equal(proximoCodigoDe(['PNEU9', 'P0007'], 'P'), 'P0008');
 });

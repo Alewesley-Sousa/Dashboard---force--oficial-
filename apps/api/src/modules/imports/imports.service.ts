@@ -1,5 +1,5 @@
 import { parse } from 'csv-parse/sync';
-import { eq } from 'drizzle-orm';
+import { and, eq, isNull } from 'drizzle-orm';
 import { db } from '@force/db/client';
 import { ativos, subAtivos, pneus, eventos, contratos } from '@force/db/schema';
 import { parsearPosicao, juntarPosicao } from '@force/shared';
@@ -291,7 +291,7 @@ export function importarEventosDeLinhas(linhas: LinhaCrua[]): ResumoImport {
       }
 
       const payload = {
-        codigo: dados.codigo ?? null,
+        codigo: dados.codigo || null,
         data_evento: dados.data_evento,
         ativo_id: ativoId,
         sub_ativo_id: subAtivoId,
@@ -313,6 +313,29 @@ export function importarEventosDeLinhas(linhas: LinhaCrua[]): ResumoImport {
           .select({ id: eventos.id })
           .from(eventos)
           .where(eq(eventos.codigo, dados.codigo))
+          .get();
+        if (existente) {
+          db.update(eventos).set(payload).where(eq(eventos.id, existente.id)).run();
+          resumo.atualizados++;
+          continue;
+        }
+      } else {
+        // Sem código, a chave natural evita duplicar o evento ao reimportar
+        // a mesma planilha.
+        const existente = db
+          .select({ id: eventos.id })
+          .from(eventos)
+          .where(
+            and(
+              eq(eventos.data_evento, dados.data_evento),
+              eq(eventos.tipo, dados.tipo),
+              eq(eventos.descricao, dados.descricao),
+              ativoId === null ? isNull(eventos.ativo_id) : eq(eventos.ativo_id, ativoId),
+              subAtivoId === null
+                ? isNull(eventos.sub_ativo_id)
+                : eq(eventos.sub_ativo_id, subAtivoId),
+            ),
+          )
           .get();
         if (existente) {
           db.update(eventos).set(payload).where(eq(eventos.id, existente.id)).run();
