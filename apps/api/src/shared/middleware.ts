@@ -26,9 +26,9 @@ export const corsMw = (): MiddlewareHandler => {
   });
 };
 
-/** Limites de tamanho do corpo: 1 MB em geral, 10 MB nas importações. */
+/** Limites de tamanho do corpo: 1 MB em geral, 20 MB nas importações. */
 const LIMITE_PADRAO = 1024 * 1024;
-const LIMITE_IMPORTACAO = 10 * 1024 * 1024;
+const LIMITE_IMPORTACAO = 20 * 1024 * 1024;
 
 const limitar = (maxSize: number) =>
   bodyLimit({
