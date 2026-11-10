@@ -43,6 +43,8 @@ export type FiltrosPneu = {
   sulcoMax?: number;
   situacao?: 'instalados' | 'estoque';
   incluirExcluidos?: boolean;
+  /** Só itens da lixeira (ignora `incluirExcluidos`). */
+  somenteExcluidos?: boolean;
   page?: number;
   pageSize?: number;
 };
@@ -53,7 +55,8 @@ export function listar(q: FiltrosPneu) {
   const offset = (page - 1) * pageSize;
 
   const conditions = [];
-  if (!q.incluirExcluidos) conditions.push(isNull(pneus.excluido_em));
+  if (q.somenteExcluidos) conditions.push(isNotNull(pneus.excluido_em));
+  else if (!q.incluirExcluidos) conditions.push(isNull(pneus.excluido_em));
   if (q.eixo) conditions.push(eq(pneus.eixo, q.eixo));
   if (q.lado) conditions.push(eq(pneus.lado, q.lado));
 

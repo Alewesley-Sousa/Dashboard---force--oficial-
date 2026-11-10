@@ -115,11 +115,11 @@ export function LixeiraPage() {
     setPage(1);
   }, [tipo, buscaDebounced, filtroPeriodo, pageSize]);
 
-  /* ---------- Queries paralelas (cada uma com page=1 e pageSize=1 só para contagem) ---------- */
-  const ativosTotalQ = useListarAtivosExcluidos({ page: 1, pageSize: 500 });
-  const subAtivosTotalQ = useListarSubAtivosExcluidos({ page: 1, pageSize: 500 });
-  const pneusTotalQ = useListarPneusExcluidos({ page: 1, pageSize: 500 });
-  const eventosTotalQ = useListarEventosExcluidos({ page: 1, pageSize: 500 });
+  /* ---------- Queries paralelas (page=1 e pageSize=1: só o `total` da API é usado) ---------- */
+  const ativosTotalQ = useListarAtivosExcluidos({ page: 1, pageSize: 1 });
+  const subAtivosTotalQ = useListarSubAtivosExcluidos({ page: 1, pageSize: 1 });
+  const pneusTotalQ = useListarPneusExcluidos({ page: 1, pageSize: 1 });
+  const eventosTotalQ = useListarEventosExcluidos({ page: 1, pageSize: 1 });
 
   /* ---------- Query da aba atual (paginada) ---------- */
   const ativosQ = useListarAtivosExcluidos(
@@ -141,13 +141,13 @@ export function LixeiraPage() {
   const restaurarPneu = useRestaurar('pneus');
   const restaurarEvento = useRestaurar('eventos');
 
-  /* ---------- Contagens (só os realmente excluídos) ---------- */
+  /* ---------- Contagens (a API já filtra só os excluídos) ---------- */
   const contagens = useMemo(
     () => ({
-      ativos: (ativosTotalQ.data?.items ?? []).filter((a) => a.excluido_em).length,
-      'sub-ativos': (subAtivosTotalQ.data?.items ?? []).filter((s) => s.excluido_em).length,
-      pneus: (pneusTotalQ.data?.items ?? []).filter((p) => p.excluido_em).length,
-      eventos: (eventosTotalQ.data?.items ?? []).filter((e) => e.excluido_em).length,
+      ativos: ativosTotalQ.data?.total ?? 0,
+      'sub-ativos': subAtivosTotalQ.data?.total ?? 0,
+      pneus: pneusTotalQ.data?.total ?? 0,
+      eventos: eventosTotalQ.data?.total ?? 0,
     }),
     [ativosTotalQ.data, subAtivosTotalQ.data, pneusTotalQ.data, eventosTotalQ.data],
   );
@@ -161,10 +161,10 @@ export function LixeiraPage() {
     else if (tipo === 'eventos') bruto = eventosQ.data?.items ?? [];
 
     let mapeados: ItemGenerico[] = [];
-    if (tipo === 'ativos') mapeados = bruto.filter((a) => a.excluido_em).map(mapearAtivo);
-    else if (tipo === 'sub-ativos') mapeados = bruto.filter((s) => s.excluido_em).map(mapearSubAtivo);
-    else if (tipo === 'pneus') mapeados = bruto.filter((p) => p.excluido_em).map(mapearPneu);
-    else if (tipo === 'eventos') mapeados = bruto.filter((e) => e.excluido_em).map(mapearEvento);
+    if (tipo === 'ativos') mapeados = bruto.map(mapearAtivo);
+    else if (tipo === 'sub-ativos') mapeados = bruto.map(mapearSubAtivo);
+    else if (tipo === 'pneus') mapeados = bruto.map(mapearPneu);
+    else if (tipo === 'eventos') mapeados = bruto.map(mapearEvento);
 
     // Filtro de busca
     if (buscaDebounced.trim()) {

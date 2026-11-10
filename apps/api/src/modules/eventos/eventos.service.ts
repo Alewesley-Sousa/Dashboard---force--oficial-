@@ -1,4 +1,4 @@
-import { and, eq, sql, isNull } from 'drizzle-orm';
+import { and, eq, sql, isNull, isNotNull } from 'drizzle-orm';
 import { db } from '@force/db/client';
 import { eventos, ativos, subAtivos } from '@force/db/schema';
 import type { EventoCreate, EventoUpdate } from '@force/shared';
@@ -10,9 +10,12 @@ export function listar(q: {
   ativo?: string;
   sub_ativo?: string;
   incluirExcluidos?: boolean;
+  /** Só itens da lixeira (ignora `incluirExcluidos`). */
+  somenteExcluidos?: boolean;
 }) {
   const conditions = [];
-  if (!q.incluirExcluidos) conditions.push(isNull(eventos.excluido_em));
+  if (q.somenteExcluidos) conditions.push(isNotNull(eventos.excluido_em));
+  else if (!q.incluirExcluidos) conditions.push(isNull(eventos.excluido_em));
 
   if (q.ativo) {
     const a = db

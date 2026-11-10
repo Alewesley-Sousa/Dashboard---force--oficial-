@@ -19,14 +19,33 @@ const EVENTO_VENCENDO_DIAS = 7;
    HELPERS
    ============================================================ */
 
+/** Fuso em que "hoje" é calculado (o servidor roda em UTC; a operação é no Brasil). */
+const FUSO_APP = process.env.APP_TIMEZONE ?? 'America/Sao_Paulo';
+
+const formatadorData = new Intl.DateTimeFormat('en-CA', {
+  timeZone: FUSO_APP,
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+});
+
+/** Data (YYYY-MM-DD) de um instante, no fuso da aplicação. */
+function dataISONoFuso(d: Date): string {
+  return formatadorData.format(d);
+}
+
 function hojeISO(): string {
-  return new Date().toISOString().slice(0, 10);
+  return dataISONoFuso(new Date());
 }
 
 function daquiXDiasISO(dias: number): string {
-  const d = new Date();
-  d.setDate(d.getDate() + dias);
-  return d.toISOString().slice(0, 10);
+  return dataISONoFuso(new Date(Date.now() + dias * 86_400_000));
+}
+
+/** Dias inteiros entre duas datas YYYY-MM-DD (sem influência de fuso/hora). */
+function diasEntre(deISO: string, ateISO: string): number {
+  const ms = (iso: string) => Date.parse(`${iso.slice(0, 10)}T00:00:00Z`);
+  return Math.round((ms(ateISO) - ms(deISO)) / 86_400_000);
 }
 
 /** Converte DOT "WWYY" (ex: "2318" = semana 23 de 2018) para Date. */
@@ -102,8 +121,7 @@ notificacoesRouter.get('/', async (c) => {
     .limit(10);
 
   const proximos = (eventosVencendo as EventoVencendoRow[]).map((e) => {
-    const prazoDate = new Date(e.prazo!);
-    const diff = Math.ceil((prazoDate.getTime() - Date.now()) / 86400000);
+    const diff = diasEntre(hoje, e.prazo!);
     return {
       id: e.id,
       codigo: e.codigo,
