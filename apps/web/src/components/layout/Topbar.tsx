@@ -322,7 +322,7 @@ export function Topbar() {
           </div>
 
           {aberto && (
-            <div className="absolute left-0 right-0 top-[calc(100%+8px)] z-[200] max-h-[420px] overflow-y-auto rounded-lg border border-border bg-card p-1.5 shadow-[0_12px_32px_rgba(15,20,33,0.12)]">
+            <div className="fixed inset-x-[2.5vw] top-[4.5rem] z-[200] max-h-[min(26.25rem,calc(100dvh-6rem))] overflow-y-auto rounded-lg sm:absolute sm:inset-x-0 sm:top-[calc(100%+8px)] sm:max-h-[26.25rem] border border-border bg-card p-1.5 shadow-[0_12px_32px_rgba(15,20,33,0.12)]">
               {filtrados.length === 0 && (
                 <div className="px-4 py-6 text-center text-[0.71875rem] text-text-ter">
                   Nenhum resultado para{' '}
@@ -357,7 +357,7 @@ export function Topbar() {
                             onClick={() => executar(cmd.id)}
                             onMouseEnter={() => setSelecionado(idx)}
                             className={cn(
-                              'flex w-full items-center gap-2 rounded px-2 py-1.5 text-left transition-colors',
+                              'flex w-full items-center gap-2 rounded px-2 py-2.5 text-left transition-colors sm:py-1.5',
                               ativo
                                 ? 'bg-accent-soft outline outline-1 -outline-offset-1 outline-accent/40'
                                 : 'hover:bg-accent-soft/50',
@@ -382,7 +382,7 @@ export function Topbar() {
                               </span>
                             </div>
                             {cmd.atalho && (
-                              <div className="flex shrink-0 items-center gap-0.5">
+                              <div className="hidden shrink-0 items-center gap-0.5 sm:flex">
                                 {cmd.atalho.map((k, j) => (
                                   <kbd
                                     key={j}
