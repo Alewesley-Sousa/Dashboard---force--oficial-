@@ -214,7 +214,7 @@ export function WizardForm({
         if (e.target === e.currentTarget && !ocupado) onFechar();
       }}
     >
-      <div className="flex max-h-[90vh] w-full max-w-2xl flex-col rounded-xl border border-border bg-card shadow-2xl">
+      <div className="flex max-h-[90dvh] w-full max-w-2xl flex-col rounded-xl border border-border bg-card shadow-2xl">
         <div className="flex items-start justify-between border-b border-border px-6 py-4">
           <div className="min-w-0">
             <h2 className="text-lg font-bold text-text">

@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import { NavLink } from 'react-router-dom';
+import { NavLink, useLocation } from 'react-router-dom';
 import { Pin } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { useMenuStore } from '@/stores/menu-store';
 import logoForce from '@/assets/logo-force.png';
 
 /* ============================================================
@@ -126,8 +127,8 @@ function ItemSidebar({ item }: { item: ItemNav }) {
       title={item.label}
       className={({ isActive }) =>
         cn(
-          'flex items-center justify-center group-hover:justify-start [body.sidebar-pinned_&]:justify-start',
-          'gap-2 px-2 h-9 rounded w-full',
+          'flex items-center justify-center group-hover:justify-start expandida:justify-start',
+          'gap-2 px-2 h-11 rounded w-full lg:h-9',
           'text-text-sec text-xs font-medium whitespace-nowrap',
           'transition-colors duration-150',
           isActive
@@ -139,7 +140,7 @@ function ItemSidebar({ item }: { item: ItemNav }) {
       <span className="w-[22px] h-[22px] shrink-0 flex items-center justify-center [&_svg]:w-[15px] [&_svg]:h-[15px]">
         {item.icone}
       </span>
-      <span className="opacity-0 max-w-0 overflow-hidden translate-x-[-6px] group-hover:opacity-100 group-hover:max-w-[200px] group-hover:translate-x-0 [body.sidebar-pinned_&]:opacity-100 [body.sidebar-pinned_&]:max-w-[200px] [body.sidebar-pinned_&]:translate-x-0 transition-all duration-200 whitespace-nowrap">
+      <span className="opacity-0 max-w-0 overflow-hidden translate-x-[-6px] group-hover:opacity-100 group-hover:max-w-[200px] group-hover:translate-x-0 expandida:opacity-100 expandida:max-w-[200px] expandida:translate-x-0 transition-all duration-200 whitespace-nowrap">
         {item.label}
       </span>
     </NavLink>
@@ -153,7 +154,7 @@ function ItemSidebar({ item }: { item: ItemNav }) {
 function SeparadorSidebar() {
   return (
     <div
-      className="w-full h-px bg-border-sub my-1 opacity-0 max-h-0 group-hover:opacity-100 group-hover:max-h-2 [body.sidebar-pinned_&]:opacity-100 [body.sidebar-pinned_&]:max-h-2 transition-all duration-200"
+      className="w-full h-px bg-border-sub my-1 opacity-0 max-h-0 group-hover:opacity-100 group-hover:max-h-2 expandida:opacity-100 expandida:max-h-2 transition-all duration-200"
       aria-hidden="true"
     />
   );
@@ -165,6 +166,28 @@ function SeparadorSidebar() {
 
 export function Sidebar() {
   const [pinned, setPinned] = useState(false);
+  const aberto = useMenuStore((m) => m.aberto);
+  const fecharMenu = useMenuStore((m) => m.fechar);
+  const { pathname } = useLocation();
+
+  // Gaveta (mobile): classe no body, fecha ao navegar e ao crescer para o desktop
+  useEffect(() => {
+    document.body.classList.toggle('menu-aberto', aberto);
+    return () => document.body.classList.remove('menu-aberto');
+  }, [aberto]);
+
+  useEffect(() => {
+    fecharMenu();
+  }, [pathname, fecharMenu]);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 64rem)');
+    const onChange = () => {
+      if (mq.matches) fecharMenu();
+    };
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, [fecharMenu]);
 
   useEffect(() => {
     if (pinned) document.body.classList.add('sidebar-pinned');
@@ -174,28 +197,44 @@ export function Sidebar() {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setPinned(false);
+      if (e.key === 'Escape') {
+        setPinned(false);
+        fecharMenu();
+      }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, []);
+  }, [fecharMenu]);
 
   return (
-    <aside
+    <>
+    {/* Fundo escurecido da gaveta (só abaixo de lg) */}
+    <div
+      aria-hidden="true"
+      onClick={fecharMenu}
       className={cn(
-        'group fixed left-[var(--spacing-sidebar-margin)] top-[var(--spacing-sidebar-margin)] bottom-[var(--spacing-sidebar-margin)]',
-        'w-[var(--spacing-sidebar-w)] hover:w-[var(--spacing-sidebar-expanded)] [body.sidebar-pinned_&]:w-[var(--spacing-sidebar-expanded)]',
+        'fixed inset-0 z-[99] bg-black/50 backdrop-blur-[1px] transition-opacity duration-300 lg:hidden',
+        aberto ? 'opacity-100' : 'pointer-events-none opacity-0',
+      )}
+    />
+    <aside
+      aria-label="Navegação principal"
+      className={cn(
+        'group fixed inset-y-3 left-3 lg:left-[var(--spacing-sidebar-margin)] lg:top-[var(--spacing-sidebar-margin)] lg:bottom-[var(--spacing-sidebar-margin)]',
+        // Mobile/tablet: gaveta que desliza; ≥ lg: barra fina que expande no hover
+        'w-[min(80vw,var(--spacing-sidebar-expanded))] lg:w-[var(--spacing-sidebar-w)] lg:hover:w-[var(--spacing-sidebar-expanded)] lg:expandida:w-[var(--spacing-sidebar-expanded)]',
+        aberto ? 'translate-x-0' : '-translate-x-[calc(100%+1rem)] lg:translate-x-0',
         'bg-sidebar rounded-xl shadow-lg z-[100] overflow-hidden',
         'flex flex-col items-center p-3 px-2 gap-3',
-        'transition-[width] duration-300 ease-out',
+        'transition-[width,translate] duration-300 ease-out',
       )}
     >
       {/* Logo */}
-      <div className="flex w-full items-center justify-center group-hover:justify-start [body.sidebar-pinned_&]:justify-start px-1 shrink-0 transition-[justify-content] duration-200">
+      <div className="flex w-full items-center justify-center group-hover:justify-start expandida:justify-start px-1 shrink-0 transition-[justify-content] duration-200">
         <div className="w-8 h-8 shrink-0 flex items-center justify-center rounded overflow-hidden">
           <img src={logoForce} alt="FORCE" className="w-full h-full object-contain" />
         </div>
-        <span className="ml-2 text-[13px] font-bold tracking-[0.1em] text-text whitespace-nowrap opacity-0 max-w-0 overflow-hidden translate-x-[-6px] group-hover:opacity-100 group-hover:max-w-[200px] group-hover:translate-x-0 [body.sidebar-pinned_&]:opacity-100 [body.sidebar-pinned_&]:max-w-[200px] [body.sidebar-pinned_&]:translate-x-0 transition-all duration-200">
+        <span className="ml-2 text-[13px] font-bold tracking-[0.1em] text-text whitespace-nowrap opacity-0 max-w-0 overflow-hidden translate-x-[-6px] group-hover:opacity-100 group-hover:max-w-[200px] group-hover:translate-x-0 expandida:opacity-100 expandida:max-w-[200px] expandida:translate-x-0 transition-all duration-200">
           FORCE
         </span>
       </div>
@@ -210,9 +249,9 @@ export function Sidebar() {
         title={pinned ? 'Desafixar sidebar' : 'Fixar sidebar aberta'}
         aria-label="Fixar sidebar"
         className={cn(
-          'absolute top-3 right-2 w-[22px] h-[22px] rounded-full',
-          'flex items-center justify-center',
-          'opacity-0 scale-75 pointer-events-none group-hover:opacity-100 group-hover:scale-100 group-hover:pointer-events-auto [body.sidebar-pinned_&]:opacity-100 [body.sidebar-pinned_&]:scale-100 [body.sidebar-pinned_&]:pointer-events-auto',
+          'absolute top-3 right-2 hidden h-[22px] w-[22px] rounded-full lg:flex',
+          'items-center justify-center',
+          'opacity-0 scale-75 pointer-events-none group-hover:opacity-100 group-hover:scale-100 group-hover:pointer-events-auto expandida:opacity-100 expandida:scale-100 expandida:pointer-events-auto',
           'transition-all duration-200',
           pinned ? 'bg-accent text-white' : 'bg-hover text-text-sec hover:bg-accent hover:text-white',
         )}
@@ -237,5 +276,6 @@ export function Sidebar() {
 
       <div className="flex flex-col gap-0.5 w-full mt-auto pt-3 border-t border-border-sub shrink-0" />
     </aside>
+    </>
   );
 }

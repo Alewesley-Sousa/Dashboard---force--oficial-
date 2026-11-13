@@ -119,7 +119,7 @@ export function AlertaEditor({ inicial, salvando, onSalvar, onFechar }: Props) {
         if (ev.target === ev.currentTarget && !salvando) onFechar();
       }}
     >
-      <div className="flex max-h-[92vh] w-full max-w-2xl flex-col rounded-xl border border-border bg-card shadow-2xl">
+      <div className="flex max-h-[92dvh] w-full max-w-2xl flex-col rounded-xl border border-border bg-card shadow-2xl">
         <div className="flex items-center justify-between border-b border-border px-5 py-3.5">
           <h2 className="text-[14px] font-bold text-text">{e.id ? 'Editar alerta' : 'Novo alerta'}</h2>
           <button

@@ -1,5 +1,8 @@
 @import 'tailwindcss';
 
+/* Sidebar "expandida": fixada no desktop ou gaveta aberta no mobile. */
+@custom-variant expandida (&:is(body.sidebar-pinned *, body.menu-aberto *));
+
 /* ============================================================
    TEMA — tokens em CSS vars via @theme (Tailwind v4)
    ============================================================ */
@@ -66,10 +69,10 @@
   --shadow-lg: 0 6px 24px rgba(15, 20, 33, 0.08);
 
   /* Layout */
-  --spacing-sidebar-w: 56px;
-  --spacing-sidebar-expanded: 200px;
-  --spacing-sidebar-margin: 14px;
-  --spacing-topbar-h: 60px;
+  --spacing-sidebar-w: 3.5rem;
+  --spacing-sidebar-expanded: 12.5rem;
+  --spacing-sidebar-margin: 0.875rem;
+  --spacing-topbar-h: 3.75rem;
 
   /* Fontes */
   --font-sans: 'Geist Variable', system-ui, -apple-system, BlinkMacSystemFont,

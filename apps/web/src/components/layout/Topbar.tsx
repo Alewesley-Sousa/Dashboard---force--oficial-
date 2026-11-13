@@ -15,8 +15,10 @@ import {
   Settings,
   ChevronRight,
   BellRing,
+  Menu,
 } from 'lucide-react';
 import { useThemeStore } from '@/stores/theme-store';
+import { useMenuStore } from '@/stores/menu-store';
 import { NotificationPanel } from './NotificationPanel';
 import { cn } from '@/lib/utils';
 
@@ -266,28 +268,39 @@ export function Topbar() {
   }
 
   const emPainel = useLocation().pathname === '/';
+  const abrirMenu = useMenuStore((m) => m.abrir);
 
   return (
-    <header className="flex flex-wrap items-center justify-between gap-4 py-1">
-      {/* Saudação: só no Painel; nas demais telas o título da página já situa o usuário */}
-      {emPainel ? (
-      <div className="min-w-0">
-        <h1 className="mb-px text-[17px] font-bold tracking-tight text-text">
-          Olá, Gestor!
-        </h1>
-        <p className="text-[11.5px] text-text-sec">
-          Acompanhe a condição dos seus ativos por contrato
-        </p>
+    <header className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-1">
+      <div className="flex min-w-0 items-center gap-2">
+        {/* Abre a gaveta de navegação (só abaixo de lg) */}
+        <button
+          type="button"
+          onClick={abrirMenu}
+          aria-label="Abrir menu"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-border bg-card text-text-sec transition hover:bg-hover hover:text-text lg:hidden"
+        >
+          <Menu size={18} />
+        </button>
+
+        {/* Saudação: só no Painel; nas demais telas o título da página já situa o usuário */}
+        {emPainel && (
+          <div className="min-w-0">
+            <h1 className="mb-px text-[1.0625rem] font-bold tracking-tight text-text">
+              Olá, Gestor!
+            </h1>
+            <p className="hidden text-[0.71875rem] text-text-sec sm:block">
+              Acompanhe a condição dos seus ativos por contrato
+            </p>
+          </div>
+        )}
       </div>
-      ) : (
-        <div aria-hidden />
-      )}
 
       {/* Ações */}
-      <div className="flex items-center gap-2">
+      <div className="flex min-w-0 flex-1 items-center justify-end gap-2">
         {/* Busca / Command Palette */}
-        <div ref={wrapRef} className="relative">
-          <div className="flex h-8 min-w-[300px] items-center gap-2 rounded-full border border-border bg-card px-3 pl-3 transition focus-within:border-accent focus-within:shadow-[0_0_0_3px_var(--color-accent-ring)]">
+        <div ref={wrapRef} className="relative min-w-0 flex-1 sm:max-w-[22rem]">
+          <div className="flex h-8 w-full min-w-0 items-center gap-2 rounded-full border border-border bg-card px-3 pl-3 transition focus-within:border-accent focus-within:shadow-[0_0_0_3px_var(--color-accent-ring)]">
             <Search size={14} className="shrink-0 text-text-ter" />
             <input
               ref={inputRef}
