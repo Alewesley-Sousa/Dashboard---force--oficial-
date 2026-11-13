@@ -1,4 +1,4 @@
-import { useRotulosTabela } from '@/hooks/useRotulosTabela';
+import { LinhaCompacta, ListaCompacta } from '@/components/ui/LinhaCompacta';
 import { Pencil, Trash2 } from 'lucide-react';
 import type { PneuResponse } from '../hooks/usePneusMutations';
 
@@ -10,7 +10,6 @@ type Props = {
 };
 
 export function PneusTable({ pneus, carregando, onEditar, onExcluir }: Props) {
-  const tabelaRef = useRotulosTabela();
   if (carregando && pneus.length === 0) {
     return (
       <div className="rounded-lg border border-border bg-card p-10 text-center text-sm text-text-ter">
@@ -29,9 +28,37 @@ export function PneusTable({ pneus, carregando, onEditar, onExcluir }: Props) {
   }
 
   return (
-    <div className="overflow-hidden rounded-lg border border-border bg-card shadow-sm">
+    <>
+    <ListaCompacta>
+      {pneus.map((p) => (
+        <LinhaCompacta
+          key={p.id}
+          nome={p.codigo}
+          onAbrir={() => onEditar(p)}
+          onEditar={() => onEditar(p)}
+          onExcluir={() => onExcluir(p)}
+          topo={
+            <>
+              <span className="text-[0.8125rem] font-bold text-text">{p.codigo}</span>
+              <span className="min-w-0 truncate text-[0.75rem] font-medium text-accent">
+                {p.ativo_pai_codigo ?? 'Em estoque'}
+              </span>
+            </>
+          }
+          base={
+            <>
+              {p.sulco_atual && <span className="font-semibold text-text-sec">{p.sulco_atual} mm</span>}
+              {(p.eixo || p.lado) && <span>{[p.eixo, p.lado].filter(Boolean).join(' · ')}</span>}
+              {(p.marca || p.medida) && <span className="truncate">{[p.marca, p.medida].filter(Boolean).join(' · ')}</span>}
+              {p.dot && <span>DOT {p.dot}</span>}
+            </>
+          }
+        />
+      ))}
+    </ListaCompacta>
+    <div className="hidden overflow-hidden rounded-lg border border-border bg-card shadow-sm md:block">
       <div className="w-full overflow-x-auto">
-        <table ref={tabelaRef} className="tabela-cartoes w-full min-w-[1000px] border-collapse text-xs">
+        <table className="w-full min-w-[1000px] border-collapse text-xs">
           <thead>
             <tr className="border-b border-border bg-subcard">
               <th className="whitespace-nowrap px-3 py-2.5 text-left text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">
@@ -126,5 +153,6 @@ export function PneusTable({ pneus, carregando, onEditar, onExcluir }: Props) {
         </table>
       </div>
     </div>
+    </>
   );
 }

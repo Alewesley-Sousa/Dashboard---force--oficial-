@@ -10,7 +10,7 @@ Mobile-first com Tailwind 4: o estilo base é o do celular; `sm:`, `md:`, `lg:` 
 | Altura de tela | `h-dvh` / `max-h-[90dvh]`, nunca `vh` (barra de endereço do celular). |
 | Notch do iPhone | `viewport-fit=cover` + `env(safe-area-inset-*)` (AppShell e modais). |
 | Layout que depende do espaço disponível | Container Queries: pai com `@container`, filho com `@md:`, `@3xl:`… Não use `container-type` em um ancestral de elementos `fixed` (ele os prende dentro do contêiner). |
-| Tabela com muitas colunas | `className="tabela-cartoes …"` + `ref={useRotulosTabela()}`. Abaixo de `md` vira lista de cartões. Não use com `colSpan` (ex.: Lixeira). |
+| Tabela com muitas colunas | Lista compacta no mobile: `<ListaCompacta><LinhaCompacta topo base …/></ListaCompacta>` (`components/ui/LinhaCompacta.tsx`, visível só abaixo de `md`) e a tabela com `hidden md:block`. Veja `AtivosTable.tsx`. |
 | Modal | `AnimatedModal` já encosta embaixo no celular. Em modais próprios: `items-end sm:items-center`, `rounded-t-xl sm:rounded-xl`. |
 | Botões só de ícone | `h-7 w-7 pointer-coarse:h-10 pointer-coarse:w-10` (40px no toque). |
 | Tamanho de texto | `text-[0.6875rem]` (rem), não px. |

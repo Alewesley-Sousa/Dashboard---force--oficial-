@@ -1,4 +1,4 @@
-import { useRotulosTabela } from '@/hooks/useRotulosTabela';
+import { LinhaCompacta, ListaCompacta } from '@/components/ui/LinhaCompacta';
 import { Eye, Pencil, Trash2, AlertTriangle, ClipboardList, Wrench, MapPin, FileText } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { EventoResponse } from '../hooks/useEventosMutations';
@@ -52,7 +52,6 @@ export function EventosTable({
   onEditar,
   onExcluir,
 }: Props) {
-  const tabelaRef = useRotulosTabela();
   if (carregando && eventos.length === 0) {
     return (
       <div className="rounded-lg border border-border bg-card p-10 text-center text-sm text-text-ter">
@@ -70,9 +69,39 @@ export function EventosTable({
   }
 
   return (
-    <div className="overflow-hidden rounded-lg border border-border bg-card shadow-sm">
+    <>
+    <ListaCompacta>
+      {eventos.map((e) => {
+        const Icone = IconeTipo({ tipo: e.tipo });
+        return (
+          <LinhaCompacta
+            key={e.id}
+            nome={`${e.tipo} de ${formatarData(e.data_evento)}`}
+            onAbrir={() => onVerDetalhes(e)}
+            onEditar={() => onEditar(e)}
+            onExcluir={() => onExcluir(e)}
+            topo={
+              <>
+                <Icone size={12} className="shrink-0 self-center text-text-ter" />
+                <span className="min-w-0 truncate text-[0.8125rem] font-bold text-text">{e.tipo}</span>
+                <span className="shrink-0 font-mono text-[0.6875rem] text-text-ter">{formatarData(e.data_evento)}</span>
+              </>
+            }
+            base={
+              <>
+                <BadgeStatus status={e.status} />
+                {e.ativo_codigo && <span className="font-medium text-accent">🚛 {e.ativo_codigo}</span>}
+                {e.sub_ativo_codigo && <span className="font-medium text-[#04B2D9]">📦 {e.sub_ativo_codigo}</span>}
+                <span className="min-w-0 basis-full truncate text-text-sec">{e.descricao}</span>
+              </>
+            }
+          />
+        );
+      })}
+    </ListaCompacta>
+    <div className="hidden overflow-hidden rounded-lg border border-border bg-card shadow-sm md:block">
       <div className="w-full overflow-x-auto">
-        <table ref={tabelaRef} className="tabela-cartoes w-full min-w-[1000px] border-collapse text-xs">
+        <table className="w-full min-w-[1000px] border-collapse text-xs">
           <thead>
             <tr className="border-b border-border bg-subcard">
               <th className="whitespace-nowrap px-3 py-2.5 text-left text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">Data</th>
@@ -153,5 +182,6 @@ export function EventosTable({
         </table>
       </div>
     </div>
+    </>
   );
 }

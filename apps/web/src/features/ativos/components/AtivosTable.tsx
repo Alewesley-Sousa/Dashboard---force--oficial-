@@ -1,5 +1,6 @@
 import { Eye, Pencil, Trash2 } from 'lucide-react';
 import { CORES_CLASSE, LABELS_CLASSE, type Classe } from '@/lib/classes-config';
+import { LinhaCompacta, ListaCompacta } from '@/components/ui/LinhaCompacta';
 import { cn } from '@/lib/utils';
 import type { AtivoResponse } from '../hooks/useAtivosMutations';
 
@@ -66,44 +67,30 @@ export function AtivosTable({
   return (
     <>
     {/* Mobile: linhas compactas (toque no corpo abre os detalhes) */}
-    <ul className="divide-y divide-border-sub overflow-hidden rounded-lg border border-border bg-card shadow-sm md:hidden">
+    <ListaCompacta>
       {ativos.map((a) => (
-        <li key={a.id} className="flex items-center gap-1 py-1 pl-3 pr-1">
-          <button
-            type="button"
-            onClick={() => onVerDetalhes(a)}
-            aria-label={`Ver detalhes de ${a.codigo}`}
-            className="flex min-w-0 flex-1 flex-col gap-1 py-1.5 text-left"
-          >
-            <span className="flex items-baseline gap-2">
+        <LinhaCompacta
+          key={a.id}
+          nome={a.codigo}
+          onAbrir={() => onVerDetalhes(a)}
+          onEditar={() => onEditar(a)}
+          onExcluir={() => onExcluir(a)}
+          topo={
+            <>
               <span className="text-[0.8125rem] font-bold text-text">{a.codigo}</span>
               <span className="min-w-0 truncate text-[0.75rem] text-text-sec">{a.placa ?? '—'}</span>
-            </span>
-            <span className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[0.6875rem] text-text-ter">
+            </>
+          }
+          base={
+            <>
               <ClassePill classe={a.classe} />
               <StatusPill disponivel={a.disponivel} />
               <span className="truncate">{[a.contrato, a.tipo].filter(Boolean).join(' · ') || '—'}</span>
-            </span>
-          </button>
-          <button
-            type="button"
-            onClick={() => onEditar(a)}
-            aria-label={`Editar ${a.codigo}`}
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded text-text-sec transition active:bg-accent-soft hover:text-accent"
-          >
-            <Pencil size={15} />
-          </button>
-          <button
-            type="button"
-            onClick={() => onExcluir(a)}
-            aria-label={`Excluir ${a.codigo}`}
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded text-text-sec transition active:bg-d/15 hover:text-d"
-          >
-            <Trash2 size={15} />
-          </button>
-        </li>
+            </>
+          }
+        />
       ))}
-    </ul>
+    </ListaCompacta>
 
     {/* Tablet/desktop: tabela */}
     <div className="hidden overflow-hidden rounded-lg border border-border bg-card shadow-sm md:block">

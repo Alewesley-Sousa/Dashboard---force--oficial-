@@ -1,4 +1,4 @@
-import { useRotulosTabela } from '@/hooks/useRotulosTabela';
+import { LinhaCompacta, ListaCompacta } from '@/components/ui/LinhaCompacta';
 import { Eye, Pencil, Trash2 } from 'lucide-react';
 import { CORES_CLASSE, LABELS_CLASSE, type Classe } from '@/lib/classes-config';
 import { cn } from '@/lib/utils';
@@ -35,7 +35,6 @@ export function SubAtivosTable({
   onEditar,
   onExcluir,
 }: Props) {
-  const tabelaRef = useRotulosTabela();
   if (carregando && subAtivos.length === 0) {
     return (
       <div className="rounded-lg border border-border bg-card p-10 text-center text-sm text-text-ter">
@@ -54,9 +53,42 @@ export function SubAtivosTable({
   }
 
   return (
-    <div className="overflow-hidden rounded-lg border border-border bg-card shadow-sm">
+    <>
+    <ListaCompacta>
+      {subAtivos.map((s) => (
+        <LinhaCompacta
+          key={s.id}
+          nome={s.codigo}
+          onAbrir={() => onVerDetalhes(s)}
+          onEditar={() => onEditar(s)}
+          onExcluir={() => onExcluir(s)}
+          topo={
+            <>
+              <span className="text-[0.8125rem] font-bold text-text">{s.codigo}</span>
+              <span className="min-w-0 truncate text-[0.75rem] text-text-sec">{s.tipo ?? '—'}</span>
+            </>
+          }
+          base={
+            <>
+              <ClassePill classe={s.classe} />
+              <span
+                className={cn(
+                  'inline-flex items-center rounded-full px-2 py-0.5 text-[0.625rem] font-bold',
+                  s.disponivel ? 'bg-a/20 text-[#2FA861]' : 'bg-d/20 text-[#D45555]',
+                )}
+              >
+                {s.disponivel ? 'Disponível' : 'Indisponível'}
+              </span>
+              <span className="font-medium text-accent">{s.ativo_pai_codigo}</span>
+              <span className="truncate">{[s.marca, s.modelo].filter(Boolean).join(' / ')}</span>
+            </>
+          }
+        />
+      ))}
+    </ListaCompacta>
+    <div className="hidden overflow-hidden rounded-lg border border-border bg-card shadow-sm md:block">
       <div className="w-full overflow-x-auto">
-        <table ref={tabelaRef} className="tabela-cartoes w-full min-w-[900px] border-collapse text-xs">
+        <table className="w-full min-w-[900px] border-collapse text-xs">
           <thead>
             <tr className="border-b border-border bg-subcard">
               <th className="whitespace-nowrap px-3 py-2.5 text-left text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">Código</th>
@@ -139,5 +171,6 @@ export function SubAtivosTable({
         </table>
       </div>
     </div>
+    </>
   );
 }

@@ -24,7 +24,59 @@ export function TopSubativosTable() {
         {titulo}
       </h2>
 
-      <div className="w-full overflow-x-auto">
+      {/* Mobile: linhas compactas (toque seleciona) */}
+      <ul className="flex flex-col gap-1 md:hidden">
+        {isLoading && itens.length === 0 && (
+          <li className="py-4 text-center text-xs italic text-text-ter">Carregando...</li>
+        )}
+        {!isLoading && itens.length === 0 && (
+          <li className="py-4 text-center text-xs italic text-text-ter">Nenhum sub-ativo D ou C com esse filtro</li>
+        )}
+        {itens.map((item) => {
+          const ativo = selecionado?.id === item.codigo && selecionado?.tipo === 'subativo';
+          return (
+            <li key={item.id}>
+              <button
+                type="button"
+                onClick={() => setSelecionado({ id: item.codigo, tipo: 'subativo' })}
+                className={cn(
+                  'flex w-full flex-col gap-1 rounded-md border px-2.5 py-2 text-left transition-colors',
+                  item.classe === 'D' && 'bg-d/[0.06]',
+                  item.classe === 'C' && 'bg-c/[0.06]',
+                  ativo ? 'border-accent/45 bg-accent/15' : 'border-border-sub',
+                )}
+              >
+                <span className="flex items-center gap-2">
+                  <span className="text-[0.8125rem] font-bold text-text">{item.codigo}</span>
+                  <span className="min-w-0 flex-1 truncate text-[0.75rem] text-text-sec">{item.ativoPai ?? '—'}</span>
+                  <span
+                    className="inline-flex items-center rounded-full px-2 py-0.5 text-[0.625rem] font-bold"
+                    style={{
+                      backgroundColor: `${CORES_CLASSE[item.classe as Classe]}73`,
+                      color: item.classe === 'D' ? '#FFFFFF' : '#0A0C12',
+                    }}
+                  >
+                    {LABELS_CLASSE[item.classe as Classe]}
+                  </span>
+                  <span
+                    className={cn(
+                      'inline-flex whitespace-nowrap rounded-full px-1.5 py-0.5 text-[0.625rem] font-bold',
+                      classeDias(item.diasEmAberto),
+                    )}
+                  >
+                    {item.diasEmAberto}d
+                  </span>
+                </span>
+                {item.recomendacao && (
+                  <span className="line-clamp-2 text-[0.6875rem] leading-snug text-text-sec">{item.recomendacao}</span>
+                )}
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+
+      <div className="hidden w-full overflow-x-auto md:block">
         <table className="w-full min-w-[480px] border-collapse text-xs">
           <thead>
             <tr className="border-b border-border">
