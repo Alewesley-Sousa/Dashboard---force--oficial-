@@ -1,14 +1,6 @@
 import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import {
-  Settings,
-  Layers,
-  HardDrive,
-  Plug,
-  Info,
-  SlidersHorizontal,
-  BellRing,
-} from 'lucide-react';
+import { Settings } from 'lucide-react';
 import { TabGeral } from '../components/TabGeral';
 import { TabConstantes } from '../components/TabConstantes';
 import { TabBackup } from '../components/TabBackup';
@@ -17,74 +9,8 @@ import { TabAlertas } from '../components/TabAlertas';
 import { TabApi } from '../components/TabApi';
 import { TabSobre } from '../components/TabSobre';
 import { cn } from '@/lib/utils';
-
-type Aba = 'geral' | 'regras' | 'alertas' | 'constantes' | 'backup' | 'api' | 'sobre';
-
-const ABAS: Array<{
-  id: Aba;
-  label: string;
-  icone: typeof Settings;
-  descricao: string;
-  cor: string;
-  bg: string;
-}> = [
-  {
-    id: 'geral',
-    label: 'Geral',
-    icone: Settings,
-    descricao: 'Notificações, atalhos, ações',
-    cor: 'text-accent',
-    bg: 'bg-accent/10',
-  },
-  {
-    id: 'regras',
-    label: 'Regras',
-    icone: SlidersHorizontal,
-    descricao: 'Limites de pneu, prazos, lixeira',
-    cor: 'text-[#8F6D2E]',
-    bg: 'bg-c/10',
-  },
-  {
-    id: 'alertas',
-    label: 'Alertas',
-    icone: BellRing,
-    descricao: 'Crie alertas por condições',
-    cor: 'text-d',
-    bg: 'bg-d/10',
-  },
-  {
-    id: 'constantes',
-    label: 'Constantes',
-    icone: Layers,
-    descricao: 'Contratos, tipos, marcas',
-    cor: 'text-[#04B2D9]',
-    bg: 'bg-[#04B2D9]/10',
-  },
-  {
-    id: 'backup',
-    label: 'Backup',
-    icone: HardDrive,
-    descricao: 'Exportar, importar, base',
-    cor: 'text-[#8F6D2E]',
-    bg: 'bg-c/10',
-  },
-  {
-    id: 'api',
-    label: 'API',
-    icone: Plug,
-    descricao: 'Status, endpoints, logs',
-    cor: 'text-[#376F51]',
-    bg: 'bg-a/10',
-  },
-  {
-    id: 'sobre',
-    label: 'Sobre',
-    icone: Info,
-    descricao: 'Versão, tecnologia, changelog',
-    cor: 'text-text-sec',
-    bg: 'bg-subcard',
-  },
-];
+import { ABAS, type Aba } from '../components/abas-config';
+import { SeletorAba } from '../components/SeletorAba';
 
 export function ConfiguracoesPage() {
   const [params] = useSearchParams();
@@ -113,8 +39,11 @@ export function ConfiguracoesPage() {
 
       </div>
 
-      {/* Abas como cards verticais (desktop) / pills (mobile) */}
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-7">
+      {/* Abaixo de lg: seletor compacto (só a seção ativa ocupa a tela) */}
+      <SeletorAba valor={abaAtiva} onChange={setAbaAtiva} />
+
+      {/* A partir de lg: cards em grade */}
+      <div className="hidden grid-cols-7 gap-2 lg:grid">
         {ABAS.map((aba) => {
           const ativa = abaAtiva === aba.id;
           const Icone = aba.icone;
