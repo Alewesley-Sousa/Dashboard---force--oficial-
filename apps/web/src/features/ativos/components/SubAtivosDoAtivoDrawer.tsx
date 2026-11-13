@@ -83,7 +83,7 @@ function BadgeClasse({ classe }: { classe: Classe }) {
   const textoEscuro = classe === 'A' || classe === 'B' || classe === 'C';
   return (
     <span
-      className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold"
+      className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[0.625rem] font-bold"
       style={{
         backgroundColor: `${cor}20`,
         color: textoEscuro ? '#376F51' : cor,
@@ -100,7 +100,7 @@ function PillDisponibilidade({ disponivel }: { disponivel: boolean }) {
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold',
+        'inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[0.625rem] font-bold',
         disponivel
           ? 'bg-a/12 text-[#4A9E72] ring-1 ring-a/25'
           : 'bg-d/12 text-[#B85450] ring-1 ring-d/25',
@@ -135,7 +135,7 @@ function StatCard({
       <Icone size={16} className={cn('shrink-0', paleta.icone)} />
       <div className="flex min-w-0 flex-col">
         <span className={cn('text-base font-bold leading-none', paleta.text)}>{valor}</span>
-        <span className="truncate text-[9px] font-medium uppercase tracking-[0.05em] text-text-ter">
+        <span className="truncate text-[0.5625rem] font-medium uppercase tracking-[0.05em] text-text-ter">
           {label}
         </span>
       </div>
@@ -173,16 +173,16 @@ function LinhaSubAtivo({ sub }: { sub: SubAtivo }) {
     <tr className="group border-b border-border-sub transition-colors last:border-b-0 hover:bg-accent/5">
       <td className="px-3 py-2.5">
         <CodigoCopiado codigo={sub.codigo}>
-          <span className="font-mono text-[11px] font-bold text-text">{sub.codigo}</span>
+          <span className="font-mono text-[0.6875rem] font-bold text-text">{sub.codigo}</span>
         </CodigoCopiado>
       </td>
       <td className="px-3 py-2.5">
         <div className="flex items-center gap-1.5">
           <Icone size={12} className="shrink-0 text-text-ter" />
-          <span className="truncate text-[11.5px] text-text">{sub.tipo ?? '—'}</span>
+          <span className="truncate text-[0.71875rem] text-text">{sub.tipo ?? '—'}</span>
         </div>
       </td>
-      <td className="max-w-[180px] px-3 py-2.5 text-[11px] text-text-sec">
+      <td className="max-w-[180px] px-3 py-2.5 text-[0.6875rem] text-text-sec">
         <div className="truncate">
           {sub.marca ?? '—'}
           {sub.modelo && (<><span className="mx-0.5 text-text-ter">/</span>{sub.modelo}</>)}
@@ -204,20 +204,20 @@ function CardSubAtivo({ sub }: { sub: SubAtivo }) {
             <Icone size={16} className="text-text-sec" />
           </div>
           <CodigoCopiado codigo={sub.codigo}>
-            <span className="font-mono text-[12px] font-bold text-text">{sub.codigo}</span>
+            <span className="font-mono text-[0.75rem] font-bold text-text">{sub.codigo}</span>
           </CodigoCopiado>
         </div>
         <BadgeClasse classe={sub.classe} />
       </div>
       <div className="flex flex-col gap-0.5">
-        <span className="truncate text-[12px] font-medium text-text">{sub.tipo ?? 'Sem tipo'}</span>
-        <span className="truncate text-[10.5px] text-text-sec">
+        <span className="truncate text-[0.75rem] font-medium text-text">{sub.tipo ?? 'Sem tipo'}</span>
+        <span className="truncate text-[0.65625rem] text-text-sec">
           {sub.marca ?? '—'}{sub.modelo && ` / ${sub.modelo}`}
         </span>
       </div>
       <div className="flex items-center justify-between border-t border-border-sub pt-2">
         <PillDisponibilidade disponivel={sub.disponivel} />
-        {sub.status && <span className="truncate text-[9.5px] text-text-ter">{sub.status}</span>}
+        {sub.status && <span className="truncate text-[0.59375rem] text-text-ter">{sub.status}</span>}
       </div>
     </div>
   );
@@ -232,9 +232,9 @@ function EmptyState({ temFiltro, onLimpar }: { temFiltro: boolean; onLimpar: () 
         </div>
         <div>
           <p className="text-sm font-medium text-text">Nenhum resultado</p>
-          <p className="mt-0.5 text-[11.5px] text-text-ter">Nenhum sub-ativo bate com os filtros aplicados</p>
+          <p className="mt-0.5 text-[0.71875rem] text-text-ter">Nenhum sub-ativo bate com os filtros aplicados</p>
         </div>
-        <button type="button" onClick={onLimpar} className="mt-1 rounded border border-border px-3 py-1.5 text-[11px] font-semibold text-text-sec transition hover:bg-hover">
+        <button type="button" onClick={onLimpar} className="mt-1 rounded border border-border px-3 py-1.5 text-[0.6875rem] font-semibold text-text-sec transition hover:bg-hover">
           Limpar filtros
         </button>
       </div>
@@ -247,7 +247,7 @@ function EmptyState({ temFiltro, onLimpar }: { temFiltro: boolean; onLimpar: () 
       </div>
       <div>
         <p className="text-sm font-medium text-text">Nenhum sub-ativo</p>
-        <p className="mt-0.5 text-[11.5px] text-text-ter">Este ativo ainda não tem sub-ativos cadastrados</p>
+        <p className="mt-0.5 text-[0.71875rem] text-text-ter">Este ativo ainda não tem sub-ativos cadastrados</p>
       </div>
     </div>
   );
@@ -360,7 +360,7 @@ export function SubAtivosDoAtivoDrawer({ ativoCodigo, aberto, onFechar }: Props)
             <Package size={16} className="text-accent" />
             <h2 className="text-base font-bold text-text">Sub-ativos de {ativoCodigo}</h2>
           </div>
-          <p className="mt-0.5 text-[11px] text-text-sec">
+          <p className="mt-0.5 text-[0.6875rem] text-text-sec">
             {total} sub-ativo{total !== 1 ? 's' : ''} vinculado{total !== 1 ? 's' : ''}
             {temFiltro && ` · ${filtrados.length} nesta visualização`}
           </p>
@@ -395,10 +395,10 @@ export function SubAtivosDoAtivoDrawer({ ativoCodigo, aberto, onFechar }: Props)
               value={busca}
               onChange={(e) => setBusca(e.target.value)}
               placeholder="Buscar por código, tipo, marca, modelo..."
-              className="min-w-0 flex-1 border-none bg-transparent text-[12px] text-text outline-none placeholder:text-text-ter"
+              className="min-w-0 flex-1 border-none bg-transparent text-[0.75rem] text-text outline-none placeholder:text-text-ter"
             />
             {busca && (
-              <button type="button" onClick={() => setBusca('')} className="flex h-4 w-4 items-center justify-center rounded-full bg-border text-[9px] text-text-sec hover:bg-text-ter hover:text-white" aria-label="Limpar busca">
+              <button type="button" onClick={() => setBusca('')} className="flex h-4 w-4 items-center justify-center rounded-full bg-border text-[0.5625rem] text-text-sec hover:bg-text-ter hover:text-white" aria-label="Limpar busca">
                 <X size={9} />
               </button>
             )}
@@ -414,14 +414,14 @@ export function SubAtivosDoAtivoDrawer({ ativoCodigo, aberto, onFechar }: Props)
           </div>
 
           {temFiltro && (
-            <button type="button" onClick={limparFiltros} className="flex items-center gap-1 rounded border border-border bg-card px-2.5 py-1.5 text-[10.5px] font-semibold text-text-sec transition hover:border-d hover:bg-d hover:text-white">
+            <button type="button" onClick={limparFiltros} className="flex items-center gap-1 rounded border border-border bg-card px-2.5 py-1.5 text-[0.65625rem] font-semibold text-text-sec transition hover:border-d hover:bg-d hover:text-white">
               <X size={11} /> Limpar
             </button>
           )}
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="mr-1 flex items-center gap-1 text-[10px] font-bold uppercase tracking-[0.06em] text-text-ter">
+          <span className="mr-1 flex items-center gap-1 text-[0.625rem] font-bold uppercase tracking-[0.06em] text-text-ter">
             <Filter size={10} /> Classe
           </span>
           {CLASSES_FILTRO.map((c) => {
@@ -433,10 +433,10 @@ export function SubAtivosDoAtivoDrawer({ ativoCodigo, aberto, onFechar }: Props)
                 key={c}
                 type="button"
                 onClick={() => setFiltroClasse(c)}
-                className={cn('flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10.5px] font-semibold transition', ativa ? 'border-accent bg-accent text-white' : 'border-border bg-card text-text-sec hover:border-accent/50 hover:bg-accent-soft')}
+                className={cn('flex items-center gap-1 rounded-full border px-2 py-0.5 text-[0.65625rem] font-semibold transition', ativa ? 'border-accent bg-accent text-white' : 'border-border bg-card text-text-sec hover:border-accent/50 hover:bg-accent-soft')}
               >
                 {label}
-                <span className={cn('rounded-full px-1 text-[9px]', ativa ? 'bg-white/20 text-white' : 'bg-border text-text-ter')}>{count}</span>
+                <span className={cn('rounded-full px-1 text-[0.5625rem]', ativa ? 'bg-white/20 text-white' : 'bg-border text-text-ter')}>{count}</span>
               </button>
             );
           })}
@@ -444,9 +444,9 @@ export function SubAtivosDoAtivoDrawer({ ativoCodigo, aberto, onFechar }: Props)
 
         <div className="flex flex-wrap items-center gap-2">
           <div className="flex items-center gap-1">
-            <span className="mr-1 text-[10px] font-bold uppercase tracking-[0.06em] text-text-ter">Disp.</span>
+            <span className="mr-1 text-[0.625rem] font-bold uppercase tracking-[0.06em] text-text-ter">Disp.</span>
             {(['todos', 'disp', 'indisp'] as const).map((d) => (
-              <button key={d} type="button" onClick={() => setFiltroDisp(d)} className={cn('rounded-full border px-2 py-0.5 text-[10.5px] font-semibold transition', filtroDisp === d ? 'border-accent bg-accent text-white' : 'border-border bg-card text-text-sec hover:border-accent/50')}>
+              <button key={d} type="button" onClick={() => setFiltroDisp(d)} className={cn('rounded-full border px-2 py-0.5 text-[0.65625rem] font-semibold transition', filtroDisp === d ? 'border-accent bg-accent text-white' : 'border-border bg-card text-text-sec hover:border-accent/50')}>
                 {d === 'todos' ? 'Todos' : d === 'disp' ? 'Sim' : 'Não'}
               </button>
             ))}
@@ -454,7 +454,7 @@ export function SubAtivosDoAtivoDrawer({ ativoCodigo, aberto, onFechar }: Props)
 
           <div className="ml-auto flex items-center gap-1">
             <ArrowUpDown size={11} className="text-text-ter" />
-            <select value={ordem} onChange={(e) => setOrdem(e.target.value as Ordem)} className="rounded border border-border bg-card px-2 py-1 text-[11px] font-medium text-text outline-none focus:border-accent" style={{ colorScheme: 'light dark' }}>
+            <select value={ordem} onChange={(e) => setOrdem(e.target.value as Ordem)} className="rounded border border-border bg-card px-2 py-1 text-[0.6875rem] font-medium text-text outline-none focus:border-accent" style={{ colorScheme: 'light dark' }}>
               <option value="codigo">Código (A-Z)</option>
               <option value="classe">Classe (D→A)</option>
               <option value="disponibilidade">Disponibilidade</option>
@@ -476,11 +476,11 @@ export function SubAtivosDoAtivoDrawer({ ativoCodigo, aberto, onFechar }: Props)
           <table className="w-full border-collapse text-xs">
             <thead className="sticky top-0 z-10 bg-subcard">
               <tr className="border-b border-border">
-                <th className="px-3 py-2 text-left text-[10px] font-semibold uppercase tracking-[0.06em] text-text-sec">Código</th>
-                <th className="px-3 py-2 text-left text-[10px] font-semibold uppercase tracking-[0.06em] text-text-sec">Tipo</th>
-                <th className="px-3 py-2 text-left text-[10px] font-semibold uppercase tracking-[0.06em] text-text-sec">Marca/Modelo</th>
-                <th className="px-3 py-2 text-left text-[10px] font-semibold uppercase tracking-[0.06em] text-text-sec">Classe</th>
-                <th className="px-3 py-2 text-left text-[10px] font-semibold uppercase tracking-[0.06em] text-text-sec">Disponibilidade</th>
+                <th className="px-3 py-2 text-left text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">Código</th>
+                <th className="px-3 py-2 text-left text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">Tipo</th>
+                <th className="px-3 py-2 text-left text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">Marca/Modelo</th>
+                <th className="px-3 py-2 text-left text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">Classe</th>
+                <th className="px-3 py-2 text-left text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">Disponibilidade</th>
               </tr>
             </thead>
             <tbody>{filtrados.map((s) => (<LinhaSubAtivo key={s.id} sub={s} />))}</tbody>
@@ -496,14 +496,14 @@ export function SubAtivosDoAtivoDrawer({ ativoCodigo, aberto, onFechar }: Props)
       {/* Footer */}
       {total > pageSize && (
         <div className="flex items-center justify-between border-t border-border bg-subcard px-5 py-2.5">
-          <span className="text-[11px] text-text-sec">
+          <span className="text-[0.6875rem] text-text-sec">
             Mostrando <strong className="text-text">{inicio}</strong>–<strong className="text-text">{fim}</strong> de <strong className="text-text">{total}</strong>
           </span>
           <div className="flex items-center gap-1">
             <button type="button" onClick={() => setPage((p) => Math.max(1, p - 1))} disabled={page <= 1} className="flex h-7 w-7 pointer-coarse:h-10 pointer-coarse:w-10 items-center justify-center rounded border border-border bg-card text-text-sec transition hover:bg-hover disabled:cursor-not-allowed disabled:opacity-40">
               <ChevronLeft size={14} />
             </button>
-            <span className="px-2 text-[11px] text-text-sec">Página <strong className="text-text">{page}</strong> de <strong className="text-text">{totalPaginas}</strong></span>
+            <span className="px-2 text-[0.6875rem] text-text-sec">Página <strong className="text-text">{page}</strong> de <strong className="text-text">{totalPaginas}</strong></span>
             <button type="button" onClick={() => setPage((p) => Math.min(totalPaginas, p + 1))} disabled={page >= totalPaginas} className="flex h-7 w-7 pointer-coarse:h-10 pointer-coarse:w-10 items-center justify-center rounded border border-border bg-card text-text-sec transition hover:bg-hover disabled:cursor-not-allowed disabled:opacity-40">
               <ChevronRight size={14} />
             </button>

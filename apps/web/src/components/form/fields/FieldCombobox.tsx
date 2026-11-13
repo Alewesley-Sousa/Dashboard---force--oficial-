@@ -128,7 +128,7 @@ export function FieldCombobox({
 
   return (
     <div ref={wrapperRef} className={cn('flex flex-col gap-1', className)}>
-      <label className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.05em] text-text-sec">
+      <label className="flex items-center gap-1 text-[0.6875rem] font-semibold uppercase tracking-[0.05em] text-text-sec">
         {label}
         {obrigatorio && <span className="text-d">*</span>}
       </label>
@@ -215,8 +215,8 @@ export function FieldCombobox({
         )}
       </div>
 
-      {erro && <span className="text-[11px] font-medium text-d">{erro}</span>}
-      {!erro && helpText && <span className="text-[11px] text-text-ter">{helpText}</span>}
+      {erro && <span className="text-[0.6875rem] font-medium text-d">{erro}</span>}
+      {!erro && helpText && <span className="text-[0.6875rem] text-text-ter">{helpText}</span>}
     </div>
   );
 }

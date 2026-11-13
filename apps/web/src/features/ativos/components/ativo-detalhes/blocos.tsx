@@ -49,7 +49,7 @@ export function StatCard({
           <span className={cn('text-lg font-bold leading-none', paleta.text)}>
             {valorExibido}
           </span>
-          <span className="truncate text-[9.5px] font-medium uppercase tracking-[0.05em] text-text-ter">
+          <span className="truncate text-[0.59375rem] font-medium uppercase tracking-[0.05em] text-text-ter">
             {label}
           </span>
         </div>
@@ -70,7 +70,7 @@ export function StatCard({
         <span className={cn('text-lg font-bold leading-none', paleta.text)}>
           {valorExibido}
         </span>
-        <span className="truncate text-[9.5px] font-medium uppercase tracking-[0.05em] text-text-ter">
+        <span className="truncate text-[0.59375rem] font-medium uppercase tracking-[0.05em] text-text-ter">
           {label}
         </span>
       </div>
@@ -114,7 +114,7 @@ export function LinhaInfo({
     <div className="flex items-start gap-2 border-b border-border-sub py-2 last:border-b-0">
       <Icone size={12} className="mt-0.5 shrink-0 text-text-ter" />
       <div className="flex flex-1 flex-col gap-0.5">
-        <span className="text-[9px] font-bold uppercase tracking-[0.06em] text-text-ter">
+        <span className="text-[0.5625rem] font-bold uppercase tracking-[0.06em] text-text-ter">
           {label}
         </span>
         <div className="flex items-center gap-1.5">
@@ -123,13 +123,13 @@ export function LinhaInfo({
               href={link}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1 text-[12px] text-accent hover:underline"
+              className="flex items-center gap-1 text-[0.75rem] text-accent hover:underline"
             >
               {valorStr}
               <ExternalLink size={10} />
             </a>
           ) : (
-            <span className="break-words text-[12px] text-text">{valorStr}</span>
+            <span className="break-words text-[0.75rem] text-text">{valorStr}</span>
           )}
           {copiavel && valorStr !== '—' && (
             <button
@@ -165,7 +165,7 @@ export function Bloco({
   return (
     <div className="rounded-lg border border-border-sub bg-card p-3">
       <div className="mb-2 flex items-center justify-between gap-2">
-        <h3 className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-[0.06em] text-text-ter">
+        <h3 className="flex items-center gap-1 text-[0.625rem] font-bold uppercase tracking-[0.06em] text-text-ter">
           <Icone size={10} />
           {titulo}
         </h3>
@@ -191,13 +191,13 @@ export function ItemEvento({ evento }: { evento: Evento }) {
       </div>
       <div className="flex min-w-0 flex-1 flex-col">
         <div className="flex items-baseline justify-between gap-2">
-          <span className="text-[11px] font-semibold text-text">{evento.tipo}</span>
-          <span className="shrink-0 text-[9px] text-text-ter">
+          <span className="text-[0.6875rem] font-semibold text-text">{evento.tipo}</span>
+          <span className="shrink-0 text-[0.5625rem] text-text-ter">
             {formatarData(evento.data_evento)}
             {dias !== null && dias > 0 && ` · ${dias}d`}
           </span>
         </div>
-        <span className="line-clamp-2 text-[10.5px] text-text-sec">{evento.descricao}</span>
+        <span className="line-clamp-2 text-[0.65625rem] text-text-sec">{evento.descricao}</span>
       </div>
     </div>
   );

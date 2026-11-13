@@ -109,17 +109,17 @@ export function AlertasPage() {
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="flex items-center gap-2 text-[16px] font-bold text-text">
+          <h1 className="flex items-center gap-2 text-[1rem] font-bold text-text">
             <BellRing size={16} /> Central de alertas
           </h1>
-          <p className="text-[11px] text-text-sec">
+          <p className="text-[0.6875rem] text-text-sec">
             Tudo que os seus alertas estão pegando agora. Adie ou marque como tratado para tirar do sino.
           </p>
         </div>
         <div className="flex gap-2">
           <Link
             to="/configuracoes?aba=alertas"
-            className="flex items-center gap-1.5 rounded-md border border-border px-2.5 py-1.5 text-[11px] font-semibold text-text-sec transition hover:bg-hover"
+            className="flex items-center gap-1.5 rounded-md border border-border px-2.5 py-1.5 text-[0.6875rem] font-semibold text-text-sec transition hover:bg-hover"
           >
             <Settings size={12} /> Gerenciar alertas
           </Link>
@@ -127,7 +127,7 @@ export function AlertasPage() {
             type="button"
             onClick={exportar}
             disabled={visiveis.length === 0}
-            className="flex items-center gap-1.5 rounded-md border border-border px-2.5 py-1.5 text-[11px] font-semibold text-text-sec transition hover:bg-hover disabled:opacity-40"
+            className="flex items-center gap-1.5 rounded-md border border-border px-2.5 py-1.5 text-[0.6875rem] font-semibold text-text-sec transition hover:bg-hover disabled:opacity-40"
           >
             <Download size={12} /> Exportar CSV
           </button>
@@ -142,7 +142,7 @@ export function AlertasPage() {
               type="button"
               onClick={() => setEstado(s.id)}
               className={cn(
-                'rounded-full border px-3 py-1 text-[11px] font-semibold transition',
+                'rounded-full border px-3 py-1 text-[0.6875rem] font-semibold transition',
                 estado === s.id
                   ? 'border-accent bg-accent/10 text-accent'
                   : 'border-border text-text-sec hover:bg-hover',
@@ -155,7 +155,7 @@ export function AlertasPage() {
         <select
           value={alertaId}
           onChange={(ev) => setAlertaId(ev.target.value === 'todos' ? 'todos' : Number(ev.target.value))}
-          className="max-w-full rounded border border-border bg-card px-2 py-1.5 text-[11px] text-text outline-none focus:border-accent"
+          className="max-w-full rounded border border-border bg-card px-2 py-1.5 text-[0.6875rem] text-text outline-none focus:border-accent"
           aria-label="Filtrar por alerta"
         >
           <option value="todos">Todos os alertas</option>
@@ -169,16 +169,16 @@ export function AlertasPage() {
             value={busca}
             onChange={(ev) => setBusca(ev.target.value)}
             placeholder="Buscar item ou mensagem"
-            className="min-w-0 flex-1 bg-transparent text-[11px] text-text outline-none sm:w-48 sm:flex-none"
+            className="min-w-0 flex-1 bg-transparent text-[0.6875rem] text-text outline-none sm:w-48 sm:flex-none"
           />
         </label>
       </div>
 
-      {isLoading && <div className="text-[12px] text-text-sec">Carregando…</div>}
-      {isError && <div className="text-[12px] text-d">Não foi possível carregar a central.</div>}
+      {isLoading && <div className="text-[0.75rem] text-text-sec">Carregando…</div>}
+      {isError && <div className="text-[0.75rem] text-d">Não foi possível carregar a central.</div>}
 
       {semAlertas && (
-        <div className="rounded-xl border border-dashed border-border p-8 text-center text-[12px] text-text-sec">
+        <div className="rounded-xl border border-dashed border-border p-8 text-center text-[0.75rem] text-text-sec">
           Você ainda não tem alertas ativos.{' '}
           <Link to="/configuracoes?aba=alertas" className="font-semibold text-accent hover:underline">
             Criar o primeiro
@@ -189,10 +189,10 @@ export function AlertasPage() {
       {!isLoading && !isError && !semAlertas && visiveis.length === 0 && (
         <div className="flex flex-col items-center gap-2 rounded-xl border border-border bg-card p-10 text-center">
           <CheckCircle2 size={28} className="text-a" />
-          <div className="text-[13px] font-semibold text-text">
+          <div className="text-[0.8125rem] font-semibold text-text">
             {estado === 'pendente' ? 'Tudo em dia' : 'Nada por aqui'}
           </div>
-          <div className="text-[11px] text-text-sec">
+          <div className="text-[0.6875rem] text-text-sec">
             {estado === 'pendente'
               ? 'Nenhum item pendente nos seus alertas.'
               : 'Nenhum item com esses filtros.'}
@@ -204,14 +204,14 @@ export function AlertasPage() {
         <ul className="flex flex-col divide-y divide-border-sub overflow-hidden rounded-xl border border-border bg-card">
           {visiveis.map((l) => (
             <li key={`${l.alerta.id}:${l.item}`} className="flex flex-wrap items-center gap-3 px-4 py-2.5">
-              <span className={cn('rounded px-1.5 py-0.5 text-[9.5px] font-bold uppercase', COR_SEVERIDADE[l.alerta.severidade])}>
+              <span className={cn('rounded px-1.5 py-0.5 text-[0.59375rem] font-bold uppercase', COR_SEVERIDADE[l.alerta.severidade])}>
                 {ROTULO_SEVERIDADE[l.alerta.severidade]}
               </span>
               <div className="min-w-0 flex-1">
-                <div className={cn('truncate text-[12px] font-semibold text-text', l.estado !== 'pendente' && 'opacity-60')}>
+                <div className={cn('truncate text-[0.75rem] font-semibold text-text', l.estado !== 'pendente' && 'opacity-60')}>
                   {l.mensagem}
                 </div>
-                <div className="text-[10px] text-text-ter">
+                <div className="text-[0.625rem] text-text-ter">
                   {l.alerta.nome} ·{' '}
                   <Link to={l.alerta.href} className="hover:text-accent hover:underline">
                     ver {l.alerta.plural}
@@ -222,14 +222,14 @@ export function AlertasPage() {
               </div>
               {l.estado === 'pendente' ? (
                 <div className="flex items-center gap-1">
-                  <span className="flex items-center gap-1 text-[10px] text-text-ter"><Clock size={11} /> Adiar</span>
+                  <span className="flex items-center gap-1 text-[0.625rem] text-text-ter"><Clock size={11} /> Adiar</span>
                   {(data?.adiar_dias ?? [1, 7, 30]).map((d) => (
                     <button
                       key={d}
                       type="button"
                       onClick={() => adiar(l, d)}
                       disabled={baixa.isPending}
-                      className="rounded border border-border px-1.5 py-0.5 text-[10px] font-semibold text-text-sec transition hover:bg-hover disabled:opacity-40"
+                      className="rounded border border-border px-1.5 py-0.5 text-[0.625rem] font-semibold text-text-sec transition hover:bg-hover disabled:opacity-40"
                     >
                       {d}d
                     </button>
@@ -238,7 +238,7 @@ export function AlertasPage() {
                     type="button"
                     onClick={() => tratar(l)}
                     disabled={baixa.isPending}
-                    className="ml-1 flex items-center gap-1 rounded bg-a/15 px-2 py-0.5 text-[10px] font-semibold text-a transition hover:bg-a/25 disabled:opacity-40"
+                    className="ml-1 flex items-center gap-1 rounded bg-a/15 px-2 py-0.5 text-[0.625rem] font-semibold text-a transition hover:bg-a/25 disabled:opacity-40"
                   >
                     <CheckCircle2 size={11} /> Já tratei
                   </button>
@@ -248,7 +248,7 @@ export function AlertasPage() {
                   type="button"
                   onClick={() => voltar(l)}
                   disabled={desfazer.isPending}
-                  className="flex items-center gap-1 rounded border border-border px-2 py-0.5 text-[10px] font-semibold text-text-sec transition hover:bg-hover disabled:opacity-40"
+                  className="flex items-center gap-1 rounded border border-border px-2 py-0.5 text-[0.625rem] font-semibold text-text-sec transition hover:bg-hover disabled:opacity-40"
                 >
                   <Undo2 size={11} /> Desfazer
                 </button>

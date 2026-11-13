@@ -72,12 +72,12 @@ export function AvailabilityGauge() {
     >
       {/* Header */}
       <div className="mb-4">
-        <h2 className="mb-0.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-text-sec">
+        <h2 className="mb-0.5 text-[0.6875rem] font-semibold uppercase tracking-[0.06em] text-text-sec">
           Disponibilidade de ativos
         </h2>
         <p
           className={cn(
-            'truncate text-[11px] font-medium',
+            'truncate text-[0.6875rem] font-medium',
             data.contextoAtivo ? 'text-accent font-semibold' : 'text-text-ter',
           )}
         >
@@ -99,20 +99,20 @@ export function AvailabilityGauge() {
           <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-end gap-0.5 pb-1">
             <span
               className={cn(
-                'text-[38px] font-bold leading-none tracking-tight transition-colors',
+                'text-[2.375rem] font-bold leading-none tracking-tight transition-colors',
                 semIndisponiveis ? 'text-text-sec' : tomPercentual(data.percentual),
               )}
             >
               {data.percentual}%
             </span>
-            <span className="text-[10px] font-semibold uppercase tracking-[0.1em] text-text-ter">
+            <span className="text-[0.625rem] font-semibold uppercase tracking-[0.1em] text-text-ter">
               disponível
             </span>
           </div>
         </div>
 
         {/* Base do cálculo */}
-        <p className="text-center text-[10.5px] text-text-ter">
+        <p className="text-center text-[0.65625rem] text-text-ter">
           <strong className="text-text-sec">{data.base.classificados}</strong> ativos classificados
           {data.base.semClassificacao > 0 && (
             <>
@@ -127,7 +127,7 @@ export function AvailabilityGauge() {
         {/* Composição A+B+C — agora com dados reais da API */}
         <div className="hidden flex-wrap items-center justify-center gap-2 rounded-full border border-border-sub bg-subcard px-4 py-2 sm:flex">
           {(['A', 'B', 'C'] as const).map((c, i) => (
-            <span key={c} className="inline-flex items-center gap-1.5 text-[11px]">
+            <span key={c} className="inline-flex items-center gap-1.5 text-[0.6875rem]">
               {i > 0 && <span className="text-text-ter opacity-60">-</span>}
               <span
                 className="h-[7px] w-[7px] shrink-0 rounded-full"
@@ -155,10 +155,10 @@ export function AvailabilityGauge() {
         <div className="flex items-center gap-3 rounded border border-a/35 bg-[linear-gradient(135deg,rgba(47,191,113,0.14),rgba(47,191,113,0.06))] p-4 transition hover:-translate-y-0.5 hover:shadow-[0_6px_18px_rgba(47,191,113,0.18)]">
           <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-a shadow-[0_0_0_4px_rgba(47,191,113,0.2)]" />
           <div className="flex min-w-0 flex-1 flex-col">
-            <span className="text-[12px] font-bold text-[#2FA861]">Disponíveis</span>
-            <span className="text-[10px] text-text-ter">disponivel = true</span>
+            <span className="text-[0.75rem] font-bold text-[#2FA861]">Disponíveis</span>
+            <span className="text-[0.625rem] text-text-ter">disponivel = true</span>
           </div>
-          <span className="text-[24px] font-extrabold leading-none tracking-tight text-[#2FA861]">
+          <span className="text-[1.5rem] font-extrabold leading-none tracking-tight text-[#2FA861]">
             {data.disponivel}
           </span>
         </div>
@@ -182,17 +182,17 @@ export function AvailabilityGauge() {
           <div className="flex min-w-0 flex-1 flex-col">
             <span
               className={cn(
-                'text-[12px] font-bold',
+                'text-[0.75rem] font-bold',
                 semIndisponiveis ? 'text-text-ter' : 'text-[#D45555]',
               )}
             >
               Indisponíveis
             </span>
-            <span className="text-[10px] text-text-ter">disponivel = false</span>
+            <span className="text-[0.625rem] text-text-ter">disponivel = false</span>
           </div>
           <span
             className={cn(
-              'text-[24px] font-extrabold leading-none tracking-tight',
+              'text-[1.5rem] font-extrabold leading-none tracking-tight',
               semIndisponiveis ? 'text-text-ter' : 'text-[#D45555]',
             )}
           >

@@ -41,7 +41,7 @@ export function BackupsCard() {
     >
       <div className="flex flex-col gap-2">
         <div className="flex items-center justify-between gap-2 rounded-lg border border-border-sub bg-subcard px-3 py-2">
-          <div className="flex items-center gap-2 text-[10.5px] text-text-sec">
+          <div className="flex items-center gap-2 text-[0.65625rem] text-text-sec">
             <Clock size={13} className="shrink-0 text-text-ter" />
             {!dados ? (
               <span>Carregando…</span>
@@ -58,7 +58,7 @@ export function BackupsCard() {
             type="button"
             onClick={fazerBackup}
             disabled={criar.isPending}
-            className="flex shrink-0 items-center gap-1.5 rounded-md bg-accent px-2.5 py-1.5 text-[10.5px] font-semibold text-white transition hover:bg-accent-hover disabled:opacity-60"
+            className="flex shrink-0 items-center gap-1.5 rounded-md bg-accent px-2.5 py-1.5 text-[0.65625rem] font-semibold text-white transition hover:bg-accent-hover disabled:opacity-60"
           >
             {criar.isPending ? <Loader2 size={12} className="animate-spin" /> : <Save size={12} />}
             Fazer backup agora
@@ -66,13 +66,13 @@ export function BackupsCard() {
         </div>
 
         {q.isError && (
-          <div className="rounded border border-d/25 bg-d/[0.05] px-2 py-1.5 text-[10px] text-d">
+          <div className="rounded border border-d/25 bg-d/[0.05] px-2 py-1.5 text-[0.625rem] text-d">
             Não foi possível carregar os backups.
           </div>
         )}
 
         {dados && dados.backups.length === 0 && (
-          <div className="rounded border border-dashed border-border px-3 py-4 text-center text-[10.5px] text-text-ter">
+          <div className="rounded border border-dashed border-border px-3 py-4 text-center text-[0.65625rem] text-text-ter">
             Nenhum backup ainda. O primeiro automático é criado logo após a API iniciar.
           </div>
         )}
@@ -82,8 +82,8 @@ export function BackupsCard() {
             {dados.backups.map((b) => (
               <li key={b.nome} className="flex items-center justify-between gap-2 px-3 py-1.5">
                 <div className="min-w-0">
-                  <div className="text-[11px] font-medium text-text">{formatarData(b.criado_em)}</div>
-                  <div className="text-[9.5px] text-text-ter">
+                  <div className="text-[0.6875rem] font-medium text-text">{formatarData(b.criado_em)}</div>
+                  <div className="text-[0.59375rem] text-text-ter">
                     {b.origem === 'auto' ? 'Automático' : 'Manual'} · {formatarTamanho(b.tamanho)}
                   </div>
                 </div>
@@ -101,7 +101,7 @@ export function BackupsCard() {
         )}
 
         {dados && (
-          <p className="text-[9.5px] leading-snug text-text-ter">
+          <p className="text-[0.59375rem] leading-snug text-text-ter">
             Pasta: <span className="font-mono">{dados.config.pasta}</span>. Para restaurar, pare a API e
             substitua o arquivo do banco por um backup. Guarde cópias fora deste computador também.
           </p>

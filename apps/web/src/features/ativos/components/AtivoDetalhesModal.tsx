@@ -113,7 +113,7 @@ export function AtivoDetalhesModal({
                 )}
               </div>
 
-              <p className="mt-1 text-[11.5px] text-text-sec">
+              <p className="mt-1 text-[0.71875rem] text-text-sec">
                 {ativo?.placa ?? '—'}
                 {ativo?.tipo && ` · ${ativo.tipo}`}
                 {ativo?.contrato && ` · ${ativo.contrato}`}
@@ -126,7 +126,7 @@ export function AtivoDetalhesModal({
               type="button"
               onClick={() => ativo && onEditar(ativo.codigo)}
               disabled={!ativo}
-              className="flex items-center gap-1.5 rounded border border-border bg-card px-2.5 py-1.5 text-[11px] font-semibold text-text-sec transition hover:border-accent hover:bg-accent-soft hover:text-accent disabled:opacity-50"
+              className="flex items-center gap-1.5 rounded border border-border bg-card px-2.5 py-1.5 text-[0.6875rem] font-semibold text-text-sec transition hover:border-accent hover:bg-accent-soft hover:text-accent disabled:opacity-50"
             >
               <Pencil size={11} />
               Editar
@@ -200,7 +200,7 @@ export function AtivoDetalhesModal({
                 type="button"
                 onClick={() => setAbaAtiva(aba.id)}
                 className={cn(
-                  'relative flex items-center gap-1.5 rounded-t-md px-3 py-2 text-[11.5px] font-semibold transition',
+                  'relative flex items-center gap-1.5 rounded-t-md px-3 py-2 text-[0.71875rem] font-semibold transition',
                   ativa
                     ? 'text-accent'
                     : 'text-text-sec hover:bg-hover hover:text-text',
@@ -307,7 +307,7 @@ export function AtivoDetalhesModal({
                         acao={
                           <button
                             type="button"
-                            className="text-[10px] font-semibold text-accent hover:underline"
+                            className="text-[0.625rem] font-semibold text-accent hover:underline"
                           >
                             Ver todos
                           </button>
@@ -331,17 +331,17 @@ export function AtivoDetalhesModal({
                       <ListChecks size={20} />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="text-[13px] font-bold text-text">
+                      <p className="text-[0.8125rem] font-bold text-text">
                         {totalSubAtivos} sub-ativo{totalSubAtivos !== 1 ? 's' : ''} vinculado{totalSubAtivos !== 1 ? 's' : ''}
                       </p>
-                      <p className="text-[11px] text-text-ter">
+                      <p className="text-[0.6875rem] text-text-ter">
                         Itens como rádios, cadeiras, equipamentos vinculados a este ativo
                       </p>
                     </div>
                     <button
                       type="button"
                       onClick={() => setSubAberto(true)}
-                      className="flex items-center gap-1.5 rounded bg-accent px-3 py-1.5 text-[11px] font-semibold text-white transition hover:bg-accent-hover"
+                      className="flex items-center gap-1.5 rounded bg-accent px-3 py-1.5 text-[0.6875rem] font-semibold text-white transition hover:bg-accent-hover"
                     >
                       Ver todos
                       <ChevronRight size={12} />
@@ -353,8 +353,8 @@ export function AtivoDetalhesModal({
                   ) : totalSubAtivos === 0 ? (
                     <div className="flex flex-col items-center gap-2 rounded-lg border border-dashed border-border bg-subcard p-8 text-center">
                       <Package size={28} className="opacity-30" />
-                      <p className="text-[12px] font-medium text-text">Nenhum sub-ativo</p>
-                      <p className="text-[10.5px] text-text-ter">
+                      <p className="text-[0.75rem] font-medium text-text">Nenhum sub-ativo</p>
+                      <p className="text-[0.65625rem] text-text-ter">
                         Este ativo ainda não tem sub-ativos cadastrados
                       </p>
                     </div>
@@ -379,17 +379,17 @@ export function AtivoDetalhesModal({
                       <CircleDot size={20} />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="text-[13px] font-bold text-text">
+                      <p className="text-[0.8125rem] font-bold text-text">
                         {totalPneus} pneu{totalPneus !== 1 ? 's' : ''} vinculado{totalPneus !== 1 ? 's' : ''}
                       </p>
-                      <p className="text-[11px] text-text-ter">
+                      <p className="text-[0.6875rem] text-text-ter">
                         Desenho do veículo com distribuição por eixo e lado
                       </p>
                     </div>
                     <button
                       type="button"
                       onClick={() => setPneusAberto(true)}
-                      className="flex items-center gap-1.5 rounded bg-[#04B2D9] px-3 py-1.5 text-[11px] font-semibold text-white transition hover:bg-[#04B2D9]/90"
+                      className="flex items-center gap-1.5 rounded bg-[#04B2D9] px-3 py-1.5 text-[0.6875rem] font-semibold text-white transition hover:bg-[#04B2D9]/90"
                     >
                       Ver esquema
                       <ChevronRight size={12} />
@@ -401,8 +401,8 @@ export function AtivoDetalhesModal({
                   ) : totalPneus === 0 ? (
                     <div className="flex flex-col items-center gap-2 rounded-lg border border-dashed border-border bg-subcard p-8 text-center">
                       <CircleDot size={28} className="opacity-30" />
-                      <p className="text-[12px] font-medium text-text">Nenhum pneu</p>
-                      <p className="text-[10.5px] text-text-ter">
+                      <p className="text-[0.75rem] font-medium text-text">Nenhum pneu</p>
+                      <p className="text-[0.65625rem] text-text-ter">
                         Este ativo ainda não tem pneus cadastrados
                       </p>
                     </div>
@@ -425,7 +425,7 @@ export function AtivoDetalhesModal({
 
         {/* FOOTER */}
         {!isLoading && ativo && (
-          <div className="flex items-center justify-between border-t border-border bg-subcard px-5 py-2 text-[10px] text-text-ter">
+          <div className="flex items-center justify-between border-t border-border bg-subcard px-5 py-2 text-[0.625rem] text-text-ter">
             <span className="flex items-center gap-3">
               <span className="flex items-center gap-1">
                 <Sparkles size={9} className="text-accent/70" />

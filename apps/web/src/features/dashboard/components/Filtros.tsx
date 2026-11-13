@@ -44,7 +44,7 @@ export function Filtros() {
       <div className="flex flex-wrap items-center gap-4 rounded-lg border border-border bg-card px-4 py-3 shadow-sm">
         {/* Contrato */}
         <div className="flex items-center gap-2">
-          <label className="text-[10px] font-bold uppercase tracking-[0.06em] text-text-ter">
+          <label className="text-[0.625rem] font-bold uppercase tracking-[0.06em] text-text-ter">
             Contrato
           </label>
           <div ref={wrapperRef} className="relative">
@@ -94,7 +94,7 @@ export function Filtros() {
 
         {/* Classe (chips) */}
         <div className="flex items-center gap-2">
-          <label className="text-[10px] font-bold uppercase tracking-[0.06em] text-text-ter">
+          <label className="text-[0.625rem] font-bold uppercase tracking-[0.06em] text-text-ter">
             Classe
           </label>
           <div className="flex flex-wrap gap-1">
@@ -106,7 +106,7 @@ export function Filtros() {
                   type="button"
                   onClick={() => setClasse(c.valor)}
                   className={cn(
-                    'rounded-full border px-3 py-1 text-[11px] font-semibold transition',
+                    'rounded-full border px-3 py-1 text-[0.6875rem] font-semibold transition',
                     ativa
                       ? c.valor === 'todas'
                         ? 'border-accent bg-accent text-white shadow-[0_2px_8px_rgba(4,75,217,0.25)]'
@@ -130,7 +130,7 @@ export function Filtros() {
 
         {/* Status + limpar */}
         <div className="flex w-full flex-wrap items-center gap-3 border-t border-border-sub pt-3 sm:ml-auto sm:w-auto sm:border-l sm:border-t-0 sm:pl-4 sm:pt-0">
-          <span className="text-[11px] text-text-sec">
+          <span className="text-[0.6875rem] text-text-sec">
             Mostrando{' '}
             <strong className="text-text">
               {contrato === 'todos' ? 'todos os contratos' : contrato}
@@ -144,7 +144,7 @@ export function Filtros() {
             <button
               type="button"
               onClick={limpar}
-              className="flex items-center gap-1 rounded border border-border px-2.5 py-1 text-[10.5px] font-semibold text-text-sec transition hover:border-d hover:bg-d hover:text-white"
+              className="flex items-center gap-1 rounded border border-border px-2.5 py-1 text-[0.65625rem] font-semibold text-text-sec transition hover:border-d hover:bg-d hover:text-white"
             >
               <X size={12} />
               Limpar

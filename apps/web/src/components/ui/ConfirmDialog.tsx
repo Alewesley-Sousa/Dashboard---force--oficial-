@@ -69,7 +69,7 @@ export function ConfirmDialog({
         </div>
 
         <div className="px-5 py-4">
-          <p className="text-[13px] leading-relaxed text-text-sec">{descricao}</p>
+          <p className="text-[0.8125rem] leading-relaxed text-text-sec">{descricao}</p>
         </div>
 
         <div className="flex items-center justify-end gap-2 border-t border-border px-5 py-3">
@@ -77,7 +77,7 @@ export function ConfirmDialog({
             type="button"
             onClick={onCancelar}
             disabled={carregando}
-            className="rounded border border-border bg-card px-3 py-2 text-[12px] font-semibold text-text-sec transition hover:bg-hover hover:text-text disabled:opacity-50"
+            className="rounded border border-border bg-card px-3 py-2 text-[0.75rem] font-semibold text-text-sec transition hover:bg-hover hover:text-text disabled:opacity-50"
           >
             {textoCancelar}
           </button>
@@ -86,7 +86,7 @@ export function ConfirmDialog({
             onClick={onConfirmar}
             disabled={carregando}
             className={cn(
-              'rounded px-4 py-2 text-[12px] font-semibold text-white transition disabled:cursor-not-allowed disabled:opacity-60',
+              'rounded px-4 py-2 text-[0.75rem] font-semibold text-white transition disabled:cursor-not-allowed disabled:opacity-60',
               ehDanger
                 ? 'bg-d hover:bg-d/90'
                 : 'bg-accent hover:bg-accent-hover',

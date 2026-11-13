@@ -108,7 +108,7 @@ export function PneusFiltros({
           <button
             type="button"
             onClick={onLimpar}
-            className="flex items-center gap-1 rounded border border-border px-2.5 py-1.5 text-[10.5px] font-semibold text-text-sec transition hover:border-d hover:bg-d hover:text-white"
+            className="flex items-center gap-1 rounded border border-border px-2.5 py-1.5 text-[0.65625rem] font-semibold text-text-sec transition hover:border-d hover:bg-d hover:text-white"
           >
             <X size={12} />
             Limpar
@@ -118,7 +118,7 @@ export function PneusFiltros({
 
       {/* Linha 2: eixo + lado */}
       <div className="flex flex-wrap items-center gap-2">
-        <span className="text-[10px] font-bold uppercase tracking-[0.06em] text-text-ter">
+        <span className="text-[0.625rem] font-bold uppercase tracking-[0.06em] text-text-ter">
           Posição
         </span>
 
@@ -159,7 +159,7 @@ export function PneusFiltros({
 
       {/* Linha 3: DOT + Sulco (faixas) */}
       <div className="flex flex-wrap items-center gap-2">
-        <span className="text-[10px] font-bold uppercase tracking-[0.06em] text-text-ter">
+        <span className="text-[0.625rem] font-bold uppercase tracking-[0.06em] text-text-ter">
           DOT
         </span>
         <input
@@ -188,7 +188,7 @@ export function PneusFiltros({
           )}
         />
 
-        <span className="ml-3 text-[10px] font-bold uppercase tracking-[0.06em] text-text-ter">
+        <span className="ml-3 text-[0.625rem] font-bold uppercase tracking-[0.06em] text-text-ter">
           Sulco (mm)
         </span>
         <input

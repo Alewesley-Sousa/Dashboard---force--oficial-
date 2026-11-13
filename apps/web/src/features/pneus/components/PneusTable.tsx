@@ -34,28 +34,28 @@ export function PneusTable({ pneus, carregando, onEditar, onExcluir }: Props) {
         <table ref={tabelaRef} className="tabela-cartoes w-full min-w-[1000px] border-collapse text-xs">
           <thead>
             <tr className="border-b border-border bg-subcard">
-              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.06em] text-text-sec">
+              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">
                 Código
               </th>
-              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.06em] text-text-sec">
+              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">
                 Ativo pai
               </th>
-              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.06em] text-text-sec">
+              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">
                 Eixo / Lado
               </th>
-              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.06em] text-text-sec">
+              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">
                 Marca / Medida
               </th>
-              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.06em] text-text-sec">
+              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">
                 DOT
               </th>
-              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.06em] text-text-sec">
+              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">
                 Sulco
               </th>
-              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.06em] text-text-sec">
+              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">
                 Instalação
               </th>
-              <th className="whitespace-nowrap px-3 py-2.5 text-right text-[10px] font-semibold uppercase tracking-[0.06em] text-text-sec">
+              <th className="whitespace-nowrap px-3 py-2.5 text-right text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">
                 Ações
               </th>
             </tr>
@@ -73,7 +73,7 @@ export function PneusTable({ pneus, carregando, onEditar, onExcluir }: Props) {
                 <td className="px-3 py-2.5 text-text">
                   {p.eixo ?? '—'}
                   {p.lado && (
-                    <span className="ml-1 text-[10px] text-text-ter">· {p.lado}</span>
+                    <span className="ml-1 text-[0.625rem] text-text-ter">· {p.lado}</span>
                   )}
                 </td>
                 <td className="px-3 py-2.5 text-text-sec">
@@ -93,7 +93,7 @@ export function PneusTable({ pneus, carregando, onEditar, onExcluir }: Props) {
                 <td className="px-3 py-2.5 text-text-sec">
                   {p.data_instalacao ?? '—'}
                   {p.km_instalacao != null && (
-                    <div className="text-[10px] text-text-ter">
+                    <div className="text-[0.625rem] text-text-ter">
                       {p.km_instalacao.toLocaleString('pt-BR')} km
                     </div>
                   )}

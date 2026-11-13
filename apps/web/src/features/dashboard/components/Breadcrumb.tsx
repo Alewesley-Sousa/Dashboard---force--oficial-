@@ -34,18 +34,18 @@ export function Breadcrumb() {
       <button
         type="button"
         onClick={sairDoFoco}
-        className="flex items-center gap-1.5 rounded-sm border border-border bg-card px-2.5 py-1 text-[11px] font-semibold text-text-sec transition hover:border-accent hover:bg-accent hover:text-white"
+        className="flex items-center gap-1.5 rounded-sm border border-border bg-card px-2.5 py-1 text-[0.6875rem] font-semibold text-text-sec transition hover:border-accent hover:bg-accent hover:text-white"
       >
         <ArrowLeft size={12} />
         Voltar ao portfólio
       </button>
-      <span className="text-[11.5px] text-text-sec">
+      <span className="text-[0.71875rem] text-text-sec">
         Portfólio <span className="opacity-50">›</span>{' '}
         <strong className="text-text">{data?.contrato ?? '—'}</strong>{' '}
         <span className="opacity-50">›</span>{' '}
         <strong className="text-text">{data?.codigo ?? focoId}</strong>
       </span>
-      <span className="ml-auto rounded-full bg-accent px-2.5 py-0.5 text-[9.5px] font-bold uppercase tracking-[0.05em] text-white">
+      <span className="ml-auto rounded-full bg-accent px-2.5 py-0.5 text-[0.59375rem] font-bold uppercase tracking-[0.05em] text-white">
         Foco contextual
       </span>
     </div>

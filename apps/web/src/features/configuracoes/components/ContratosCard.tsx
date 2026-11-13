@@ -13,7 +13,7 @@ import {
 } from '../hooks/useContratos';
 
 const INPUT =
-  'min-w-0 rounded border border-border bg-card px-2 py-1 text-[11px] text-text outline-none focus:border-accent';
+  'min-w-0 rounded border border-border bg-card px-2 py-1 text-[0.6875rem] text-text outline-none focus:border-accent';
 
 function mensagemDeErro(e: unknown, padrao: string): string {
   return e instanceof ApiError ? e.message : padrao;
@@ -88,9 +88,9 @@ export function ContratosCard() {
     >
       <div className="flex flex-col gap-2">
         <div className="flex max-h-[300px] flex-col gap-1 overflow-y-auto">
-          {isLoading && <div className="py-3 text-center text-[10.5px] text-text-ter">Carregando…</div>}
+          {isLoading && <div className="py-3 text-center text-[0.65625rem] text-text-ter">Carregando…</div>}
           {!isLoading && contratos.length === 0 && (
-            <div className="py-3 text-center text-[10.5px] italic text-text-ter">
+            <div className="py-3 text-center text-[0.65625rem] italic text-text-ter">
               Nenhum contrato cadastrado
             </div>
           )}
@@ -134,9 +134,9 @@ export function ContratosCard() {
                 key={c.id}
                 className="flex items-center gap-2 rounded border border-border-sub bg-subcard px-2 py-1.5"
               >
-                <span className="w-16 shrink-0 font-mono text-[11px] font-semibold text-text">{c.sigla}</span>
-                <span className="min-w-0 flex-1 truncate text-[11px] text-text-sec">{c.nome}</span>
-                <span className="shrink-0 rounded-full bg-border px-1.5 text-[9px] font-bold text-text-sec">
+                <span className="w-16 shrink-0 font-mono text-[0.6875rem] font-semibold text-text">{c.sigla}</span>
+                <span className="min-w-0 flex-1 truncate text-[0.6875rem] text-text-sec">{c.nome}</span>
+                <span className="shrink-0 rounded-full bg-border px-1.5 text-[0.5625rem] font-bold text-text-sec">
                   {c.ativos} ativo{c.ativos === 1 ? '' : 's'}
                 </span>
                 <button
@@ -186,7 +186,7 @@ export function ContratosCard() {
           <button
             type="submit"
             disabled={criar.isPending || !novaSigla.trim() || !novoNome.trim()}
-            className="flex shrink-0 items-center gap-1 rounded bg-accent px-2.5 py-1 text-[10.5px] font-semibold text-white transition hover:bg-accent-hover disabled:opacity-50"
+            className="flex shrink-0 items-center gap-1 rounded bg-accent px-2.5 py-1 text-[0.65625rem] font-semibold text-white transition hover:bg-accent-hover disabled:opacity-50"
           >
             <Plus size={12} /> Adicionar
           </button>

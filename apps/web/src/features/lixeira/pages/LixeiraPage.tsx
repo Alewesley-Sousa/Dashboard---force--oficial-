@@ -80,7 +80,7 @@ function StatCard({
         <span className={cn('text-lg font-bold leading-none', paleta.text)}>
           {valor}
         </span>
-        <span className="truncate text-[9.5px] font-medium uppercase tracking-[0.05em] text-text-ter">
+        <span className="truncate text-[0.59375rem] font-medium uppercase tracking-[0.05em] text-text-ter">
           {label}
         </span>
       </div>
@@ -279,14 +279,14 @@ export function LixeiraPage() {
             </div>
             <div>
               <h1 className="text-xl font-bold tracking-tight text-text">Lixeira</h1>
-              <p className="text-[11.5px] text-text-sec">
+              <p className="text-[0.71875rem] text-text-sec">
                 Itens excluídos · podem ser restaurados a qualquer momento
               </p>
             </div>
           </div>
         </div>
 
-        <div className="flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-1.5 text-[10.5px] text-text-sec">
+        <div className="flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-1.5 text-[0.65625rem] text-text-sec">
           <Shield size={11} className="text-a" />
           <span>Soft delete · nada é apagado permanentemente</span>
         </div>
@@ -346,13 +346,13 @@ export function LixeiraPage() {
               value={busca}
               onChange={(e) => setBusca(e.target.value)}
               placeholder="Buscar por código, descrição, dados..."
-              className="min-w-0 flex-1 border-none bg-transparent text-[11.5px] text-text outline-none placeholder:text-text-ter"
+              className="min-w-0 flex-1 border-none bg-transparent text-[0.71875rem] text-text outline-none placeholder:text-text-ter"
             />
             {busca && (
               <button
                 type="button"
                 onClick={() => setBusca('')}
-                className="flex h-4 w-4 items-center justify-center rounded-full bg-border text-[9px] text-text-sec hover:bg-text-ter hover:text-white"
+                className="flex h-4 w-4 items-center justify-center rounded-full bg-border text-[0.5625rem] text-text-sec hover:bg-text-ter hover:text-white"
                 aria-label="Limpar busca"
               >
                 <X size={9} />
@@ -369,7 +369,7 @@ export function LixeiraPage() {
                   type="button"
                   onClick={() => setFiltroPeriodo(p.id)}
                   className={cn(
-                    'rounded-full border px-2.5 py-1 text-[10.5px] font-semibold transition',
+                    'rounded-full border px-2.5 py-1 text-[0.65625rem] font-semibold transition',
                     ativo
                       ? 'border-accent bg-accent text-white'
                       : 'border-border bg-card text-text-sec hover:border-accent/50 hover:bg-accent-soft',
@@ -385,7 +385,7 @@ export function LixeiraPage() {
             <button
               type="button"
               onClick={limparFiltros}
-              className="flex items-center gap-1 rounded border border-border px-2.5 py-1.5 text-[10.5px] font-semibold text-text-sec transition hover:border-d hover:bg-d hover:text-white"
+              className="flex items-center gap-1 rounded border border-border px-2.5 py-1.5 text-[0.65625rem] font-semibold text-text-sec transition hover:border-d hover:bg-d hover:text-white"
             >
               <X size={11} />
               Limpar
@@ -423,7 +423,7 @@ export function LixeiraPage() {
       {/* ============================================================
           INFO FOOTER
          ============================================================ */}
-      <div className="flex items-center gap-2 rounded-lg border border-border-sub bg-subcard px-3 py-2 text-[10.5px] text-text-ter">
+      <div className="flex items-center gap-2 rounded-lg border border-border-sub bg-subcard px-3 py-2 text-[0.65625rem] text-text-ter">
         <Info size={11} />
         <span>
           Itens na lixeira ficam salvos no banco. Você pode restaurar a qualquer

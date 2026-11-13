@@ -44,7 +44,7 @@ type SubAtivoDetalhe = {
 function ClasseTag({ classe }: { classe: Classe }) {
   return (
     <span
-      className="inline-flex items-center rounded-full px-2.5 py-1 text-[10px] font-bold"
+      className="inline-flex items-center rounded-full px-2.5 py-1 text-[0.625rem] font-bold"
       style={{
         backgroundColor: `${CORES_CLASSE[classe]}73`,
         color:
@@ -124,11 +124,11 @@ export function InspectorSheet() {
           >
             <X size={12} />
           </button>
-          <div className="mb-1 text-[9.5px] font-bold uppercase tracking-[0.1em] text-[#04B2D9]">
+          <div className="mb-1 text-[0.59375rem] font-bold uppercase tracking-[0.1em] text-[#04B2D9]">
             {ehAtivo ? 'Ativo' : 'Sub-ativo'}
           </div>
           <div className="mb-0.5 text-lg font-bold text-text">{selecionado.id}</div>
-          <div className="text-[11.5px] text-text-sec">
+          <div className="text-[0.71875rem] text-text-sec">
             {detalhe && ehAtivo
               ? `${(detalhe as AtivoDetalhe).placa ?? '—'} · Contrato ${(detalhe as AtivoDetalhe).contrato ?? '—'}`
               : detalhe && !ehAtivo
@@ -153,7 +153,7 @@ export function InspectorSheet() {
           {detalhe && ehAtivo && (
             <>
               <div className="mb-5">
-                <h4 className="mb-2 text-[9.5px] font-bold uppercase tracking-[0.1em] text-text-ter">
+                <h4 className="mb-2 text-[0.59375rem] font-bold uppercase tracking-[0.1em] text-text-ter">
                   Situação
                 </h4>
                 <div className="rounded border border-border-sub bg-subcard p-3 border-l-[3px] border-l-accent">
@@ -161,7 +161,7 @@ export function InspectorSheet() {
                     <ClasseTag classe={(detalhe as AtivoDetalhe).classe} />
                     <span
                       className={cn(
-                        'rounded-full px-2 py-0.5 text-[10px] font-bold',
+                        'rounded-full px-2 py-0.5 text-[0.625rem] font-bold',
                         (detalhe as AtivoDetalhe).disponivel
                           ? 'bg-a/20 text-a'
                           : 'bg-d/20 text-d',
@@ -170,7 +170,7 @@ export function InspectorSheet() {
                       {(detalhe as AtivoDetalhe).disponivel ? 'Disponível' : 'Indisponível'}
                     </span>
                   </div>
-                  <p className="text-[11.5px] leading-relaxed text-text-sec">
+                  <p className="text-[0.71875rem] leading-relaxed text-text-sec">
                     {(detalhe as AtivoDetalhe).pendencias_abertas ?? '—'}
                   </p>
                 </div>
@@ -179,9 +179,9 @@ export function InspectorSheet() {
               {(detalhe as AtivoDetalhe).subAtivos &&
                 (detalhe as AtivoDetalhe).subAtivos!.length > 0 && (
                   <div>
-                    <h4 className="mb-2 flex items-center justify-between text-[9.5px] font-bold uppercase tracking-[0.1em] text-text-ter">
+                    <h4 className="mb-2 flex items-center justify-between text-[0.59375rem] font-bold uppercase tracking-[0.1em] text-text-ter">
                       Sub-ativos vinculados
-                      <span className="rounded-full bg-[#04B2D9]/15 px-1.5 py-0.5 text-[9px] font-bold text-[#04B2D9]">
+                      <span className="rounded-full bg-[#04B2D9]/15 px-1.5 py-0.5 text-[0.5625rem] font-bold text-[#04B2D9]">
                         {(detalhe as AtivoDetalhe).subAtivos!.length}
                       </span>
                     </h4>
@@ -191,10 +191,10 @@ export function InspectorSheet() {
                           key={s.id}
                           type="button"
                           onClick={() => setSelecionado({ id: s.codigo, tipo: 'subativo' })}
-                          className="flex items-center justify-between rounded border border-border-sub bg-subcard px-2 py-1.5 text-[11.5px] transition hover:border-[#04B2D9] hover:bg-[#04B2D9]/5"
+                          className="flex items-center justify-between rounded border border-border-sub bg-subcard px-2 py-1.5 text-[0.71875rem] transition hover:border-[#04B2D9] hover:bg-[#04B2D9]/5"
                         >
                           <div className="flex items-center gap-1.5">
-                            <span className="font-mono text-[10px] text-[#04B2D9] opacity-70">└─</span>
+                            <span className="font-mono text-[0.625rem] text-[#04B2D9] opacity-70">└─</span>
                             <span className="text-text">{s.codigo}</span>
                           </div>
                           <ClasseTag classe={s.classe} />
@@ -208,27 +208,27 @@ export function InspectorSheet() {
 
           {detalhe && !ehAtivo && (
             <div className="mb-5">
-              <h4 className="mb-2 text-[9.5px] font-bold uppercase tracking-[0.1em] text-text-ter">
+              <h4 className="mb-2 text-[0.59375rem] font-bold uppercase tracking-[0.1em] text-text-ter">
                 Situação
               </h4>
               <div className="rounded border border-border-sub bg-subcard p-3 border-l-[3px] border-l-accent">
                 <div className="mb-1.5">
                   <ClasseTag classe={(detalhe as SubAtivoDetalhe).classe} />
                 </div>
-                <p className="text-[11.5px] leading-relaxed text-text-sec">
+                <p className="text-[0.71875rem] leading-relaxed text-text-sec">
                   {(detalhe as SubAtivoDetalhe).observacoes ?? '—'}
                 </p>
               </div>
 
               {(detalhe as SubAtivoDetalhe).marca && (
-                <div className="mt-3 text-[11.5px] text-text-sec">
+                <div className="mt-3 text-[0.71875rem] text-text-sec">
                   <strong className="text-text">Marca/Modelo:</strong>{' '}
                   {(detalhe as SubAtivoDetalhe).marca} /{' '}
                   {(detalhe as SubAtivoDetalhe).modelo ?? '—'}
                 </div>
               )}
               {(detalhe as SubAtivoDetalhe).numero_serie && (
-                <div className="mt-1 text-[11.5px] text-text-sec">
+                <div className="mt-1 text-[0.71875rem] text-text-sec">
                   <strong className="text-text">Nº série:</strong>{' '}
                   {(detalhe as SubAtivoDetalhe).numero_serie}
                 </div>

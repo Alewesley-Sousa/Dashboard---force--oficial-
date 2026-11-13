@@ -113,7 +113,7 @@ function BadgeClasse({ classe, size = 'md' }: { classe: Classe; size?: 'sm' | 'm
     <span
       className={cn(
         'inline-flex items-center gap-1 rounded-full font-bold',
-        size === 'sm' ? 'px-2 py-0.5 text-[10px]' : 'px-2.5 py-1 text-[11px]',
+        size === 'sm' ? 'px-2 py-0.5 text-[0.625rem]' : 'px-2.5 py-1 text-[0.6875rem]',
       )}
       style={{
         backgroundColor: `${cor}20`,
@@ -134,7 +134,7 @@ function BadgeDisponibilidade({ disponivel }: { disponivel: boolean }) {
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold',
+        'inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[0.6875rem] font-bold',
         disponivel
           ? 'bg-a/12 text-[#4A9E72] ring-1 ring-a/25'
           : 'bg-d/12 text-[#B85450] ring-1 ring-d/25',
@@ -181,7 +181,7 @@ function StatCard({
         <span className={cn('text-lg font-bold leading-none', paleta.text)}>
           {valorExibido}
         </span>
-        <span className="truncate text-[9.5px] font-medium uppercase tracking-[0.05em] text-text-ter">
+        <span className="truncate text-[0.59375rem] font-medium uppercase tracking-[0.05em] text-text-ter">
           {label}
         </span>
       </div>
@@ -221,7 +221,7 @@ function LinhaInfo({
     <div className="flex items-start gap-2 border-b border-border-sub py-2 last:border-b-0">
       <Icone size={12} className="mt-0.5 shrink-0 text-text-ter" />
       <div className="flex flex-1 flex-col gap-0.5">
-        <span className="text-[9px] font-bold uppercase tracking-[0.06em] text-text-ter">
+        <span className="text-[0.5625rem] font-bold uppercase tracking-[0.06em] text-text-ter">
           {label}
         </span>
         <div className="flex items-center gap-1.5">
@@ -230,13 +230,13 @@ function LinhaInfo({
               href={link}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1 text-[12px] text-accent hover:underline"
+              className="flex items-center gap-1 text-[0.75rem] text-accent hover:underline"
             >
               {valorStr}
               <ExternalLink size={10} />
             </a>
           ) : (
-            <span className="break-words text-[12px] text-text">{valorStr}</span>
+            <span className="break-words text-[0.75rem] text-text">{valorStr}</span>
           )}
           {copiavel && valorStr !== '—' && (
             <button
@@ -266,7 +266,7 @@ function Bloco({
   return (
     <div className="rounded-lg border border-border-sub bg-card p-3">
       <div className="mb-2 flex items-center justify-between gap-2">
-        <h3 className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-[0.06em] text-text-ter">
+        <h3 className="flex items-center gap-1 text-[0.625rem] font-bold uppercase tracking-[0.06em] text-text-ter">
           <Icone size={10} />
           {titulo}
         </h3>
@@ -287,13 +287,13 @@ function ItemEvento({ evento }: { evento: Evento }) {
       </div>
       <div className="flex min-w-0 flex-1 flex-col">
         <div className="flex items-baseline justify-between gap-2">
-          <span className="text-[11px] font-semibold text-text">{evento.tipo}</span>
-          <span className="shrink-0 text-[9px] text-text-ter">
+          <span className="text-[0.6875rem] font-semibold text-text">{evento.tipo}</span>
+          <span className="shrink-0 text-[0.5625rem] text-text-ter">
             {formatarData(evento.data_evento)}
             {dias !== null && dias > 0 && ` · ${dias}d`}
           </span>
         </div>
-        <span className="line-clamp-2 text-[10.5px] text-text-sec">{evento.descricao}</span>
+        <span className="line-clamp-2 text-[0.65625rem] text-text-sec">{evento.descricao}</span>
       </div>
     </div>
   );
@@ -381,7 +381,7 @@ export function SubAtivoDetalhesModal({
               )}
             </div>
 
-            <p className="mt-1 text-[11.5px] text-text-sec">
+            <p className="mt-1 text-[0.71875rem] text-text-sec">
               {subAtivo?.tipo ?? '—'}
               {subAtivo?.marca && ` · ${subAtivo.marca}`}
               {subAtivo?.modelo && ` / ${subAtivo.modelo}`}
@@ -394,7 +394,7 @@ export function SubAtivoDetalhesModal({
             type="button"
             onClick={() => subAtivo && onEditar(subAtivo.codigo)}
             disabled={!subAtivo}
-            className="flex items-center gap-1.5 rounded border border-border bg-card px-2.5 py-1.5 text-[11px] font-semibold text-text-sec transition hover:border-accent hover:bg-accent-soft hover:text-accent disabled:opacity-50"
+            className="flex items-center gap-1.5 rounded border border-border bg-card px-2.5 py-1.5 text-[0.6875rem] font-semibold text-text-sec transition hover:border-accent hover:bg-accent-soft hover:text-accent disabled:opacity-50"
           >
             <Pencil size={11} />
             Editar
@@ -466,7 +466,7 @@ export function SubAtivoDetalhesModal({
               type="button"
               onClick={() => setAbaAtiva(aba.id)}
               className={cn(
-                'relative flex items-center gap-1.5 rounded-t-md px-3 py-2 text-[11.5px] font-semibold transition',
+                'relative flex items-center gap-1.5 rounded-t-md px-3 py-2 text-[0.71875rem] font-semibold transition',
                 ativa ? 'text-accent' : 'text-text-sec hover:bg-hover hover:text-text',
               )}
             >
@@ -553,8 +553,8 @@ export function SubAtivoDetalhesModal({
                 {!temEventos ? (
                   <div className="flex flex-col items-center gap-2 rounded-lg border border-dashed border-border bg-subcard p-10 text-center">
                     <Activity size={28} className="opacity-30" />
-                    <p className="text-[12px] font-medium text-text">Nenhum evento</p>
-                    <p className="text-[10.5px] text-text-ter">
+                    <p className="text-[0.75rem] font-medium text-text">Nenhum evento</p>
+                    <p className="text-[0.65625rem] text-text-ter">
                       Este sub-ativo ainda não tem eventos registrados
                     </p>
                   </div>
@@ -577,7 +577,7 @@ export function SubAtivoDetalhesModal({
                     <Truck size={22} />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="text-[9px] font-bold uppercase tracking-[0.06em] text-text-ter">
+                    <p className="text-[0.5625rem] font-bold uppercase tracking-[0.06em] text-text-ter">
                       Ativo pai
                     </p>
                     <p className="font-mono text-base font-bold text-text">
@@ -587,7 +587,7 @@ export function SubAtivoDetalhesModal({
                   <button
                     type="button"
                     onClick={abrirAtivoPai}
-                    className="flex items-center gap-1.5 rounded bg-accent px-3 py-1.5 text-[11px] font-semibold text-white transition hover:bg-accent-hover"
+                    className="flex items-center gap-1.5 rounded bg-accent px-3 py-1.5 text-[0.6875rem] font-semibold text-white transition hover:bg-accent-hover"
                   >
                     Ver ativo
                     <ChevronRight size={12} />
@@ -595,7 +595,7 @@ export function SubAtivoDetalhesModal({
                 </div>
 
                 <div className="rounded-lg border border-border-sub bg-card p-3">
-                  <p className="text-[11px] leading-relaxed text-text-sec">
+                  <p className="text-[0.6875rem] leading-relaxed text-text-sec">
                     O sub-ativo <strong className="text-text">{subAtivo.codigo}</strong> está vinculado ao ativo{' '}
                     <strong className="text-text">{subAtivo.ativo_pai_codigo}</strong>. Toda a herança
                     patrimonial (contrato, disponibilidade do conjunto, localização física) vem do ativo pai.
@@ -609,7 +609,7 @@ export function SubAtivoDetalhesModal({
 
       {/* FOOTER */}
       {!isLoading && subAtivo && (
-        <div className="flex items-center justify-between border-t border-border bg-subcard px-5 py-2 text-[10px] text-text-ter">
+        <div className="flex items-center justify-between border-t border-border bg-subcard px-5 py-2 text-[0.625rem] text-text-ter">
           <span className="flex items-center gap-3">
             <span>
               ID interno: <strong className="text-text-sec">{subAtivo.id}</strong>

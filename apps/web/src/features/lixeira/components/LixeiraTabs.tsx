@@ -69,7 +69,7 @@ export function LixeiraTabs({ tipo, onChange, contagens }: Props) {
               type="button"
               onClick={() => onChange(tab.id)}
               className={cn(
-                'group relative flex items-center gap-1.5 rounded-full border-2 px-3 py-1.5 text-[11.5px] font-semibold transition-all',
+                'group relative flex items-center gap-1.5 rounded-full border-2 px-3 py-1.5 text-[0.71875rem] font-semibold transition-all',
                 ativa
                   ? 'border-accent bg-accent text-white shadow-sm'
                   : vazia
@@ -84,7 +84,7 @@ export function LixeiraTabs({ tipo, onChange, contagens }: Props) {
               {tab.label}
               <span
                 className={cn(
-                  'rounded-full px-1.5 text-[9px] font-bold',
+                  'rounded-full px-1.5 text-[0.5625rem] font-bold',
                   ativa
                     ? 'bg-white/20 text-white'
                     : vazia
@@ -100,7 +100,7 @@ export function LixeiraTabs({ tipo, onChange, contagens }: Props) {
       </div>
 
       {/* Contador total */}
-      <div className="flex items-center gap-1.5 text-[10.5px] text-text-ter">
+      <div className="flex items-center gap-1.5 text-[0.65625rem] text-text-ter">
         <Trash2 size={10} />
         <span>
           <strong className="text-text">{total}</strong>{' '}

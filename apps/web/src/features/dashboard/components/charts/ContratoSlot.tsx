@@ -33,18 +33,18 @@ function HeatmapContratos({
         gridTemplateColumns: `minmax(70px, 90px) repeat(5, 1fr) 60px`,
       }}
     >
-      <div className="text-[9.5px] font-bold uppercase tracking-[0.06em] text-text-ter">
+      <div className="text-[0.59375rem] font-bold uppercase tracking-[0.06em] text-text-ter">
         Contrato
       </div>
       {CLASSES.map((c) => (
         <div
           key={c}
-          className="text-center text-[9.5px] font-bold uppercase tracking-[0.06em] text-text-ter"
+          className="text-center text-[0.59375rem] font-bold uppercase tracking-[0.06em] text-text-ter"
         >
           {LABELS_CLASSE[c]}
         </div>
       ))}
-      <div className="text-center text-[9.5px] font-bold uppercase tracking-[0.06em] text-text-ter">
+      <div className="text-center text-[0.59375rem] font-bold uppercase tracking-[0.06em] text-text-ter">
         Total
       </div>
 
@@ -52,7 +52,7 @@ function HeatmapContratos({
         <>
           <div
             key={`l-${linha.contrato}`}
-            className="truncate text-[12px] font-semibold text-text"
+            className="truncate text-[0.75rem] font-semibold text-text"
           >
             {linha.contrato}
           </div>
@@ -65,7 +65,7 @@ function HeatmapContratos({
               <div
                 key={`${linha.contrato}-${c}`}
                 className={cn(
-                  'flex h-8 items-center justify-center rounded-sm text-[12.5px] font-bold transition',
+                  'flex h-8 items-center justify-center rounded-sm text-[0.78125rem] font-bold transition',
                   v === 0 && 'bg-subcard text-text-ter opacity-40',
                 )}
                 style={
@@ -81,7 +81,7 @@ function HeatmapContratos({
               </div>
             );
           })}
-          <div className="flex h-8 items-center justify-center rounded-sm border border-border bg-subcard text-[13px] font-bold text-text">
+          <div className="flex h-8 items-center justify-center rounded-sm border border-border bg-subcard text-[0.8125rem] font-bold text-text">
             {linha.total}
           </div>
         </>
@@ -136,7 +136,7 @@ function DonutContrato({
 
   return (
     <>
-      <h2 className="mb-4 text-[11px] font-semibold uppercase tracking-[0.06em] text-text-sec">
+      <h2 className="mb-4 text-[0.6875rem] font-semibold uppercase tracking-[0.06em] text-text-sec">
         {contrato} — distribuição por classe
       </h2>
 
@@ -144,8 +144,8 @@ function DonutContrato({
         <div className="relative mx-auto aspect-square w-full max-w-[260px]">
           <Doughnut data={data} options={options} />
           <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-0.5">
-            <span className="text-[32px] font-bold leading-none text-text">{total}</span>
-            <span className="text-[10px] uppercase tracking-[0.08em] text-text-ter">ativos</span>
+            <span className="text-[2rem] font-bold leading-none text-text">{total}</span>
+            <span className="text-[0.625rem] uppercase tracking-[0.08em] text-text-ter">ativos</span>
           </div>
         </div>
 
@@ -156,7 +156,7 @@ function DonutContrato({
             return (
               <div key={c} className="grid items-center gap-3 py-0.5" style={{ gridTemplateColumns: '24px 1fr 60px 44px' }}>
                 <div
-                  className="flex h-6 w-6 items-center justify-center rounded-sm text-[10px] font-bold text-white"
+                  className="flex h-6 w-6 items-center justify-center rounded-sm text-[0.625rem] font-bold text-white"
                   style={{
                     backgroundColor: CORES_CLASSE[c],
                     color: c === 'B' || c === 'C' ? '#0A0C12' : '#FFFFFF',
@@ -170,8 +170,8 @@ function DonutContrato({
                     style={{ width: `${pct}%`, backgroundColor: CORES_CLASSE[c] }}
                   />
                 </div>
-                <span className="text-right text-[13px] font-bold text-text">{v}</span>
-                <span className="text-right text-[11px] font-semibold text-text-ter">{pct}%</span>
+                <span className="text-right text-[0.8125rem] font-bold text-text">{v}</span>
+                <span className="text-right text-[0.6875rem] font-semibold text-text-ter">{pct}%</span>
               </div>
             );
           })}
@@ -180,7 +180,7 @@ function DonutContrato({
 
       <div className="mt-5 flex flex-wrap gap-x-5 gap-y-3 border-t border-border-sub pt-4">
         {CLASSES.map((c) => (
-          <span key={c} className="inline-flex items-center gap-1.5 text-[11px] text-text-sec">
+          <span key={c} className="inline-flex items-center gap-1.5 text-[0.6875rem] text-text-sec">
             <span
               className="h-2 w-2 shrink-0 rounded-full"
               style={{ backgroundColor: CORES_CLASSE[c] }}
@@ -211,7 +211,7 @@ export function ContratoSlot() {
   if (usandoHeatmap) {
     return (
       <div className="flex min-w-0 flex-col rounded-lg border border-border bg-card p-4 shadow-sm">
-        <h2 className="mb-4 text-[11px] font-semibold uppercase tracking-[0.06em] text-text-sec">
+        <h2 className="mb-4 text-[0.6875rem] font-semibold uppercase tracking-[0.06em] text-text-sec">
           Distribuição por contrato
         </h2>
         {data?.itens.length === 0 ? (

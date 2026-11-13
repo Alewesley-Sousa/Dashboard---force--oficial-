@@ -60,7 +60,7 @@ export function EsquemaPneus({ ativoCodigo, aberto, onFechar }: Props) {
           <h2 className="text-base font-bold text-text">
             Esquema de pneus — {ativoCodigo}
           </h2>
-          <p className="mt-0.5 text-[11px] text-text-sec">
+          <p className="mt-0.5 text-[0.6875rem] text-text-sec">
             {agrupamento.totalPneus} pneu
             {agrupamento.totalPneus !== 1 ? 's' : ''} · vista de cima ·{' '}
             <span className="font-semibold text-text">{veiculo.tipo}</span>
@@ -96,7 +96,7 @@ export function EsquemaPneus({ ativoCodigo, aberto, onFechar }: Props) {
             <Legenda />
 
             <div className="flex items-center justify-between">
-              <span className="flex items-center gap-1 text-[10px] text-text-ter">
+              <span className="flex items-center gap-1 text-[0.625rem] text-text-ter">
                 <Info size={11} />
                 Arraste para navegar · Ctrl+scroll para zoom
               </span>
@@ -148,10 +148,10 @@ export function EsquemaPneus({ ativoCodigo, aberto, onFechar }: Props) {
               <div className="rounded-lg border border-border-sub bg-subcard p-3">
                 <div className="mb-3 flex items-center gap-1.5">
                   <Circle size={10} className="fill-current text-text-ter" />
-                  <span className="text-[10px] font-bold uppercase tracking-[0.06em] text-text-ter">
+                  <span className="text-[0.625rem] font-bold uppercase tracking-[0.06em] text-text-ter">
                     Reserva / Estoque
                   </span>
-                  <span className="rounded-full bg-border px-1.5 py-0.5 text-[9px] font-bold text-text-sec">
+                  <span className="rounded-full bg-border px-1.5 py-0.5 text-[0.5625rem] font-bold text-text-sec">
                     {agrupamento.reservas.length}
                   </span>
                 </div>
@@ -167,7 +167,7 @@ export function EsquemaPneus({ ativoCodigo, aberto, onFechar }: Props) {
       </div>
 
       {/* Footer */}
-      <div className="flex items-center justify-between border-t border-border bg-subcard px-5 py-2 text-[10px] text-text-ter">
+      <div className="flex items-center justify-between border-t border-border bg-subcard px-5 py-2 text-[0.625rem] text-text-ter">
         <span className="flex items-center gap-1">
           <CheckCircle2 size={10} className="text-a" />
           Passe o mouse em cada pneu para ver detalhes completos

@@ -199,8 +199,8 @@ export function TabRegras() {
       <div className="flex items-start gap-2 rounded-lg border border-accent/25 bg-accent/[0.04] p-3">
         <Clock size={14} className="mt-0.5 shrink-0 text-accent" />
         <div className="flex flex-col">
-          <span className="text-[11.5px] font-bold text-text">Regras do sistema</span>
-          <span className="text-[10px] leading-snug text-text-sec">
+          <span className="text-[0.71875rem] font-bold text-text">Regras do sistema</span>
+          <span className="text-[0.625rem] leading-snug text-text-sec">
             Ajuste os limites que o sistema usa para classificar pneus, avisar prazos e cuidar do banco.
             As mudanças valem para todas as telas e alertas assim que forem salvas.
             {isError && ' Não foi possível carregar as regras salvas: mostrando os valores padrão.'}
@@ -215,8 +215,8 @@ export function TabRegras() {
               {g.campos.map((c) => (
                 <label key={c.chave} className="flex flex-col gap-1">
                   <span className="flex items-baseline justify-between gap-2">
-                    <span className="text-[11px] font-semibold text-text">{c.label}</span>
-                    <span className="text-[9.5px] text-text-ter">padrão: {padroes[c.chave]} {c.unidade}</span>
+                    <span className="text-[0.6875rem] font-semibold text-text">{c.label}</span>
+                    <span className="text-[0.59375rem] text-text-ter">padrão: {padroes[c.chave]} {c.unidade}</span>
                   </span>
                   <span className="flex items-center gap-1.5">
                     <input
@@ -227,17 +227,17 @@ export function TabRegras() {
                       onChange={(e) => definir(c.chave, e.target.value)}
                       disabled={isLoading}
                       className={cn(
-                        'w-28 rounded border bg-card px-2 py-1 text-[12px] text-text outline-none',
+                        'w-28 rounded border bg-card px-2 py-1 text-[0.75rem] text-text outline-none',
                         erros[c.chave] ? 'border-d' : 'border-border focus:border-accent',
                         mudou.includes(c.chave) && !erros[c.chave] && 'border-accent/60',
                       )}
                     />
-                    <span className="text-[10.5px] text-text-sec">{c.unidade}</span>
+                    <span className="text-[0.65625rem] text-text-sec">{c.unidade}</span>
                   </span>
                   {erros[c.chave] ? (
-                    <span className="text-[10px] text-d">{erros[c.chave]}</span>
+                    <span className="text-[0.625rem] text-d">{erros[c.chave]}</span>
                   ) : (
-                    <span className="text-[9.5px] leading-snug text-text-ter">{c.ajuda}</span>
+                    <span className="text-[0.59375rem] leading-snug text-text-ter">{c.ajuda}</span>
                   )}
                 </label>
               ))}
@@ -248,13 +248,13 @@ export function TabRegras() {
         <ConfigCard icone={Clock} titulo="Fuso horário" descricao="Define o que é 'hoje' nos prazos e alertas" cor="accent">
           <label className="flex flex-col gap-1">
             <span className="flex items-baseline justify-between gap-2">
-              <span className="text-[11px] font-semibold text-text">Fuso da operação</span>
-              <span className="text-[9.5px] text-text-ter">padrão: {padroes.fuso_horario}</span>
+              <span className="text-[0.6875rem] font-semibold text-text">Fuso da operação</span>
+              <span className="text-[0.59375rem] text-text-ter">padrão: {padroes.fuso_horario}</span>
             </span>
             <select
               value={rascunho.fuso_horario}
               onChange={(e) => definir('fuso_horario', e.target.value)}
-              className="w-full max-w-xs rounded border border-border bg-card px-2 py-1 text-[12px] text-text outline-none focus:border-accent"
+              className="w-full max-w-xs rounded border border-border bg-card px-2 py-1 text-[0.75rem] text-text outline-none focus:border-accent"
             >
               {!FUSOS.includes(rascunho.fuso_horario) && (
                 <option value={rascunho.fuso_horario}>{rascunho.fuso_horario}</option>
@@ -263,14 +263,14 @@ export function TabRegras() {
                 <option key={f} value={f}>{f}</option>
               ))}
             </select>
-            {erros.fuso_horario && <span className="text-[10px] text-d">{erros.fuso_horario}</span>}
+            {erros.fuso_horario && <span className="text-[0.625rem] text-d">{erros.fuso_horario}</span>}
           </label>
         </ConfigCard>
       </div>
 
       {/* Barra de ações */}
       <div className="sticky bottom-2 z-10 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-card px-4 py-2.5 shadow-md">
-        <span className="text-[10.5px] text-text-sec">
+        <span className="text-[0.65625rem] text-text-sec">
           {temErro
             ? 'Corrija os campos em vermelho para salvar.'
             : mudou.length > 0
@@ -282,7 +282,7 @@ export function TabRegras() {
             type="button"
             onClick={() => setConfirmando('restaurar')}
             disabled={ocupado || igualAoPadrao}
-            className="flex items-center gap-1.5 rounded-md border border-border px-2.5 py-1.5 text-[10.5px] font-semibold text-text-sec transition hover:bg-hover disabled:opacity-40"
+            className="flex items-center gap-1.5 rounded-md border border-border px-2.5 py-1.5 text-[0.65625rem] font-semibold text-text-sec transition hover:bg-hover disabled:opacity-40"
           >
             <RotateCcw size={12} /> Restaurar padrões
           </button>
@@ -290,7 +290,7 @@ export function TabRegras() {
             type="button"
             onClick={() => setRascunho(paraRascunho(config))}
             disabled={ocupado || mudou.length === 0}
-            className="rounded-md border border-border px-2.5 py-1.5 text-[10.5px] font-semibold text-text-sec transition hover:bg-hover disabled:opacity-40"
+            className="rounded-md border border-border px-2.5 py-1.5 text-[0.65625rem] font-semibold text-text-sec transition hover:bg-hover disabled:opacity-40"
           >
             Descartar
           </button>
@@ -298,7 +298,7 @@ export function TabRegras() {
             type="button"
             onClick={aoSalvar}
             disabled={ocupado || temErro || mudou.length === 0}
-            className="flex items-center gap-1.5 rounded-md bg-accent px-3 py-1.5 text-[10.5px] font-semibold text-white transition hover:bg-accent-hover disabled:opacity-40"
+            className="flex items-center gap-1.5 rounded-md bg-accent px-3 py-1.5 text-[0.65625rem] font-semibold text-white transition hover:bg-accent-hover disabled:opacity-40"
           >
             <Save size={12} /> Salvar alterações
           </button>

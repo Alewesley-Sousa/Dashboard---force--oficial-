@@ -107,9 +107,9 @@ function BlocoConstante({ config }: { config: ConstanteConfig }) {
             value={busca}
             onChange={(e) => setBusca(e.target.value)}
             placeholder={`Buscar em ${config.titulo.toLowerCase()}...`}
-            className="min-w-0 flex-1 border-none bg-transparent text-[10.5px] text-text outline-none placeholder:text-text-ter"
+            className="min-w-0 flex-1 border-none bg-transparent text-[0.65625rem] text-text outline-none placeholder:text-text-ter"
           />
-          <span className="rounded-full bg-border px-1.5 text-[9px] font-bold text-text-ter">
+          <span className="rounded-full bg-border px-1.5 text-[0.5625rem] font-bold text-text-ter">
             {filtrados.length}
           </span>
         </div>
@@ -117,7 +117,7 @@ function BlocoConstante({ config }: { config: ConstanteConfig }) {
         {/* Lista */}
         <div className="max-h-[280px] overflow-y-auto">
           {filtrados.length === 0 ? (
-            <div className="py-4 text-center text-[10.5px] italic text-text-ter">
+            <div className="py-4 text-center text-[0.65625rem] italic text-text-ter">
               {busca ? 'Nenhum resultado para a busca' : 'Nenhum valor encontrado nos dados'}
             </div>
           ) : (
@@ -127,7 +127,7 @@ function BlocoConstante({ config }: { config: ConstanteConfig }) {
                   key={v}
                   className="rounded border border-border-sub bg-subcard px-2 py-1.5"
                 >
-                  <span className="block truncate text-[11px] text-text">{v}</span>
+                  <span className="block truncate text-[0.6875rem] text-text">{v}</span>
                 </div>
               ))}
             </div>
@@ -148,10 +148,10 @@ export function TabConstantes() {
       <div className="flex items-start gap-2 rounded-lg border border-accent/25 bg-accent/[0.04] p-3">
         <Database size={14} className="mt-0.5 shrink-0 text-accent" />
         <div className="flex flex-col">
-          <span className="text-[11.5px] font-bold text-text">
+          <span className="text-[0.71875rem] font-bold text-text">
             Constantes do sistema
           </span>
-          <span className="text-[10px] leading-snug text-text-sec">
+          <span className="text-[0.625rem] leading-snug text-text-sec">
             Os contratos podem ser criados, renomeados e excluídos aqui. As demais
             listas só mostram o que já aparece nos dados cadastrados (somente
             leitura): surgem sozinhas ao cadastrar ou importar. As listas

@@ -14,7 +14,7 @@ export function BadgeClasse({ classe, size = 'md' }: { classe: Classe; size?: 's
     <span
       className={cn(
         'inline-flex items-center gap-1 rounded-full font-bold',
-        size === 'sm' ? 'px-2 py-0.5 text-[10px]' : 'px-2.5 py-1 text-[11px]',
+        size === 'sm' ? 'px-2 py-0.5 text-[0.625rem]' : 'px-2.5 py-1 text-[0.6875rem]',
       )}
       style={{
         backgroundColor: `${cor}20`,
@@ -35,7 +35,7 @@ export function BadgeDisponibilidade({ disponivel }: { disponivel: boolean }) {
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold',
+        'inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[0.6875rem] font-bold',
         disponivel
           ? 'bg-a/12 text-[#4A9E72] ring-1 ring-a/25'
           : 'bg-d/12 text-[#B85450] ring-1 ring-d/25',

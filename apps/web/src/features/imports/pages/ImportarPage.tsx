@@ -190,14 +190,14 @@ export function ImportarPage() {
                             <h1 className="text-xl font-bold tracking-tight text-text">
                                 Importar planilha
                             </h1>
-                            <p className="text-[11.5px] text-text-sec">
+                            <p className="text-[0.71875rem] text-text-sec">
                                 Suba um arquivo Excel (.xlsx) ou CSV para popular o sistema
                             </p>
                         </div>
                     </div>
                 </div>
 
-                <div className="flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-1.5 text-[10.5px] text-text-sec">
+                <div className="flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-1.5 text-[0.65625rem] text-text-sec">
                     <Shield size={11} className="text-accent" />
                     <span>
                         Operação transacional · você pode reimportar sem duplicar
@@ -215,14 +215,14 @@ export function ImportarPage() {
                     <div className="rounded-xl border border-border bg-card p-4 shadow-sm">
                         <div className="mb-3 flex items-center justify-between">
                             <div className="flex items-center gap-1.5">
-                                <div className="flex h-6 w-6 items-center justify-center rounded-md bg-accent/10 text-[11px] font-bold text-accent">
+                                <div className="flex h-6 w-6 items-center justify-center rounded-md bg-accent/10 text-[0.6875rem] font-bold text-accent">
                                     1
                                 </div>
-                                <span className="text-[10.5px] font-bold uppercase tracking-[0.06em] text-text-ter">
+                                <span className="text-[0.65625rem] font-bold uppercase tracking-[0.06em] text-text-ter">
                                     Selecione o arquivo
                                 </span>
                             </div>
-                            <span className="text-[9.5px] text-text-ter">
+                            <span className="text-[0.59375rem] text-text-ter">
                                 Formatos: .xlsx, .xls, .csv
                             </span>
                         </div>
@@ -263,12 +263,12 @@ export function ImportarPage() {
                         <div className="flex min-w-0 items-center gap-2">
                             <Zap size={12} className="shrink-0 text-accent" />
                             <div className="flex min-w-0 flex-col">
-                                <span className="text-[11px] font-semibold text-text">
+                                <span className="text-[0.6875rem] font-semibold text-text">
                                     {arquivo
                                         ? `Pronto para importar ${tipoSelecionado?.label.toLowerCase()}`
                                         : 'Aguardando arquivo'}
                                 </span>
-                                <span className="truncate text-[10px] text-text-ter">
+                                <span className="truncate text-[0.625rem] text-text-ter">
                                     {arquivo
                                         ? `${arquivo.name} · ${formatarTamanho(arquivo.size)}`
                                         : 'Arraste um arquivo na zona acima'}
@@ -281,7 +281,7 @@ export function ImportarPage() {
                             onClick={handleImportar}
                             disabled={!arquivo || importar.isPending}
                             className={cn(
-                                'flex shrink-0 items-center gap-1.5 rounded-lg px-4 py-2 text-[12px] font-semibold text-white transition-all',
+                                'flex shrink-0 items-center gap-1.5 rounded-lg px-4 py-2 text-[0.75rem] font-semibold text-white transition-all',
                                 !arquivo || importar.isPending
                                     ? 'cursor-not-allowed bg-accent/40'
                                     : 'bg-accent shadow-sm hover:bg-accent-hover hover:shadow-md',
@@ -309,16 +309,16 @@ export function ImportarPage() {
                         <div className="mb-2 flex items-center justify-between">
                             <div className="flex items-center gap-1.5">
                                 <FileSpreadsheet size={12} className="text-[#217346]" />
-                                <span className="text-[10px] font-bold uppercase tracking-[0.06em] text-text-ter">
+                                <span className="text-[0.625rem] font-bold uppercase tracking-[0.06em] text-text-ter">
                                     Templates prontos
                                 </span>
                             </div>
-                            <span className="text-[9px] text-text-ter">
+                            <span className="text-[0.5625rem] text-text-ter">
                                 {TEMPLATES.length} modelos
                             </span>
                         </div>
 
-                        <p className="mb-2 text-[10.5px] leading-snug text-text-ter">
+                        <p className="mb-2 text-[0.65625rem] leading-snug text-text-ter">
                             Baixe um modelo pronto, preencha com seus dados e importe.
                             Formato <strong className="text-text-sec">.xlsx</strong> (Excel).
                         </p>
@@ -338,10 +338,10 @@ export function ImportarPage() {
                                             <FileSpreadsheet size={12} />
                                         </div>
                                         <div className="min-w-0 flex-1">
-                                            <span className="block truncate text-[11.5px] font-semibold text-text">
+                                            <span className="block truncate text-[0.71875rem] font-semibold text-text">
                                                 {t.nome}
                                             </span>
-                                            <span className="block truncate text-[9.5px] text-text-ter">
+                                            <span className="block truncate text-[0.59375rem] text-text-ter">
                                                 {t.colunas.length} colunas · {t.linhas.length} exemplos
                                             </span>
                                         </div>
@@ -374,12 +374,12 @@ export function ImportarPage() {
                     <div className="rounded-xl border border-border bg-card p-3 shadow-sm">
                         <div className="mb-2 flex items-center gap-1.5">
                             <AlertCircle size={12} className="text-accent" />
-                            <span className="text-[10px] font-bold uppercase tracking-[0.06em] text-text-ter">
+                            <span className="text-[0.625rem] font-bold uppercase tracking-[0.06em] text-text-ter">
                                 Antes de importar
                             </span>
                         </div>
 
-                        <ul className="flex flex-col gap-2 text-[10.5px] leading-relaxed text-text-sec">
+                        <ul className="flex flex-col gap-2 text-[0.65625rem] leading-relaxed text-text-sec">
                             <li className="flex items-start gap-1.5">
                                 <span className="mt-1 h-1 w-1 shrink-0 rounded-full bg-accent" />
                                 <span>
@@ -399,9 +399,9 @@ export function ImportarPage() {
                                 <span className="mt-1 h-1 w-1 shrink-0 rounded-full bg-accent" />
                                 <span>
                                     Campos vazios viram{' '}
-                                    <code className="rounded bg-subcard px-1 font-mono text-[9.5px]">-</code>{' '}
+                                    <code className="rounded bg-subcard px-1 font-mono text-[0.59375rem]">-</code>{' '}
                                     ou{' '}
-                                    <code className="rounded bg-subcard px-1 font-mono text-[9.5px]">null</code>.
+                                    <code className="rounded bg-subcard px-1 font-mono text-[0.59375rem]">null</code>.
                                 </span>
                             </li>
                             <li className="flex items-start gap-1.5">
@@ -415,7 +415,7 @@ export function ImportarPage() {
 
                         <div className="mt-3 flex items-center gap-1.5 rounded border border-a/25 bg-a/[0.04] px-2 py-1.5">
                             <Clock size={10} className="shrink-0 text-[#376F51]" />
-                            <span className="text-[9.5px] text-[#376F51]">
+                            <span className="text-[0.59375rem] text-[#376F51]">
                                 A importação roda em transação — nada é parcial
                             </span>
                         </div>
@@ -425,10 +425,10 @@ export function ImportarPage() {
                     <div className="flex items-center gap-2 rounded-xl border border-border bg-subcard p-2.5">
                         <Info size={12} className="shrink-0 text-text-ter" />
                         <div className="flex flex-col">
-                            <span className="text-[10px] font-semibold text-text">
+                            <span className="text-[0.625rem] font-semibold text-text">
                                 Precisa de ajuda?
                             </span>
-                            <span className="text-[9.5px] text-text-ter">
+                            <span className="text-[0.59375rem] text-text-ter">
                                 Abra o template para ver exemplos e regras
                             </span>
                         </div>
@@ -444,14 +444,14 @@ export function ImportarPage() {
                     <div className="mb-3 flex items-center justify-between">
                         <div className="flex items-center gap-1.5">
                             <CheckCircle2 size={12} className="text-accent" />
-                            <span className="text-[10px] font-bold uppercase tracking-[0.06em] text-text-ter">
+                            <span className="text-[0.625rem] font-bold uppercase tracking-[0.06em] text-text-ter">
                                 Resultado da importação
                             </span>
                         </div>
                         <button
                             type="button"
                             onClick={() => setMostrarResultado(null)}
-                            className="text-[10px] font-semibold text-text-ter hover:text-text"
+                            className="text-[0.625rem] font-semibold text-text-ter hover:text-text"
                         >
                             Fechar
                         </button>

@@ -87,8 +87,8 @@ function ToggleLinha({
       )}
     >
       <div className="flex flex-col gap-0.5">
-        <span className="text-[11.5px] font-semibold text-text">{titulo}</span>
-        <span className="text-[9.5px] leading-snug text-text-ter">{descricao}</span>
+        <span className="text-[0.71875rem] font-semibold text-text">{titulo}</span>
+        <span className="text-[0.59375rem] leading-snug text-text-ter">{descricao}</span>
       </div>
       <div
         className={cn(
@@ -122,7 +122,7 @@ const ATALHOS = [
 
 function Kbd({ children }: { children: React.ReactNode }) {
   return (
-    <kbd className="inline-flex min-w-[20px] items-center justify-center rounded border border-border-sub bg-subcard px-1.5 py-0.5 font-mono text-[10px] font-bold text-text-sec shadow-sm">
+    <kbd className="inline-flex min-w-[20px] items-center justify-center rounded border border-border-sub bg-subcard px-1.5 py-0.5 font-mono text-[0.625rem] font-bold text-text-sec shadow-sm">
       {children}
     </kbd>
   );
@@ -177,10 +177,10 @@ function AcoesRapidas() {
               <Icone size={13} />
             </div>
             <div>
-              <span className="block text-[11px] font-bold text-text">
+              <span className="block text-[0.6875rem] font-bold text-text">
                 {a.titulo}
               </span>
-              <span className="block text-[9px] leading-tight text-text-ter">
+              <span className="block text-[0.5625rem] leading-tight text-text-ter">
                 {a.desc}
               </span>
             </div>
@@ -267,7 +267,7 @@ export function TabGeral() {
                 key={i}
                 className="flex items-center justify-between gap-2 px-2.5 py-1.5"
               >
-                <span className="text-[11px] text-text-sec">
+                <span className="text-[0.6875rem] text-text-sec">
                   {atalho.descricao}
                 </span>
                 <div className="flex items-center gap-1">
@@ -275,7 +275,7 @@ export function TabGeral() {
                     <span key={j} className="flex items-center gap-0.5">
                       <Kbd>{t}</Kbd>
                       {j < atalho.teclas.length - 1 && (
-                        <span className="text-[9px] text-text-ter">+</span>
+                        <span className="text-[0.5625rem] text-text-ter">+</span>
                       )}
                     </span>
                   ))}
@@ -283,7 +283,7 @@ export function TabGeral() {
               </div>
             ))}
           </div>
-          <p className="text-[9.5px] text-text-ter">
+          <p className="text-[0.59375rem] text-text-ter">
             Atalhos funcionam quando você não está digitando em um campo.
           </p>
         </ConfigCard>
@@ -305,9 +305,9 @@ export function TabGeral() {
           descricao="Dados técnicos e visão geral"
           cor="amarelo"
         >
-          <div className="grid grid-cols-2 gap-2 text-[10px]">
+          <div className="grid grid-cols-2 gap-2 text-[0.625rem]">
             <div className="rounded border border-border-sub bg-subcard px-2 py-1.5">
-              <span className="block text-[9px] uppercase tracking-wider text-text-ter">
+              <span className="block text-[0.5625rem] uppercase tracking-wider text-text-ter">
                 Ambiente
               </span>
               <span className="block font-semibold text-text">
@@ -315,13 +315,13 @@ export function TabGeral() {
               </span>
             </div>
             <div className="rounded border border-border-sub bg-subcard px-2 py-1.5">
-              <span className="block text-[9px] uppercase tracking-wider text-text-ter">
+              <span className="block text-[0.5625rem] uppercase tracking-wider text-text-ter">
                 Usuário
               </span>
               <span className="block font-semibold text-text">Gestor</span>
             </div>
             <div className="rounded border border-border-sub bg-subcard px-2 py-1.5">
-              <span className="block text-[9px] uppercase tracking-wider text-text-ter">
+              <span className="block text-[0.5625rem] uppercase tracking-wider text-text-ter">
                 Última sessão
               </span>
               <span className="block font-semibold text-text">
@@ -329,7 +329,7 @@ export function TabGeral() {
               </span>
             </div>
             <div className="rounded border border-border-sub bg-subcard px-2 py-1.5">
-              <span className="block text-[9px] uppercase tracking-wider text-text-ter">
+              <span className="block text-[0.5625rem] uppercase tracking-wider text-text-ter">
                 Local
               </span>
               <span className="block font-semibold text-text">
@@ -350,10 +350,10 @@ export function TabGeral() {
             <div className="flex items-start gap-2 rounded-lg border border-d/30 bg-d/[0.04] p-2.5">
               <Lock size={12} className="mt-0.5 shrink-0 text-d" />
               <div className="flex flex-col">
-                <span className="text-[11px] font-bold text-d">
+                <span className="text-[0.6875rem] font-bold text-d">
                   Ações protegidas
                 </span>
-                <span className="text-[9.5px] leading-snug text-text-sec">
+                <span className="text-[0.59375rem] leading-snug text-text-sec">
                   Nenhuma dessas ações apaga dados do banco — só preferências locais
                   e cache do navegador.
                 </span>
@@ -368,10 +368,10 @@ export function TabGeral() {
               <div className="flex items-center gap-2">
                 <RotateCcw size={12} className="text-[#8F6D2E]" />
                 <div className="flex flex-col">
-                  <span className="text-[11px] font-bold text-[#8F6D2E]">
+                  <span className="text-[0.6875rem] font-bold text-[#8F6D2E]">
                     Restaurar preferências
                   </span>
-                  <span className="text-[9px] text-text-ter">
+                  <span className="text-[0.5625rem] text-text-ter">
                     Volta notificações e atalhos ao padrão
                   </span>
                 </div>
@@ -387,10 +387,10 @@ export function TabGeral() {
               <div className="flex items-center gap-2">
                 <Trash2 size={12} className="text-d" />
                 <div className="flex flex-col">
-                  <span className="text-[11px] font-bold text-d">
+                  <span className="text-[0.6875rem] font-bold text-d">
                     Limpar cache local
                   </span>
-                  <span className="text-[9px] text-text-ter">
+                  <span className="text-[0.5625rem] text-text-ter">
                     Remove preferências salvas neste navegador
                   </span>
                 </div>

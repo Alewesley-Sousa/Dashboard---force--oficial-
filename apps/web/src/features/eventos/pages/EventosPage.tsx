@@ -76,7 +76,7 @@ function StatCard({
         <span className={cn('text-lg font-bold leading-none', paleta.text)}>
           {valor}
         </span>
-        <span className="truncate text-[9.5px] font-medium uppercase tracking-[0.05em] text-text-ter">
+        <span className="truncate text-[0.59375rem] font-medium uppercase tracking-[0.05em] text-text-ter">
           {label}
         </span>
       </div>
@@ -225,7 +225,7 @@ export function EventosPage() {
             </div>
             <h1 className="text-xl font-bold tracking-tight text-text">Eventos</h1>
           </div>
-          <p className="mt-1 text-[12px] text-text-sec">
+          <p className="mt-1 text-[0.75rem] text-text-sec">
             {total} evento{total !== 1 ? 's' : ''} no total
             {temFiltro && ` · ${filtrados.length} nesta visualização`}
           </p>
@@ -233,7 +233,7 @@ export function EventosPage() {
         <button
           type="button"
           onClick={abrirNovo}
-          className="flex items-center gap-1.5 rounded-lg bg-accent px-3.5 py-2 text-[12px] font-semibold text-white shadow-sm transition hover:bg-accent-hover"
+          className="flex items-center gap-1.5 rounded-lg bg-accent px-3.5 py-2 text-[0.75rem] font-semibold text-white shadow-sm transition hover:bg-accent-hover"
         >
           <Plus size={14} />
           Novo evento
@@ -303,7 +303,7 @@ export function EventosPage() {
               <button
                 type="button"
                 onClick={() => setBusca('')}
-                className="flex h-4 w-4 items-center justify-center rounded-full bg-border text-[9px] text-text-sec hover:bg-text-ter hover:text-white"
+                className="flex h-4 w-4 items-center justify-center rounded-full bg-border text-[0.5625rem] text-text-sec hover:bg-text-ter hover:text-white"
                 aria-label="Limpar busca"
               >
                 <X size={9} />
@@ -315,7 +315,7 @@ export function EventosPage() {
             <button
               type="button"
               onClick={limparFiltros}
-              className="flex items-center gap-1 rounded border border-border px-2.5 py-1.5 text-[10.5px] font-semibold text-text-sec transition hover:border-d hover:bg-d hover:text-white"
+              className="flex items-center gap-1 rounded border border-border px-2.5 py-1.5 text-[0.65625rem] font-semibold text-text-sec transition hover:border-d hover:bg-d hover:text-white"
             >
               <X size={11} />
               Limpar
@@ -325,7 +325,7 @@ export function EventosPage() {
 
         {/* Linha 2: filtros de status */}
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="mr-1 flex items-center gap-1 text-[10px] font-bold uppercase tracking-[0.06em] text-text-ter">
+          <span className="mr-1 flex items-center gap-1 text-[0.625rem] font-bold uppercase tracking-[0.06em] text-text-ter">
             <Filter size={10} />
             Status
           </span>
@@ -345,7 +345,7 @@ export function EventosPage() {
                 type="button"
                 onClick={() => setFiltroStatus(f.id)}
                 className={cn(
-                  'flex items-center gap-1 rounded-full border px-2.5 py-1 text-[10.5px] font-semibold transition',
+                  'flex items-center gap-1 rounded-full border px-2.5 py-1 text-[0.65625rem] font-semibold transition',
                   ativo
                     ? 'border-accent bg-accent text-white'
                     : 'border-border bg-card text-text-sec hover:border-accent/50 hover:bg-accent-soft',
@@ -354,7 +354,7 @@ export function EventosPage() {
                 {f.label}
                 <span
                   className={cn(
-                    'rounded-full px-1 text-[9px]',
+                    'rounded-full px-1 text-[0.5625rem]',
                     ativo ? 'bg-white/20 text-white' : 'bg-border text-text-ter',
                   )}
                 >
@@ -367,7 +367,7 @@ export function EventosPage() {
 
         {/* Linha 3: filtros de tipo */}
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="mr-1 flex items-center gap-1 text-[10px] font-bold uppercase tracking-[0.06em] text-text-ter">
+          <span className="mr-1 flex items-center gap-1 text-[0.625rem] font-bold uppercase tracking-[0.06em] text-text-ter">
             <Truck size={10} />
             Alvo
           </span>
@@ -386,7 +386,7 @@ export function EventosPage() {
                 type="button"
                 onClick={() => setFiltroTipo(f.id)}
                 className={cn(
-                  'flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10.5px] font-semibold transition',
+                  'flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[0.65625rem] font-semibold transition',
                   ativo
                     ? 'border-accent bg-accent text-white'
                     : 'border-border bg-card text-text-sec hover:border-accent/50 hover:bg-accent-soft',

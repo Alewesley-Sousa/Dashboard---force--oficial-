@@ -104,7 +104,7 @@ export function ConfiguracoesPage() {
               <h1 className="text-xl font-bold tracking-tight text-text">
                 Configurações
               </h1>
-              <p className="text-[11.5px] text-text-sec">
+              <p className="text-[0.71875rem] text-text-sec">
                 Gerencie regras, alertas, contratos, backup e integrações
               </p>
             </div>
@@ -141,13 +141,13 @@ export function ConfiguracoesPage() {
               <div className="min-w-0">
                 <span
                   className={cn(
-                    'block truncate text-[11.5px] font-bold',
+                    'block truncate text-[0.71875rem] font-bold',
                     ativa ? 'text-accent' : 'text-text',
                   )}
                 >
                   {aba.label}
                 </span>
-                <span className="block truncate text-[9px] leading-tight text-text-ter">
+                <span className="block truncate text-[0.5625rem] leading-tight text-text-ter">
                   {aba.descricao}
                 </span>
               </div>

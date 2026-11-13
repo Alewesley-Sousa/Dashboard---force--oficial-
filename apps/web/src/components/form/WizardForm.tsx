@@ -220,11 +220,11 @@ export function WizardForm({
             <h2 className="text-lg font-bold text-text">
               {modo === 'criar' ? 'Novo' : 'Editar'} — {titulo}
             </h2>
-            <p className="mt-0.5 text-[11.5px] text-text-sec">
+            <p className="mt-0.5 text-[0.71875rem] text-text-sec">
               Etapa {etapaAtual + 1} de {total} —{' '}
               <strong className="text-text">{etapa.titulo}</strong>
               {!etapa.obrigatoria && (
-                <span className="ml-2 rounded-full bg-accent-soft px-2 py-0.5 text-[10px] font-semibold text-accent">
+                <span className="ml-2 rounded-full bg-accent-soft px-2 py-0.5 text-[0.625rem] font-semibold text-accent">
                   opcional
                 </span>
               )}
@@ -250,13 +250,13 @@ export function WizardForm({
 
         <div className="flex-1 overflow-y-auto px-6 py-5">
           {etapa.descricao && (
-            <p className="mb-4 text-[12.5px] leading-relaxed text-text-sec">
+            <p className="mb-4 text-[0.78125rem] leading-relaxed text-text-sec">
               {etapa.descricao}
             </p>
           )}
 
           {erroGeral && (
-            <div className="mb-4 rounded border border-d/40 bg-d/10 px-3 py-2 text-[12px] text-d">
+            <div className="mb-4 rounded border border-d/40 bg-d/10 px-3 py-2 text-[0.75rem] text-d">
               {erroGeral}
             </div>
           )}
@@ -272,7 +272,7 @@ export function WizardForm({
             onClick={anterior}
             disabled={primeira || ocupado}
             className={cn(
-              'flex items-center gap-1.5 rounded border border-border bg-card px-3 py-2 text-[12px] font-semibold text-text-sec transition',
+              'flex items-center gap-1.5 rounded border border-border bg-card px-3 py-2 text-[0.75rem] font-semibold text-text-sec transition',
               'hover:bg-hover hover:text-text',
               'disabled:cursor-not-allowed disabled:opacity-40',
             )}
@@ -287,7 +287,7 @@ export function WizardForm({
                 type="button"
                 onClick={() => proxima(true)}
                 disabled={ocupado}
-                className="flex items-center gap-1.5 rounded border border-border bg-subcard px-3 py-2 text-[12px] font-semibold text-text-sec transition hover:border-accent hover:bg-accent-soft hover:text-accent disabled:opacity-50"
+                className="flex items-center gap-1.5 rounded border border-border bg-subcard px-3 py-2 text-[0.75rem] font-semibold text-text-sec transition hover:border-accent hover:bg-accent-soft hover:text-accent disabled:opacity-50"
               >
                 <SkipForward size={14} />
                 Pular
@@ -299,7 +299,7 @@ export function WizardForm({
                 type="button"
                 onClick={salvar}
                 disabled={ocupado}
-                className="flex items-center gap-1.5 rounded bg-accent px-4 py-2 text-[12px] font-semibold text-white transition hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-60"
+                className="flex items-center gap-1.5 rounded bg-accent px-4 py-2 text-[0.75rem] font-semibold text-white transition hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-60"
               >
                 <Save size={14} />
                 {salvando ? 'Salvando...' : validando ? 'Validando...' : 'Salvar'}
@@ -309,7 +309,7 @@ export function WizardForm({
                 type="button"
                 onClick={() => proxima(false)}
                 disabled={ocupado}
-                className="flex items-center gap-1.5 rounded bg-accent px-4 py-2 text-[12px] font-semibold text-white transition hover:bg-accent-hover disabled:opacity-60"
+                className="flex items-center gap-1.5 rounded bg-accent px-4 py-2 text-[0.75rem] font-semibold text-white transition hover:bg-accent-hover disabled:opacity-60"
               >
                 {validando ? 'Validando...' : 'Próximo'}
                 <ChevronRight size={14} />

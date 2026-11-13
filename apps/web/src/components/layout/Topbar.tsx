@@ -316,7 +316,7 @@ export function Topbar() {
               onKeyDown={onKeyDown}
               className="min-w-0 flex-1 border-none bg-transparent text-xs text-text outline-none placeholder:text-text-ter"
             />
-            <kbd className="hidden shrink-0 rounded border border-border-sub bg-subcard px-1 text-[10px] font-bold text-text-ter md:inline-flex">
+            <kbd className="hidden shrink-0 rounded border border-border-sub bg-subcard px-1 text-[0.625rem] font-bold text-text-ter md:inline-flex">
               /
             </kbd>
           </div>
@@ -324,7 +324,7 @@ export function Topbar() {
           {aberto && (
             <div className="absolute left-0 right-0 top-[calc(100%+8px)] z-[200] max-h-[420px] overflow-y-auto rounded-lg border border-border bg-card p-1.5 shadow-[0_12px_32px_rgba(15,20,33,0.12)]">
               {filtrados.length === 0 && (
-                <div className="px-4 py-6 text-center text-[11.5px] text-text-ter">
+                <div className="px-4 py-6 text-center text-[0.71875rem] text-text-ter">
                   Nenhum resultado para{' '}
                   <strong className="text-text-sec">"{busca}"</strong>
                 </div>
@@ -342,7 +342,7 @@ export function Topbar() {
                   let indexGlobal = 0;
                   return Array.from(grupos.entries()).map(([cat, itens]) => (
                     <div key={cat} className="mb-1 last:mb-0">
-                      <div className="px-2 py-1 text-[9px] font-bold uppercase tracking-wider text-text-ter">
+                      <div className="px-2 py-1 text-[0.5625rem] font-bold uppercase tracking-wider text-text-ter">
                         {cat}
                       </div>
                       {itens.map((cmd) => {
@@ -374,10 +374,10 @@ export function Topbar() {
                               <Icone size={11} />
                             </div>
                             <div className="flex min-w-0 flex-1 flex-col">
-                              <span className="truncate text-[11.5px] font-semibold text-text">
+                              <span className="truncate text-[0.71875rem] font-semibold text-text">
                                 {cmd.titulo}
                               </span>
-                              <span className="truncate text-[9.5px] text-text-ter">
+                              <span className="truncate text-[0.59375rem] text-text-ter">
                                 {cmd.descricao}
                               </span>
                             </div>
@@ -386,7 +386,7 @@ export function Topbar() {
                                 {cmd.atalho.map((k, j) => (
                                   <kbd
                                     key={j}
-                                    className="rounded border border-border-sub bg-subcard px-1 text-[9px] font-bold text-text-ter"
+                                    className="rounded border border-border-sub bg-subcard px-1 text-[0.5625rem] font-bold text-text-ter"
                                   >
                                     {k}
                                   </kbd>

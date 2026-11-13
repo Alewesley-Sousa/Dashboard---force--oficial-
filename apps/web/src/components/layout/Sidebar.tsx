@@ -234,7 +234,7 @@ export function Sidebar() {
         <div className="w-8 h-8 shrink-0 flex items-center justify-center rounded overflow-hidden">
           <img src={logoForce} alt="FORCE" className="w-full h-full object-contain" />
         </div>
-        <span className="ml-2 text-[13px] font-bold tracking-[0.1em] text-text whitespace-nowrap opacity-0 max-w-0 overflow-hidden translate-x-[-6px] group-hover:opacity-100 group-hover:max-w-[200px] group-hover:translate-x-0 expandida:opacity-100 expandida:max-w-[200px] expandida:translate-x-0 transition-all duration-200">
+        <span className="ml-2 text-[0.8125rem] font-bold tracking-[0.1em] text-text whitespace-nowrap opacity-0 max-w-0 overflow-hidden translate-x-[-6px] group-hover:opacity-100 group-hover:max-w-[200px] group-hover:translate-x-0 expandida:opacity-100 expandida:max-w-[200px] expandida:translate-x-0 transition-all duration-200">
           FORCE
         </span>
       </div>

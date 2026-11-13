@@ -21,7 +21,7 @@ export function TopAtivosTable() {
 
   return (
     <div className="flex min-w-0 flex-col rounded-lg border border-border bg-card p-4 shadow-sm border-t-2 border-t-accent">
-      <h2 className="mb-4 text-[11px] font-semibold uppercase tracking-[0.06em] text-text-sec">
+      <h2 className="mb-4 text-[0.6875rem] font-semibold uppercase tracking-[0.06em] text-text-sec">
         {titulo}
       </h2>
 
@@ -29,22 +29,22 @@ export function TopAtivosTable() {
         <table className="w-full min-w-[480px] border-collapse text-xs">
           <thead>
             <tr className="border-b border-border">
-              <th className="whitespace-nowrap px-1.5 py-2 text-left text-[10px] font-semibold uppercase tracking-[0.06em] text-text-sec">
+              <th className="whitespace-nowrap px-1.5 py-2 text-left text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">
                 Asset ID
               </th>
-              <th className="whitespace-nowrap px-1.5 py-2 text-left text-[10px] font-semibold uppercase tracking-[0.06em] text-text-sec">
+              <th className="whitespace-nowrap px-1.5 py-2 text-left text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">
                 Placa
               </th>
-              <th className="whitespace-nowrap px-1.5 py-2 text-left text-[10px] font-semibold uppercase tracking-[0.06em] text-text-sec">
+              <th className="whitespace-nowrap px-1.5 py-2 text-left text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">
                 Classe
               </th>
-              <th className="whitespace-nowrap px-1.5 py-2 text-left text-[10px] font-semibold uppercase tracking-[0.06em] text-text-sec">
+              <th className="whitespace-nowrap px-1.5 py-2 text-left text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">
                 Data evento
               </th>
-              <th className="whitespace-nowrap px-1.5 py-2 text-left text-[10px] font-semibold uppercase tracking-[0.06em] text-text-sec">
+              <th className="whitespace-nowrap px-1.5 py-2 text-left text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">
                 Dias
               </th>
-              <th className="whitespace-nowrap px-1.5 py-2 text-left text-[10px] font-semibold uppercase tracking-[0.06em] text-text-sec">
+              <th className="whitespace-nowrap px-1.5 py-2 text-left text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">
                 Recomendação
               </th>
             </tr>
@@ -89,7 +89,7 @@ export function TopAtivosTable() {
                   </td>
                   <td className="px-1.5 py-2.5 align-top">
                     <span
-                      className="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold"
+                      className="inline-flex items-center rounded-full px-2 py-0.5 text-[0.625rem] font-bold"
                       style={{
                         backgroundColor: `${CORES_CLASSE[item.classe as Classe]}73`,
                         color:
@@ -109,14 +109,14 @@ export function TopAtivosTable() {
                   <td className="px-1.5 py-2.5 align-top">
                     <span
                       className={cn(
-                        'inline-flex whitespace-nowrap rounded-full px-1.5 py-0.5 text-[10px] font-bold',
+                        'inline-flex whitespace-nowrap rounded-full px-1.5 py-0.5 text-[0.625rem] font-bold',
                         classeDias(item.diasEmAberto),
                       )}
                     >
                       {item.diasEmAberto}d
                     </span>
                   </td>
-                  <td className="max-w-[220px] px-1.5 py-2.5 align-top text-[11.5px] leading-snug text-text">
+                  <td className="max-w-[220px] px-1.5 py-2.5 align-top text-[0.71875rem] leading-snug text-text">
                     {item.recomendacao ?? '—'}
                   </td>
                 </tr>

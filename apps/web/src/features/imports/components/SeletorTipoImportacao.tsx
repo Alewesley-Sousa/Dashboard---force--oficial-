@@ -228,7 +228,7 @@ function CardTipoGrid({
         {!ativo && temArquivo && contagem !== undefined && contagem > 0 && (
           <span
             className={cn(
-              'rounded-full px-1.5 py-0.5 text-[9px] font-bold',
+              'rounded-full px-1.5 py-0.5 text-[0.5625rem] font-bold',
               opcao.corBg,
               opcao.cor,
             )}
@@ -242,13 +242,13 @@ function CardTipoGrid({
       <div className="flex flex-col gap-0.5">
         <span
           className={cn(
-            'text-[12.5px] font-bold transition-colors',
+            'text-[0.78125rem] font-bold transition-colors',
             ativo ? opcao.cor : 'text-text',
           )}
         >
           {opcao.titulo}
         </span>
-        <span className="line-clamp-2 text-[10px] leading-snug text-text-ter">
+        <span className="line-clamp-2 text-[0.625rem] leading-snug text-text-ter">
           {opcao.descricao}
         </span>
       </div>
@@ -261,7 +261,7 @@ function CardTipoGrid({
               e.stopPropagation();
               onVerTemplate();
             }}
-            className="group/tpl flex items-center gap-1 text-[9px] font-semibold text-[#217346] transition hover:underline"
+            className="group/tpl flex items-center gap-1 text-[0.5625rem] font-semibold text-[#217346] transition hover:underline"
           >
             <FileSpreadsheet size={9} />
             Template
@@ -271,12 +271,12 @@ function CardTipoGrid({
             />
           </span>
         ) : (
-          <span className="text-[9px] text-text-ter">—</span>
+          <span className="text-[0.5625rem] text-text-ter">—</span>
         )}
 
         <span
           className={cn(
-            'text-[8.5px] font-bold uppercase tracking-wider transition',
+            'text-[0.53125rem] font-bold uppercase tracking-wider transition',
             ativo ? opcao.cor : 'text-text-ter',
           )}
         >
@@ -313,10 +313,10 @@ function HeaderSeletor({
           <Sparkles size={15} />
         </div>
         <div>
-          <h3 className="text-[12.5px] font-bold text-text">
+          <h3 className="text-[0.78125rem] font-bold text-text">
             O que você quer importar?
           </h3>
-          <p className="mt-0.5 flex items-center gap-1 text-[10.5px] text-text-ter">
+          <p className="mt-0.5 flex items-center gap-1 text-[0.65625rem] text-text-ter">
             <Icone size={10} className={tipoSelecionado.cor} />
             Selecionado:{' '}
             <strong className={tipoSelecionado.cor}>
@@ -326,7 +326,7 @@ function HeaderSeletor({
         </div>
       </div>
 
-      <div className="flex shrink-0 items-center gap-1 rounded-full bg-subcard px-2 py-1 text-[9px] font-semibold text-text-ter">
+      <div className="flex shrink-0 items-center gap-1 rounded-full bg-subcard px-2 py-1 text-[0.5625rem] font-semibold text-text-ter">
         <Zap size={9} className="text-accent" />
         {totalDisponivel} tipos
       </div>
@@ -371,12 +371,12 @@ function FooterSeletor({
       </div>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <span className="text-[10.5px] font-semibold text-text">
+        <span className="text-[0.65625rem] font-semibold text-text">
           {temArquivo && contagem !== undefined
             ? `Pronto para importar ${tipoSelecionado.label.toLowerCase()} (${contagem} linha${contagem !== 1 ? 's' : ''})`
             : `Pronto para importar ${tipoSelecionado.label.toLowerCase()}`}
         </span>
-        <span className="truncate text-[9px] text-text-ter">
+        <span className="truncate text-[0.5625rem] text-text-ter">
           {temArquivo
             ? 'Clique em "Importar" para executar'
             : 'Selecione um arquivo na zona acima'}

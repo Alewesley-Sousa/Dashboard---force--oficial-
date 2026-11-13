@@ -236,7 +236,7 @@ export function FieldDatePicker({
 
   return (
     <div className={cn('flex flex-col gap-1', className)}>
-      <label className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.05em] text-text-sec">
+      <label className="flex items-center gap-1 text-[0.6875rem] font-semibold uppercase tracking-[0.05em] text-text-sec">
         {label}
         {obrigatorio && <span className="text-d">*</span>}
       </label>
@@ -320,7 +320,7 @@ export function FieldDatePicker({
                     setModoNav((m) => (m === 'meses' ? 'dias' : 'meses'))
                   }
                   className={cn(
-                    'rounded px-2 py-0.5 text-[12px] font-bold transition',
+                    'rounded px-2 py-0.5 text-[0.75rem] font-bold transition',
                     modoNav === 'meses'
                       ? 'bg-accent text-white'
                       : 'text-text hover:bg-hover',
@@ -334,7 +334,7 @@ export function FieldDatePicker({
                     setModoNav((m) => (m === 'anos' ? 'dias' : 'anos'))
                   }
                   className={cn(
-                    'rounded px-2 py-0.5 text-[12px] font-bold transition',
+                    'rounded px-2 py-0.5 text-[0.75rem] font-bold transition',
                     modoNav === 'anos'
                       ? 'bg-accent text-white'
                       : 'text-text hover:bg-hover',
@@ -372,7 +372,7 @@ export function FieldDatePicker({
                     {DIAS_SEMANA.map((d) => (
                       <div
                         key={d}
-                        className="py-1 text-center text-[9px] font-bold uppercase tracking-wider text-text-ter"
+                        className="py-1 text-center text-[0.5625rem] font-bold uppercase tracking-wider text-text-ter"
                       >
                         {d}
                       </div>
@@ -395,7 +395,7 @@ export function FieldDatePicker({
                           onClick={() => selecionarDia(data)}
                           disabled={!!foraDoRange}
                           className={cn(
-                            'relative flex h-8 w-8 items-center justify-center rounded-md text-[11px] font-medium transition',
+                            'relative flex h-8 w-8 items-center justify-center rounded-md text-[0.6875rem] font-medium transition',
                             !noMes && 'opacity-40',
                             ehSelecionado
                               ? 'bg-accent text-white shadow-md'
@@ -423,7 +423,7 @@ export function FieldDatePicker({
                       type="button"
                       onClick={() => selecionarMes(i)}
                       className={cn(
-                        'rounded-md py-2 text-[12px] font-semibold transition',
+                        'rounded-md py-2 text-[0.75rem] font-semibold transition',
                         i === mesReferencia.getMonth()
                           ? 'bg-accent text-white'
                           : 'text-text hover:bg-hover',
@@ -444,7 +444,7 @@ export function FieldDatePicker({
                       type="button"
                       onClick={() => selecionarAno(ano)}
                       className={cn(
-                        'rounded-md py-2 text-[12px] font-semibold transition',
+                        'rounded-md py-2 text-[0.75rem] font-semibold transition',
                         ano === mesReferencia.getFullYear()
                           ? 'bg-accent text-white'
                           : ano === hoje.getFullYear()
@@ -464,17 +464,17 @@ export function FieldDatePicker({
               <button
                 type="button"
                 onClick={irParaHoje}
-                className="text-[10.5px] font-semibold text-accent transition hover:underline"
+                className="text-[0.65625rem] font-semibold text-accent transition hover:underline"
               >
                 Hoje
               </button>
-              <span className="text-[9.5px] text-text-ter">
+              <span className="text-[0.59375rem] text-text-ter">
                 {value ? `Selecionado: ${valorFormatado}` : 'Nenhuma data'}
               </span>
               <button
                 type="button"
                 onClick={() => setAberto(false)}
-                className="rounded px-2 py-0.5 text-[10.5px] font-semibold text-text-sec transition hover:bg-hover"
+                className="rounded px-2 py-0.5 text-[0.65625rem] font-semibold text-text-sec transition hover:bg-hover"
               >
                 Fechar
               </button>
@@ -483,9 +483,9 @@ export function FieldDatePicker({
         )}
       </div>
 
-      {erro && <span className="text-[11px] font-medium text-d">{erro}</span>}
+      {erro && <span className="text-[0.6875rem] font-medium text-d">{erro}</span>}
       {!erro && helpText && (
-        <span className="text-[11px] text-text-ter">{helpText}</span>
+        <span className="text-[0.6875rem] text-text-ter">{helpText}</span>
       )}
 
       {/* Keyframes (injetados uma vez) */}

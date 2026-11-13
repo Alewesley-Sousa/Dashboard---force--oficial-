@@ -29,14 +29,14 @@ export function HistoricoImports({ historico, onLimpar }: Props) {
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-1.5">
           <History size={11} className="text-text-ter" />
-          <span className="text-[10px] font-bold uppercase tracking-[0.06em] text-text-ter">
+          <span className="text-[0.625rem] font-bold uppercase tracking-[0.06em] text-text-ter">
             Histórico desta sessão ({historico.length})
           </span>
         </div>
         <button
           type="button"
           onClick={onLimpar}
-          className="flex items-center gap-1 rounded border border-border px-2 py-0.5 text-[10px] font-semibold text-text-sec transition hover:border-d hover:bg-d hover:text-white"
+          className="flex items-center gap-1 rounded border border-border px-2 py-0.5 text-[0.625rem] font-semibold text-text-sec transition hover:border-d hover:bg-d hover:text-white"
         >
           <Trash2 size={9} />
           Limpar
@@ -73,14 +73,14 @@ export function HistoricoImports({ historico, onLimpar }: Props) {
 
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
-                    <span className="truncate text-[12px] font-semibold text-text">
+                    <span className="truncate text-[0.75rem] font-semibold text-text">
                       {item.arquivo}
                     </span>
-                    <span className="rounded bg-subcard px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase text-text-ter">
+                    <span className="rounded bg-subcard px-1.5 py-0.5 font-mono text-[0.5625rem] font-bold uppercase text-text-ter">
                       {item.tipo === 'tudo' ? 'Tudo' : item.tipo}
                     </span>
                   </div>
-                  <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[10px] text-text-ter">
+                  <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[0.625rem] text-text-ter">
                     <span className="flex items-center gap-1">
                       <Clock size={9} />
                       {formatarDataHora(item.data)}

@@ -20,7 +20,7 @@ export function ControlesZoom({
       <button type="button" onClick={onZoomOut} className="flex h-7 w-7 pointer-coarse:h-10 pointer-coarse:w-10 items-center justify-center rounded text-text-sec transition hover:bg-hover hover:text-text" title="Diminuir zoom" aria-label="Diminuir zoom">
         <ZoomOut size={14} />
       </button>
-      <span className="min-w-[42px] text-center text-[10px] font-bold text-text">{Math.round(zoom * 100)}%</span>
+      <span className="min-w-[42px] text-center text-[0.625rem] font-bold text-text">{Math.round(zoom * 100)}%</span>
       <button type="button" onClick={onZoomIn} className="flex h-7 w-7 pointer-coarse:h-10 pointer-coarse:w-10 items-center justify-center rounded text-text-sec transition hover:bg-hover hover:text-text" title="Aumentar zoom" aria-label="Aumentar zoom">
         <ZoomIn size={14} />
       </button>

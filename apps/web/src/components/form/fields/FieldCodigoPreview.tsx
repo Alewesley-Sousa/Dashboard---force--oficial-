@@ -20,7 +20,7 @@ export function FieldCodigoPreview({
 }: Props) {
   return (
     <div className={cn('flex flex-col gap-1', className)}>
-      <label className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.05em] text-text-sec">
+      <label className="flex items-center gap-1 text-[0.6875rem] font-semibold uppercase tracking-[0.05em] text-text-sec">
         {label}
       </label>
 
@@ -49,15 +49,15 @@ export function FieldCodigoPreview({
           <Loader2 size={14} className="animate-spin text-text-ter" />
         )}
         {!carregando && codigo && (
-          <span className="rounded-full bg-accent/15 px-2 py-0.5 text-[9.5px] font-bold uppercase tracking-wider text-accent">
+          <span className="rounded-full bg-accent/15 px-2 py-0.5 text-[0.59375rem] font-bold uppercase tracking-wider text-accent">
             Auto
           </span>
         )}
       </div>
 
-      {erro && <span className="text-[11px] font-medium text-d">{erro}</span>}
+      {erro && <span className="text-[0.6875rem] font-medium text-d">{erro}</span>}
       {!erro && helpText && (
-        <span className="text-[11px] text-text-ter">{helpText}</span>
+        <span className="text-[0.6875rem] text-text-ter">{helpText}</span>
       )}
     </div>
   );

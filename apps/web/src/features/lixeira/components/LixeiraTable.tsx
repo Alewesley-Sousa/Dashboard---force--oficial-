@@ -83,15 +83,15 @@ function EmptyState({ tipo }: { tipo: TipoLixeira }) {
         <Icone size={32} />
       </div>
       <div className="text-center">
-        <p className="text-[14px] font-semibold text-text">
+        <p className="text-[0.875rem] font-semibold text-text">
           Lixeira vazia
         </p>
-        <p className="mt-1 max-w-[320px] text-[11.5px] leading-snug text-text-ter">
+        <p className="mt-1 max-w-[320px] text-[0.71875rem] leading-snug text-text-ter">
           Nenhum {config.label.toLowerCase()} foi excluído ainda. Quando você
           excluir algo, ele aparece aqui e pode ser restaurado.
         </p>
       </div>
-      <div className="mt-2 flex items-center gap-1.5 rounded-full bg-subcard px-3 py-1.5 text-[10px] text-text-ter">
+      <div className="mt-2 flex items-center gap-1.5 rounded-full bg-subcard px-3 py-1.5 text-[0.625rem] text-text-ter">
         <Inbox size={10} />
         <span>Soft delete · nada é perdido</span>
       </div>
@@ -135,7 +135,7 @@ function ItemExpandido({
 
   if (entradas.length === 0) {
     return (
-      <div className="p-3 text-[11px] italic text-text-ter">
+      <div className="p-3 text-[0.6875rem] italic text-text-ter">
         Sem detalhes adicionais
       </div>
     );
@@ -150,17 +150,17 @@ function ItemExpandido({
             ENTIDADES_CONFIG[tipo].cor.replace('text-', 'bg-'),
           )}
         />
-        <span className="text-[9px] font-bold uppercase tracking-[0.06em] text-text-ter">
+        <span className="text-[0.5625rem] font-bold uppercase tracking-[0.06em] text-text-ter">
           Detalhes do {ENTIDADES_CONFIG[tipo].label.toLowerCase()}
         </span>
       </div>
       <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-4">
         {entradas.map(([chave, valor]) => (
           <div key={chave} className="flex flex-col">
-            <span className="text-[9px] font-bold uppercase tracking-wider text-text-ter">
+            <span className="text-[0.5625rem] font-bold uppercase tracking-wider text-text-ter">
               {chave}
             </span>
-            <span className="truncate text-[11px] text-text">
+            <span className="truncate text-[0.6875rem] text-text">
               {String(valor)}
             </span>
           </div>
@@ -220,19 +220,19 @@ export function LixeiraTable({
           <thead className="sticky top-0 z-10 bg-subcard">
             <tr className="border-b border-border">
               <th className="w-8 px-2 py-2.5" />
-              <th className="px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.06em] text-text-sec">
+              <th className="px-3 py-2.5 text-left text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">
                 Código
               </th>
-              <th className="px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.06em] text-text-sec">
+              <th className="px-3 py-2.5 text-left text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">
                 {config.coluna2}
               </th>
-              <th className="px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.06em] text-text-sec">
+              <th className="px-3 py-2.5 text-left text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">
                 {config.coluna3}
               </th>
-              <th className="px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.06em] text-text-sec">
+              <th className="px-3 py-2.5 text-left text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">
                 Excluído
               </th>
-              <th className="px-3 py-2.5 text-right text-[10px] font-semibold uppercase tracking-[0.06em] text-text-sec">
+              <th className="px-3 py-2.5 text-right text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">
                 Ação
               </th>
             </tr>
@@ -265,19 +265,19 @@ export function LixeiraTable({
                         <ChevronRight size={12} className="text-text-ter" />
                       )}
                     </td>
-                    <td className="px-3 py-2.5 font-mono text-[11px] font-bold text-text">
+                    <td className="px-3 py-2.5 font-mono text-[0.6875rem] font-bold text-text">
                       {item.codigo}
                     </td>
-                    <td className="max-w-[200px] truncate px-3 py-2.5 text-[11.5px] text-text-sec">
+                    <td className="max-w-[200px] truncate px-3 py-2.5 text-[0.71875rem] text-text-sec">
                       {item.detalhes?.[config.coluna2] ?? '—'}
                     </td>
-                    <td className="max-w-[200px] truncate px-3 py-2.5 text-[11.5px] text-text-sec">
+                    <td className="max-w-[200px] truncate px-3 py-2.5 text-[0.71875rem] text-text-sec">
                       {item.detalhes?.[config.coluna3] ?? '—'}
                     </td>
                     <td className="px-3 py-2.5">
                       <span
                         className={cn(
-                          'inline-flex items-center gap-1 rounded-full bg-subcard px-2 py-0.5 text-[10px] font-semibold',
+                          'inline-flex items-center gap-1 rounded-full bg-subcard px-2 py-0.5 text-[0.625rem] font-semibold',
                           corTempo,
                         )}
                       >
@@ -295,7 +295,7 @@ export function LixeiraTable({
                           }}
                           disabled={!!restaurando}
                           className={cn(
-                            'flex items-center gap-1 rounded-md border border-a/30 bg-a/[0.06] px-2 py-1 text-[10.5px] font-semibold text-[#376F51] transition-all',
+                            'flex items-center gap-1 rounded-md border border-a/30 bg-a/[0.06] px-2 py-1 text-[0.65625rem] font-semibold text-[#376F51] transition-all',
                             'hover:border-a hover:bg-a hover:text-white hover:scale-105',
                             'disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100',
                           )}

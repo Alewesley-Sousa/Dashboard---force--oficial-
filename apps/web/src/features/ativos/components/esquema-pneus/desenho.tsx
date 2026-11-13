@@ -429,9 +429,9 @@ export function PneuRealista({ pneu, size = 80 }: { pneu: Pneu; size?: number })
       </svg>
 
       <div className="flex flex-col items-center">
-        <span className="text-[11px] font-bold text-text">{pneu.codigo}</span>
+        <span className="text-[0.6875rem] font-bold text-text">{pneu.codigo}</span>
         {pneu.sulco_atual && (
-          <span className="text-[9px] font-medium" style={{ color: paleta.text }}>
+          <span className="text-[0.5625rem] font-medium" style={{ color: paleta.text }}>
             {pneu.sulco_atual}mm
           </span>
         )}

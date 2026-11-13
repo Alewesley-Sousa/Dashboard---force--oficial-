@@ -102,8 +102,8 @@ function CardEntidade({
         </div>
 
         <div className="flex min-w-0 flex-1 flex-col">
-          <span className="text-[12px] font-bold text-text">{config.label}</span>
-          <span className="text-[10px] text-text-ter">
+          <span className="text-[0.75rem] font-bold text-text">{config.label}</span>
+          <span className="text-[0.625rem] text-text-ter">
             {totalProcessados} linha{totalProcessados !== 1 ? 's' : ''} processada
             {totalProcessados !== 1 ? 's' : ''}
           </span>
@@ -111,25 +111,25 @@ function CardEntidade({
 
         <div className="flex shrink-0 items-center gap-2">
           {resumo.criados > 0 && (
-            <span className="flex items-center gap-1 rounded-full bg-a/15 px-2 py-0.5 text-[10px] font-bold text-[#376F51]">
+            <span className="flex items-center gap-1 rounded-full bg-a/15 px-2 py-0.5 text-[0.625rem] font-bold text-[#376F51]">
               <Plus size={9} />
               {resumo.criados}
             </span>
           )}
           {resumo.atualizados > 0 && (
-            <span className="flex items-center gap-1 rounded-full bg-accent/15 px-2 py-0.5 text-[10px] font-bold text-accent">
+            <span className="flex items-center gap-1 rounded-full bg-accent/15 px-2 py-0.5 text-[0.625rem] font-bold text-accent">
               <RefreshCw size={9} />
               {resumo.atualizados}
             </span>
           )}
           {resumo.ignorados > 0 && (
-            <span className="flex items-center gap-1 rounded-full bg-c/15 px-2 py-0.5 text-[10px] font-bold text-[#8F6D2E]">
+            <span className="flex items-center gap-1 rounded-full bg-c/15 px-2 py-0.5 text-[0.625rem] font-bold text-[#8F6D2E]">
               <XCircle size={9} />
               {resumo.ignorados}
             </span>
           )}
           {temErros && (
-            <span className="flex items-center gap-1 rounded-full bg-d/15 px-2 py-0.5 text-[10px] font-bold text-d">
+            <span className="flex items-center gap-1 rounded-full bg-d/15 px-2 py-0.5 text-[0.625rem] font-bold text-d">
               <AlertTriangle size={9} />
               {totalErros}
             </span>
@@ -147,7 +147,7 @@ function CardEntidade({
           {/* Stats resumidos */}
           <div className="grid grid-cols-4 gap-2 px-3 py-2">
             <div className="rounded border border-border-sub bg-card px-2 py-1.5">
-              <span className="block text-[9px] font-bold uppercase tracking-wider text-text-ter">
+              <span className="block text-[0.5625rem] font-bold uppercase tracking-wider text-text-ter">
                 Criados
               </span>
               <span className="block text-sm font-bold text-[#376F51]">
@@ -155,7 +155,7 @@ function CardEntidade({
               </span>
             </div>
             <div className="rounded border border-border-sub bg-card px-2 py-1.5">
-              <span className="block text-[9px] font-bold uppercase tracking-wider text-text-ter">
+              <span className="block text-[0.5625rem] font-bold uppercase tracking-wider text-text-ter">
                 Atualizados
               </span>
               <span className="block text-sm font-bold text-accent">
@@ -163,7 +163,7 @@ function CardEntidade({
               </span>
             </div>
             <div className="rounded border border-border-sub bg-card px-2 py-1.5">
-              <span className="block text-[9px] font-bold uppercase tracking-wider text-text-ter">
+              <span className="block text-[0.5625rem] font-bold uppercase tracking-wider text-text-ter">
                 Ignorados
               </span>
               <span className="block text-sm font-bold text-[#8F6D2E]">
@@ -171,7 +171,7 @@ function CardEntidade({
               </span>
             </div>
             <div className="rounded border border-border-sub bg-card px-2 py-1.5">
-              <span className="block text-[9px] font-bold uppercase tracking-wider text-text-ter">
+              <span className="block text-[0.5625rem] font-bold uppercase tracking-wider text-text-ter">
                 Erros
               </span>
               <span className="block text-sm font-bold text-d">{totalErros}</span>
@@ -253,10 +253,10 @@ export function ResumoImport({ item }: Props) {
           )}
         </div>
         <div className="flex min-w-0 flex-1 flex-col">
-          <span className="text-[13px] font-bold text-text">
+          <span className="text-[0.8125rem] font-bold text-text">
             {item.sucesso ? 'Importação concluída' : 'Importação com erros'}
           </span>
-          <div className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[10.5px] text-text-ter">
+          <div className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[0.65625rem] text-text-ter">
             <span className="flex items-center gap-1">
               <Clock size={10} />
               {formatarDataHora(item.data)}
@@ -272,7 +272,7 @@ export function ResumoImport({ item }: Props) {
         <div className="rounded-lg border border-a/30 bg-a/[0.04] p-2.5">
           <div className="flex items-center gap-1">
             <Plus size={10} className="text-[#376F51]" />
-            <span className="text-[9px] font-bold uppercase tracking-wider text-text-ter">
+            <span className="text-[0.5625rem] font-bold uppercase tracking-wider text-text-ter">
               Criados
             </span>
           </div>
@@ -283,7 +283,7 @@ export function ResumoImport({ item }: Props) {
         <div className="rounded-lg border border-accent/30 bg-accent/[0.04] p-2.5">
           <div className="flex items-center gap-1">
             <RefreshCw size={10} className="text-accent" />
-            <span className="text-[9px] font-bold uppercase tracking-wider text-text-ter">
+            <span className="text-[0.5625rem] font-bold uppercase tracking-wider text-text-ter">
               Atualizados
             </span>
           </div>
@@ -294,7 +294,7 @@ export function ResumoImport({ item }: Props) {
         <div className="rounded-lg border border-c/30 bg-c/[0.04] p-2.5">
           <div className="flex items-center gap-1">
             <XCircle size={10} className="text-[#8F6D2E]" />
-            <span className="text-[9px] font-bold uppercase tracking-wider text-text-ter">
+            <span className="text-[0.5625rem] font-bold uppercase tracking-wider text-text-ter">
               Ignorados
             </span>
           </div>
@@ -305,7 +305,7 @@ export function ResumoImport({ item }: Props) {
         <div className="rounded-lg border border-d/30 bg-d/[0.04] p-2.5">
           <div className="flex items-center gap-1">
             <AlertTriangle size={10} className="text-d" />
-            <span className="text-[9px] font-bold uppercase tracking-wider text-text-ter">
+            <span className="text-[0.5625rem] font-bold uppercase tracking-wider text-text-ter">
               Erros
             </span>
           </div>
@@ -317,7 +317,7 @@ export function ResumoImport({ item }: Props) {
       <div className="flex flex-col gap-2">
         <div className="flex items-center gap-1.5">
           <TrendingUp size={11} className="text-text-ter" />
-          <span className="text-[10px] font-bold uppercase tracking-[0.06em] text-text-ter">
+          <span className="text-[0.625rem] font-bold uppercase tracking-[0.06em] text-text-ter">
             Detalhes por entidade
           </span>
         </div>

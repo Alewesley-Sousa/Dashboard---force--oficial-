@@ -139,7 +139,7 @@ function CardAlvo({
       <div className="flex min-w-0 flex-1 flex-col">
         <span
           className={cn(
-            'text-[10px] font-bold uppercase tracking-[0.06em]',
+            'text-[0.625rem] font-bold uppercase tracking-[0.06em]',
             ativo
               ? ehAtivo
                 ? 'text-accent'
@@ -149,12 +149,12 @@ function CardAlvo({
         >
           {ehAtivo ? 'Ativo (veículo)' : 'Sub-ativo (item)'}
         </span>
-        <span className="truncate text-[13px] font-bold text-text">
+        <span className="truncate text-[0.8125rem] font-bold text-text">
           {ehAtivo
             ? 'Avaria, vistoria ou manutenção no veículo'
             : 'Item vinculado ao veículo'}
         </span>
-        <span className="truncate text-[10.5px] text-text-ter">{descricao}</span>
+        <span className="truncate text-[0.65625rem] text-text-ter">{descricao}</span>
       </div>
 
       {ativo && (
@@ -175,7 +175,7 @@ function CardAlvo({
       )}
 
       {codigo && (
-        <div className="absolute bottom-1 right-2 rounded bg-card px-1.5 py-0.5 font-mono text-[9px] font-bold text-text-ter shadow-sm">
+        <div className="absolute bottom-1 right-2 rounded bg-card px-1.5 py-0.5 font-mono text-[0.5625rem] font-bold text-text-ter shadow-sm">
           {codigo}
         </div>
       )}
@@ -282,7 +282,7 @@ export function EventoForm({
 
             {/* Toggle Ativo / Sub-ativo */}
             <div className="flex flex-col gap-2">
-              <label className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.05em] text-text-sec">
+              <label className="flex items-center gap-1.5 text-[0.6875rem] font-semibold uppercase tracking-[0.05em] text-text-sec">
                 <Activity size={12} className="text-accent" />
                 Aponta para
                 <span className="text-d">*</span>
@@ -358,10 +358,10 @@ export function EventoForm({
                   <IconeTipo size={16} />
                 </div>
                 <div className="flex flex-col">
-                  <span className="text-[9px] font-bold uppercase tracking-wider text-text-ter">
+                  <span className="text-[0.5625rem] font-bold uppercase tracking-wider text-text-ter">
                     Tipo selecionado
                   </span>
-                  <span className="text-[12px] font-semibold text-text">
+                  <span className="text-[0.75rem] font-semibold text-text">
                     {tipoEvento}
                   </span>
                 </div>
@@ -396,7 +396,7 @@ export function EventoForm({
                     alvo === 'ativo' ? 'text-accent' : 'text-[#04B2D9]'
                   }
                 />
-                <span className="text-[11px] text-text-sec">
+                <span className="text-[0.6875rem] text-text-sec">
                   Evento será registrado em{' '}
                   <strong className="text-text">{alvoCodigo}</strong>
                 </span>
@@ -451,7 +451,7 @@ export function EventoForm({
           <div className="rounded-xl border border-border-sub bg-subcard/50 p-3">
             <div className="mb-2 flex items-center gap-1.5">
               <ClipboardList size={12} className="text-accent" />
-              <span className="text-[10px] font-bold uppercase tracking-[0.06em] text-text-ter">
+              <span className="text-[0.625rem] font-bold uppercase tracking-[0.06em] text-text-ter">
                 Análise técnica
               </span>
             </div>
@@ -518,7 +518,7 @@ export function EventoForm({
               helpText="Aberto, Em andamento, Resolvido, Cancelado..."
             />
             <div className="flex flex-col gap-1.5">
-              <label className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.05em] text-text-sec">
+              <label className="flex items-center gap-1.5 text-[0.6875rem] font-semibold uppercase tracking-[0.05em] text-text-sec">
                 <User size={12} className="text-accent" />
                 Validado por
               </label>
@@ -528,13 +528,13 @@ export function EventoForm({
                 onChange={(e) => set('validado_por', e.target.value)}
                 placeholder="Quem validou o evento"
                 className={cn(
-                  'rounded-lg border bg-card px-3 py-2.5 text-[13px] text-text placeholder:text-text-ter',
+                  'rounded-lg border bg-card px-3 py-2.5 text-[0.8125rem] text-text placeholder:text-text-ter',
                   'focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20',
                   err.validado_por ? 'border-d' : 'border-border',
                 )}
               />
               {err.validado_por && (
-                <span className="text-[11px] font-medium text-d">
+                <span className="text-[0.6875rem] font-medium text-d">
                   {err.validado_por}
                 </span>
               )}
@@ -543,7 +543,7 @@ export function EventoForm({
 
           {/* Evidência */}
           <div className="flex flex-col gap-1.5">
-            <label className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.05em] text-text-sec">
+            <label className="flex items-center gap-1.5 text-[0.6875rem] font-semibold uppercase tracking-[0.05em] text-text-sec">
               <LinkIcon size={12} className="text-accent" />
               Link de evidência
             </label>
@@ -553,13 +553,13 @@ export function EventoForm({
               onChange={(e) => set('evidencia_link', e.target.value)}
               placeholder="https://... (foto, PDF, vídeo, documento)"
               className={cn(
-                'rounded-lg border bg-card px-3 py-2.5 text-[13px] text-text placeholder:text-text-ter',
+                'rounded-lg border bg-card px-3 py-2.5 text-[0.8125rem] text-text placeholder:text-text-ter',
                 'focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20',
                 err.evidencia_link ? 'border-d' : 'border-border',
               )}
             />
             {err.evidencia_link && (
-              <span className="text-[11px] font-medium text-d">
+              <span className="text-[0.6875rem] font-medium text-d">
                 {err.evidencia_link}
               </span>
             )}

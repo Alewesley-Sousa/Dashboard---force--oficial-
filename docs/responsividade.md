@@ -1,0 +1,33 @@
+# Responsividade — padrões e checklist
+
+Mobile-first com Tailwind 4: o estilo base é o do celular; `sm:`, `md:`, `lg:` só acrescentam.
+
+## Padrões do projeto
+
+| Necessidade | Como fazer |
+|---|---|
+| Navegação | Abaixo de `lg` a sidebar é gaveta (`useMenuStore`, classe `body.menu-aberto`). Variante `expandida:` = fixada (desktop) ou gaveta aberta. |
+| Altura de tela | `h-dvh` / `max-h-[90dvh]`, nunca `vh` (barra de endereço do celular). |
+| Notch do iPhone | `viewport-fit=cover` + `env(safe-area-inset-*)` (AppShell e modais). |
+| Layout que depende do espaço disponível | Container Queries: pai com `@container`, filho com `@md:`, `@3xl:`… Não use `container-type` em um ancestral de elementos `fixed` (ele os prende dentro do contêiner). |
+| Tabela com muitas colunas | `className="tabela-cartoes …"` + `ref={useRotulosTabela()}`. Abaixo de `md` vira lista de cartões. Não use com `colSpan` (ex.: Lixeira). |
+| Modal | `AnimatedModal` já encosta embaixo no celular. Em modais próprios: `items-end sm:items-center`, `rounded-t-xl sm:rounded-xl`. |
+| Botões só de ícone | `h-7 w-7 pointer-coarse:h-10 pointer-coarse:w-10` (40px no toque). |
+| Tamanho de texto | `text-[0.6875rem]` (rem), não px. |
+| Larguras | `min-w-0`, `flex-1`, `w-full`, `max-w-[…rem]`; evite `w-[Npx]` fixo. O conteúdo das páginas é limitado a `112rem` no AppShell. |
+
+## Checklist por largura
+
+Testar no DevTools (modo dispositivo) e, ao final, em um iPhone/Android reais.
+
+| Largura | Verificar |
+|---|---|
+| 320 px | Sem rolagem horizontal da página; busca do topo cabe; gaveta abre/fecha; botões do rodapé dos modais visíveis |
+| 375–430 px | Tabelas como cartões; filtros empilham; alvos de toque ≥ 40 px; teclado virtual não cobre o campo ativo |
+| 768 px | Gaveta ainda ativa; tabelas voltam ao formato de tabela; modais centralizados |
+| 1024 px | Sidebar fina fixa aparece; painel em 2 colunas onde cabe |
+| 1366–1440 px | Sem regressão visual em relação ao desktop original |
+| 1920 px | Densidade confortável |
+| 2560 px+ | Conteúdo centralizado e limitado (não estica) |
+
+Transversais: rotação retrato ↔ paisagem; zoom 200 %; navegação só por teclado e por toque (nada depende de hover); tema claro e escuro; Chrome, Safari, Firefox e Edge.

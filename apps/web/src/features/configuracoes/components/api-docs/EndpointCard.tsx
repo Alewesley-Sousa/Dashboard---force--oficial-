@@ -8,7 +8,7 @@ import { TestarEndpoint } from './TestarEndpoint';
 /** Mostra a rota destacando os parâmetros (`:codigo`). */
 function Rota({ rota }: { rota: string }) {
   return (
-    <code className="min-w-0 truncate font-mono text-[11px] text-text">
+    <code className="min-w-0 truncate font-mono text-[0.6875rem] text-text">
       {rota.split(/(:[A-Za-z]+)/g).map((parte, i) =>
         parte.startsWith(':') ? (
           <span key={i} className="rounded bg-accent/10 px-0.5 text-accent">{parte}</span>
@@ -23,19 +23,19 @@ function Rota({ rota }: { rota: string }) {
 function Tabela({ titulo, params }: { titulo: string; params: Param[] }) {
   return (
     <div>
-      <div className="mb-1 text-[9px] font-bold uppercase tracking-wider text-text-ter">{titulo}</div>
+      <div className="mb-1 text-[0.5625rem] font-bold uppercase tracking-wider text-text-ter">{titulo}</div>
       <div className="overflow-hidden rounded border border-border-sub">
         {params.map((p, i) => (
           <div
             key={p.nome}
             className={cn('flex flex-wrap items-baseline gap-x-2 gap-y-0.5 px-2 py-1.5', i > 0 && 'border-t border-border-sub')}
           >
-            <code className="font-mono text-[10px] font-semibold text-accent">{p.nome}</code>
-            <span className="text-[9px] text-text-ter">{p.tipo}</span>
+            <code className="font-mono text-[0.625rem] font-semibold text-accent">{p.nome}</code>
+            <span className="text-[0.5625rem] text-text-ter">{p.tipo}</span>
             {p.obrigatorio && (
-              <span className="rounded bg-d/10 px-1 text-[8px] font-bold uppercase text-d">obrigatório</span>
+              <span className="rounded bg-d/10 px-1 text-[0.5rem] font-bold uppercase text-d">obrigatório</span>
             )}
-            {p.desc && <span className="basis-full text-[10px] leading-snug text-text-sec sm:basis-auto">{p.desc}</span>}
+            {p.desc && <span className="basis-full text-[0.625rem] leading-snug text-text-sec sm:basis-auto">{p.desc}</span>}
           </div>
         ))}
       </div>
@@ -59,7 +59,7 @@ function BotaoCopiar({ texto, rotulo, icone }: { texto: string; rotulo: string; 
     <button
       type="button"
       onClick={copiar}
-      className="flex items-center gap-1 rounded border border-border bg-card px-2 py-1 text-[9.5px] font-semibold text-text-sec transition hover:border-accent hover:text-accent"
+      className="flex items-center gap-1 rounded border border-border bg-card px-2 py-1 text-[0.59375rem] font-semibold text-text-sec transition hover:border-accent hover:text-accent"
     >
       {copiado ? <Check size={10} className="text-[#376F51]" /> : icone}
       {copiado ? 'Copiado' : rotulo}
@@ -96,7 +96,7 @@ export function EndpointCard({ ep, base, mode, aberto, onToggle }: Props) {
         className={cn('flex w-full gap-2 px-3 py-2.5 text-left', mode === 'grid' ? 'flex-col items-stretch' : 'items-center')}
       >
         <div className="flex min-w-0 items-center gap-2">
-          <span className={cn('w-12 shrink-0 rounded px-1 py-0.5 text-center text-[9px] font-bold', COR_METODO[ep.metodo])}>
+          <span className={cn('w-12 shrink-0 rounded px-1 py-0.5 text-center text-[0.5625rem] font-bold', COR_METODO[ep.metodo])}>
             {ep.metodo}
           </span>
           <Rota rota={ep.rota} />
@@ -104,7 +104,7 @@ export function EndpointCard({ ep, base, mode, aberto, onToggle }: Props) {
             <ChevronDown size={12} className={cn('ml-auto shrink-0 text-text-ter transition-transform', aberto && 'rotate-180')} />
           )}
         </div>
-        <span className={cn('text-[10.5px] text-text-sec', mode === 'grid' ? 'line-clamp-2' : 'min-w-0 flex-1 truncate')}>
+        <span className={cn('text-[0.65625rem] text-text-sec', mode === 'grid' ? 'line-clamp-2' : 'min-w-0 flex-1 truncate')}>
           {ep.resumo}
         </span>
         {mode === 'list' && (
@@ -114,11 +114,11 @@ export function EndpointCard({ ep, base, mode, aberto, onToggle }: Props) {
 
       {aberto && (
         <div className="flex flex-col gap-3 border-t border-border-sub px-3 py-3">
-          {ep.desc && <p className="text-[11px] leading-snug text-text-sec">{ep.desc}</p>}
-          {ep.nota && <p className="rounded bg-c/10 px-2 py-1 text-[10px] text-[#8F6D2E]">{ep.nota}</p>}
+          {ep.desc && <p className="text-[0.6875rem] leading-snug text-text-sec">{ep.desc}</p>}
+          {ep.nota && <p className="rounded bg-c/10 px-2 py-1 text-[0.625rem] text-[#8F6D2E]">{ep.nota}</p>}
 
           <div className="flex flex-wrap items-center gap-1.5 rounded border border-border-sub bg-subcard px-2 py-1.5">
-            <code className="min-w-0 flex-1 truncate font-mono text-[10px] text-text">{url}</code>
+            <code className="min-w-0 flex-1 truncate font-mono text-[0.625rem] text-text">{url}</code>
             <BotaoCopiar texto={url} rotulo="URL" icone={<Copy size={10} />} />
             <BotaoCopiar texto={curl} rotulo="curl" icone={<Terminal size={10} />} />
           </div>
@@ -129,8 +129,8 @@ export function EndpointCard({ ep, base, mode, aberto, onToggle }: Props) {
 
           {ep.corpoExemplo !== undefined && (
             <div>
-              <div className="mb-1 text-[9px] font-bold uppercase tracking-wider text-text-ter">Exemplo de corpo</div>
-              <pre className="overflow-auto rounded border border-border-sub bg-subcard p-2 font-mono text-[9.5px] leading-relaxed text-text">
+              <div className="mb-1 text-[0.5625rem] font-bold uppercase tracking-wider text-text-ter">Exemplo de corpo</div>
+              <pre className="overflow-auto rounded border border-border-sub bg-subcard p-2 font-mono text-[0.59375rem] leading-relaxed text-text">
                 {JSON.stringify(ep.corpoExemplo, null, 2)}
               </pre>
             </div>
@@ -138,7 +138,7 @@ export function EndpointCard({ ep, base, mode, aberto, onToggle }: Props) {
 
           {testavel && <TestarEndpoint ep={ep} base={base} />}
           {!testavel && ep.metodo !== 'GET' && (
-            <p className="text-[10px] text-text-ter">
+            <p className="text-[0.625rem] text-text-ter">
               Esta rota altera dados, então não há botão de teste aqui. Use o <strong>curl</strong> acima ou o Postman.
             </p>
           )}

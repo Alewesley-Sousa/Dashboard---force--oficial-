@@ -148,7 +148,7 @@ function AnelProgresso({ valor }: { valor: number }) {
           style={{ transition: 'stroke-dashoffset 0.3s ease' }}
         />
       </svg>
-      <span className="absolute text-[11px] font-bold text-accent">
+      <span className="absolute text-[0.6875rem] font-bold text-accent">
         {Math.round(valor)}%
       </span>
     </div>
@@ -184,10 +184,10 @@ function CardFormato({
         <Icone size={12} />
       </div>
       <div className="flex flex-col">
-        <span className="font-mono text-[10px] font-bold uppercase text-text">
+        <span className="font-mono text-[0.625rem] font-bold uppercase text-text">
           .{ext}
         </span>
-        <span className="text-[8.5px] text-text-ter">{label}</span>
+        <span className="text-[0.53125rem] text-text-ter">{label}</span>
       </div>
     </div>
   );
@@ -314,15 +314,15 @@ export function DropZone({ arquivo, onChange, disabled, progresso }: Props) {
                 {!temProgresso && (
                   <CheckCircle2 size={14} className="shrink-0 text-a" />
                 )}
-                <span className="truncate text-[13px] font-semibold text-text">
+                <span className="truncate text-[0.8125rem] font-semibold text-text">
                   {arquivo.name}
                 </span>
               </div>
 
-              <div className="mt-1 flex flex-wrap items-center gap-2 text-[10.5px] text-text-ter">
+              <div className="mt-1 flex flex-wrap items-center gap-2 text-[0.65625rem] text-text-ter">
                 <span
                   className={cn(
-                    'rounded px-1.5 py-0.5 font-mono text-[9.5px] font-bold uppercase',
+                    'rounded px-1.5 py-0.5 font-mono text-[0.59375rem] font-bold uppercase',
                     tipo.bgCor,
                     tipo.cor,
                   )}
@@ -336,10 +336,10 @@ export function DropZone({ arquivo, onChange, disabled, progresso }: Props) {
 
               {temProgresso && (
                 <div className="mt-2 flex items-center gap-2">
-                  <span className="text-[10px] font-semibold text-accent">
+                  <span className="text-[0.625rem] font-semibold text-accent">
                     Enviando...
                   </span>
-                  <span className="text-[10px] text-text-ter">
+                  <span className="text-[0.625rem] text-text-ter">
                     {Math.round(progresso ?? 0)}%
                   </span>
                 </div>
@@ -385,7 +385,7 @@ export function DropZone({ arquivo, onChange, disabled, progresso }: Props) {
 
         {/* Dica de troca */}
         {!temProgresso && (
-          <p className="text-center text-[10px] text-text-ter">
+          <p className="text-center text-[0.625rem] text-text-ter">
             Clique no <strong className="text-text-sec">X</strong> para remover e
             enviar outro arquivo
           </p>
@@ -450,12 +450,12 @@ export function DropZone({ arquivo, onChange, disabled, progresso }: Props) {
 
         {/* Texto */}
         <div className="flex flex-col gap-1">
-          <p className="text-[14px] font-bold text-text">
+          <p className="text-[0.875rem] font-bold text-text">
             {arrastando
               ? 'Solte o arquivo aqui'
               : 'Arraste o arquivo ou clique para selecionar'}
           </p>
-          <p className="text-[11px] leading-snug text-text-ter">
+          <p className="text-[0.6875rem] leading-snug text-text-ter">
             {arrastando
               ? 'O upload começa automaticamente'
               : 'Formatos suportados: planilhas Excel e CSV'}
@@ -488,7 +488,7 @@ export function DropZone({ arquivo, onChange, disabled, progresso }: Props) {
         </div>
 
         {/* Rodapé de segurança */}
-        <div className="flex items-center gap-3 text-[9.5px] text-text-ter">
+        <div className="flex items-center gap-3 text-[0.59375rem] text-text-ter">
           <span className="flex items-center gap-1">
             <Shield size={9} className="text-a" />
             Máx. 20 MB
@@ -502,7 +502,7 @@ export function DropZone({ arquivo, onChange, disabled, progresso }: Props) {
 
         {/* Hint extra */}
         {!arrastando && (
-          <div className="absolute bottom-2 right-2 flex items-center gap-1 rounded bg-card/80 px-1.5 py-0.5 text-[8.5px] text-text-ter backdrop-blur-sm">
+          <div className="absolute bottom-2 right-2 flex items-center gap-1 rounded bg-card/80 px-1.5 py-0.5 text-[0.53125rem] text-text-ter backdrop-blur-sm">
             <span className="h-1 w-1 rounded-full bg-accent" />
             Clique, arraste ou use o explorador
           </div>
@@ -531,7 +531,7 @@ export function DropZone({ arquivo, onChange, disabled, progresso }: Props) {
       {/* Estado de erro */}
       {erro && (
         <div
-          className="mt-2 flex items-start gap-1.5 rounded-lg border border-d/30 bg-d/[0.04] px-3 py-2 text-[11.5px] text-d"
+          className="mt-2 flex items-start gap-1.5 rounded-lg border border-d/30 bg-d/[0.04] px-3 py-2 text-[0.71875rem] text-d"
           style={{ animation: 'dropzone-fade-in 200ms ease-out' }}
         >
           <AlertTriangle size={13} className="mt-0.5 shrink-0" />

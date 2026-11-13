@@ -40,7 +40,7 @@ export function FieldClassSelector({
 }: Props) {
   return (
     <div className={cn('flex flex-col gap-2', className)}>
-      <label className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.05em] text-text-sec">
+      <label className="flex items-center gap-1 text-[0.6875rem] font-semibold uppercase tracking-[0.05em] text-text-sec">
         {label}
         {obrigatorio && <span className="text-d">*</span>}
       </label>
@@ -85,7 +85,7 @@ export function FieldClassSelector({
               title={`Classe ${opt.label} — ${opt.descricaoCurta}`}
             >
               <span className="text-lg font-bold leading-none">{opt.label}</span>
-              <span className="text-[8.5px] font-semibold uppercase tracking-wider opacity-80">
+              <span className="text-[0.53125rem] font-semibold uppercase tracking-wider opacity-80">
                 {opt.descricaoCurta}
               </span>
               {selecionada && (
@@ -101,10 +101,10 @@ export function FieldClassSelector({
       </div>
 
       {erro && (
-        <span className="text-[11px] font-medium text-d">{erro}</span>
+        <span className="text-[0.6875rem] font-medium text-d">{erro}</span>
       )}
       {!erro && helpText && (
-        <span className="text-[11px] text-text-ter">{helpText}</span>
+        <span className="text-[0.6875rem] text-text-ter">{helpText}</span>
       )}
     </div>
   );

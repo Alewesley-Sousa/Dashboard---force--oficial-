@@ -21,7 +21,7 @@ function IconeTipo({ tipo }: { tipo: string }) {
 }
 
 function BadgeStatus({ status }: { status: string | null }) {
-  if (!status) return <span className="text-[10px] text-text-ter">—</span>;
+  if (!status) return <span className="text-[0.625rem] text-text-ter">—</span>;
   const s = status.toLowerCase();
   const cor = s.includes('aberto')
     ? 'bg-c/15 text-[#8F6D2E] ring-1 ring-c/30'
@@ -33,7 +33,7 @@ function BadgeStatus({ status }: { status: string | null }) {
           ? 'bg-border text-text-sec'
           : 'bg-border text-text-sec';
   return (
-    <span className={cn('inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold', cor)}>
+    <span className={cn('inline-flex items-center rounded-full px-2 py-0.5 text-[0.625rem] font-bold', cor)}>
       {status}
     </span>
   );
@@ -75,12 +75,12 @@ export function EventosTable({
         <table ref={tabelaRef} className="tabela-cartoes w-full min-w-[1000px] border-collapse text-xs">
           <thead>
             <tr className="border-b border-border bg-subcard">
-              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.06em] text-text-sec">Data</th>
-              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.06em] text-text-sec">Tipo</th>
-              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.06em] text-text-sec">Descrição</th>
-              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.06em] text-text-sec">Alvo</th>
-              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.06em] text-text-sec">Status</th>
-              <th className="whitespace-nowrap px-3 py-2.5 text-right text-[10px] font-semibold uppercase tracking-[0.06em] text-text-sec">Ações</th>
+              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">Data</th>
+              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">Tipo</th>
+              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">Descrição</th>
+              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">Alvo</th>
+              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">Status</th>
+              <th className="whitespace-nowrap px-3 py-2.5 text-right text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">Ações</th>
             </tr>
           </thead>
           <tbody>
@@ -91,26 +91,26 @@ export function EventosTable({
                   key={e.id}
                   className="border-b border-border-sub transition-colors last:border-b-0 hover:bg-accent/5"
                 >
-                  <td className="whitespace-nowrap px-3 py-2.5 font-mono text-[11px] text-text">
+                  <td className="whitespace-nowrap px-3 py-2.5 font-mono text-[0.6875rem] text-text">
                     {formatarData(e.data_evento)}
                   </td>
                   <td className="px-3 py-2.5">
                     <div className="flex items-center gap-1.5">
                       <Icone size={12} className="shrink-0 text-text-ter" />
-                      <span className="truncate text-[11.5px] font-medium text-text">{e.tipo}</span>
+                      <span className="truncate text-[0.71875rem] font-medium text-text">{e.tipo}</span>
                     </div>
                   </td>
-                  <td className="max-w-[280px] px-3 py-2.5 text-[11px] text-text-sec">
+                  <td className="max-w-[280px] px-3 py-2.5 text-[0.6875rem] text-text-sec">
                     <div className="truncate">{e.descricao}</div>
                   </td>
                   <td className="px-3 py-2.5">
                     {e.ativo_codigo && (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-accent/10 px-2 py-0.5 text-[10px] font-medium text-accent">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-accent/10 px-2 py-0.5 text-[0.625rem] font-medium text-accent">
                         🚛 {e.ativo_codigo}
                       </span>
                     )}
                     {e.sub_ativo_codigo && (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-[#04B2D9]/10 px-2 py-0.5 text-[10px] font-medium text-[#04B2D9]">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-[#04B2D9]/10 px-2 py-0.5 text-[0.625rem] font-medium text-[#04B2D9]">
                         📦 {e.sub_ativo_codigo}
                       </span>
                     )}

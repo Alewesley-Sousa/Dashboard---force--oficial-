@@ -20,7 +20,7 @@ export function KpiCard({ titulo, dado, carregando, variante = 'padrao' }: Props
         neutro && 'opacity-60',
       )}
     >
-      <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-text-sec">
+      <span className="text-[0.6875rem] font-semibold uppercase tracking-[0.06em] text-text-sec">
         {titulo}
       </span>
 
@@ -31,12 +31,12 @@ export function KpiCard({ titulo, dado, carregando, variante = 'padrao' }: Props
         </>
       ) : (
         <>
-          <span className="text-[26px] font-bold leading-none tracking-tight text-text">
+          <span className="text-[1.625rem] font-bold leading-none tracking-tight text-text">
             {dado?.valor ?? '—'}
           </span>
           <span
             className={cn(
-              'text-[11px] text-text-ter',
+              'text-[0.6875rem] text-text-ter',
               dado?.contextoAtivo && 'text-accent font-medium',
             )}
           >

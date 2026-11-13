@@ -125,16 +125,16 @@ function Ticket({
 
       <span className="flex min-w-0 flex-1 flex-col">
         <span className="flex items-center gap-1.5">
-          <span className="truncate text-[12px] font-semibold text-text">{titulo}</span>
+          <span className="truncate text-[0.75rem] font-semibold text-text">{titulo}</span>
           {carregandoContagem ? (
             <span className="h-3 w-5 shrink-0 animate-pulse rounded-full bg-hover" />
           ) : contagem !== null ? (
-            <span className={cn('shrink-0 rounded-full px-1.5 text-[9px] font-bold', paleta.badgeBg, paleta.badgeCor)}>
+            <span className={cn('shrink-0 rounded-full px-1.5 text-[0.5625rem] font-bold', paleta.badgeBg, paleta.badgeCor)}>
               {contagem}
             </span>
           ) : null}
         </span>
-        <span className="truncate text-[10px] text-text-ter">{subtitulo}</span>
+        <span className="truncate text-[0.625rem] text-text-ter">{subtitulo}</span>
       </span>
 
       <ChevronRight

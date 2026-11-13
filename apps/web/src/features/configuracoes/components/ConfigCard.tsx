@@ -44,9 +44,9 @@ export function ConfigCard({
           <Icone size={16} />
         </div>
         <div className="min-w-0">
-          <h3 className="text-[13px] font-bold text-text">{titulo}</h3>
+          <h3 className="text-[0.8125rem] font-bold text-text">{titulo}</h3>
           {descricao && (
-            <p className="mt-0.5 text-[10.5px] leading-snug text-text-ter">
+            <p className="mt-0.5 text-[0.65625rem] leading-snug text-text-ter">
               {descricao}
             </p>
           )}

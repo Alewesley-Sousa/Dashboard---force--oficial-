@@ -34,7 +34,7 @@ import {
    ============================================================ */
 
 const SELECT =
-  'min-w-0 rounded border border-border bg-card px-2 py-1 text-[11px] text-text outline-none focus:border-accent';
+  'min-w-0 rounded border border-border bg-card px-2 py-1 text-[0.6875rem] text-text outline-none focus:border-accent';
 
 const COR_SEVERIDADE: Record<Severidade, string> = {
   info: 'border-accent/50 bg-accent/10 text-accent',
@@ -121,7 +121,7 @@ export function AlertaEditor({ inicial, salvando, onSalvar, onFechar }: Props) {
     >
       <div className="flex max-h-[92dvh] w-full max-w-2xl flex-col rounded-t-xl rounded-b-none border border-border bg-card pb-[env(safe-area-inset-bottom)] shadow-2xl sm:rounded-xl sm:pb-0">
         <div className="flex items-center justify-between border-b border-border px-5 py-3.5">
-          <h2 className="text-[14px] font-bold text-text">{e.id ? 'Editar alerta' : 'Novo alerta'}</h2>
+          <h2 className="text-[0.875rem] font-bold text-text">{e.id ? 'Editar alerta' : 'Novo alerta'}</h2>
           <button
             type="button"
             onClick={onFechar}
@@ -135,20 +135,20 @@ export function AlertaEditor({ inicial, salvando, onSalvar, onFechar }: Props) {
         <div className="flex flex-col gap-4 overflow-y-auto px-5 py-4">
           {/* Nome */}
           <label className="flex flex-col gap-1">
-            <span className="text-[11px] font-semibold text-text">Nome do alerta</span>
+            <span className="text-[0.6875rem] font-semibold text-text">Nome do alerta</span>
             <input
               value={e.nome}
               onChange={(ev) => mudou((x) => ({ ...x, nome: ev.target.value }))}
               placeholder="Ex.: Pneu com sulco baixo em estoque"
               maxLength={80}
-              className={`${SELECT} w-full py-1.5 text-[12px]`}
+              className={`${SELECT} w-full py-1.5 text-[0.75rem]`}
             />
           </label>
 
           {/* Entidade + severidade */}
           <div className="flex flex-wrap items-end gap-4">
             <label className="flex flex-col gap-1">
-              <span className="text-[11px] font-semibold text-text">O que vigiar</span>
+              <span className="text-[0.6875rem] font-semibold text-text">O que vigiar</span>
               <select
                 value={e.entidade}
                 onChange={(ev) => trocarEntidade(ev.target.value as Entidade)}
@@ -160,7 +160,7 @@ export function AlertaEditor({ inicial, salvando, onSalvar, onFechar }: Props) {
               </select>
             </label>
             <div className="flex flex-col gap-1">
-              <span className="text-[11px] font-semibold text-text">Severidade</span>
+              <span className="text-[0.6875rem] font-semibold text-text">Severidade</span>
               <div className="flex gap-1">
                 {(Object.keys(ROTULO_SEVERIDADE) as Severidade[]).map((s) => (
                   <button
@@ -168,7 +168,7 @@ export function AlertaEditor({ inicial, salvando, onSalvar, onFechar }: Props) {
                     type="button"
                     onClick={() => mudou((x) => ({ ...x, severidade: s }))}
                     className={cn(
-                      'rounded border px-2.5 py-1 text-[10.5px] font-semibold transition',
+                      'rounded border px-2.5 py-1 text-[0.65625rem] font-semibold transition',
                       e.severidade === s ? COR_SEVERIDADE[s] : 'border-border text-text-sec hover:bg-hover',
                     )}
                   >
@@ -182,7 +182,7 @@ export function AlertaEditor({ inicial, salvando, onSalvar, onFechar }: Props) {
           {/* Condições */}
           <div className="flex flex-col gap-2 rounded-lg border border-border-sub bg-subcard p-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-[11px] font-semibold text-text">
+              <span className="text-[0.6875rem] font-semibold text-text">
                 Disparar quando um {def.label.toLowerCase()} tiver
               </span>
               {e.condicoes.length > 1 && (
@@ -206,7 +206,7 @@ export function AlertaEditor({ inicial, salvando, onSalvar, onFechar }: Props) {
               return (
                 <div key={i} className="flex flex-wrap items-center gap-1.5">
                   {i > 0 && (
-                    <span className="w-6 text-center text-[9px] font-bold uppercase text-text-ter">
+                    <span className="w-6 text-center text-[0.5625rem] font-bold uppercase text-text-ter">
                       {e.combinador === 'todas' ? 'e' : 'ou'}
                     </span>
                   )}
@@ -242,7 +242,7 @@ export function AlertaEditor({ inicial, salvando, onSalvar, onFechar }: Props) {
                         className={`${SELECT} w-24`}
                         aria-label="Valor"
                       />
-                      {campo.unidade && <span className="text-[10px] text-text-ter">{campo.unidade}</span>}
+                      {campo.unidade && <span className="text-[0.625rem] text-text-ter">{campo.unidade}</span>}
                     </span>
                   )}
                   {!semValor && campo.tipo === 'texto' && (
@@ -287,7 +287,7 @@ export function AlertaEditor({ inicial, salvando, onSalvar, onFechar }: Props) {
                       <Trash2 size={12} />
                     </button>
                   )}
-                  {campo.dica && <span className="basis-full pl-7 text-[9.5px] text-text-ter">{campo.dica}</span>}
+                  {campo.dica && <span className="basis-full pl-7 text-[0.59375rem] text-text-ter">{campo.dica}</span>}
                 </div>
               );
             })}
@@ -296,7 +296,7 @@ export function AlertaEditor({ inicial, salvando, onSalvar, onFechar }: Props) {
               <button
                 type="button"
                 onClick={() => mudou((x) => ({ ...x, condicoes: [...x.condicoes, condicaoNova(x.entidade)] }))}
-                className="flex w-fit items-center gap-1 rounded border border-dashed border-border px-2 py-1 text-[10.5px] font-semibold text-text-sec transition hover:border-accent hover:text-accent"
+                className="flex w-fit items-center gap-1 rounded border border-dashed border-border px-2 py-1 text-[0.65625rem] font-semibold text-text-sec transition hover:border-accent hover:text-accent"
               >
                 <Plus size={11} /> Adicionar condição
               </button>
@@ -305,7 +305,7 @@ export function AlertaEditor({ inicial, salvando, onSalvar, onFechar }: Props) {
 
           {/* Mensagem */}
           <div className="flex flex-col gap-1.5">
-            <span className="text-[11px] font-semibold text-text">
+            <span className="text-[0.6875rem] font-semibold text-text">
               Mensagem <span className="font-normal text-text-ter">(opcional)</span>
             </span>
             <CampoMensagem
@@ -317,14 +317,14 @@ export function AlertaEditor({ inicial, salvando, onSalvar, onFechar }: Props) {
               onChange={(mensagem) => mudou((x) => ({ ...x, mensagem }))}
             />
             <div className="flex flex-wrap items-center gap-1">
-              <span className="text-[9.5px] text-text-ter">Inserir:</span>
+              <span className="text-[0.59375rem] text-text-ter">Inserir:</span>
               {variaveis.map((v) => (
                 <button
                   key={v.chave}
                   type="button"
                   onClick={() => inserirVariavel(v.chave)}
                   title={v.label}
-                  className="rounded border border-border bg-subcard px-1.5 py-0.5 font-mono text-[9.5px] text-text-sec transition hover:border-accent hover:text-accent"
+                  className="rounded border border-border bg-subcard px-1.5 py-0.5 font-mono text-[0.59375rem] text-text-sec transition hover:border-accent hover:text-accent"
                 >
                   {v.chave}
                 </button>
@@ -338,12 +338,12 @@ export function AlertaEditor({ inicial, salvando, onSalvar, onFechar }: Props) {
               type="button"
               onClick={executarTeste}
               disabled={erros.length > 0 || testar.isPending}
-              className="flex w-fit items-center gap-1.5 rounded-md border border-border px-2.5 py-1.5 text-[10.5px] font-semibold text-text-sec transition hover:bg-hover disabled:opacity-40"
+              className="flex w-fit items-center gap-1.5 rounded-md border border-border px-2.5 py-1.5 text-[0.65625rem] font-semibold text-text-sec transition hover:bg-hover disabled:opacity-40"
             >
               <FlaskConical size={12} /> {testar.isPending ? 'Testando…' : 'Testar com os dados de hoje'}
             </button>
             {teste && (
-              <div className="rounded border border-border-sub bg-subcard px-3 py-2 text-[11px] text-text">
+              <div className="rounded border border-border-sub bg-subcard px-3 py-2 text-[0.6875rem] text-text">
                 {teste.total === 0 ? (
                   'Nenhum item pegaria neste momento.'
                 ) : (
@@ -359,11 +359,11 @@ export function AlertaEditor({ inicial, salvando, onSalvar, onFechar }: Props) {
                 )}
               </div>
             )}
-            {erroTeste && <div className="text-[10.5px] text-d">{erroTeste}</div>}
+            {erroTeste && <div className="text-[0.65625rem] text-d">{erroTeste}</div>}
           </div>
 
           {erros.length > 0 && e.nome.trim() !== '' && (
-            <ul className="list-disc pl-4 text-[10.5px] text-d">
+            <ul className="list-disc pl-4 text-[0.65625rem] text-d">
               {erros.map((m) => <li key={m}>{m}</li>)}
             </ul>
           )}
@@ -374,7 +374,7 @@ export function AlertaEditor({ inicial, salvando, onSalvar, onFechar }: Props) {
             type="button"
             onClick={onFechar}
             disabled={salvando}
-            className="rounded-md border border-border px-3 py-1.5 text-[11px] font-semibold text-text-sec transition hover:bg-hover disabled:opacity-50"
+            className="rounded-md border border-border px-3 py-1.5 text-[0.6875rem] font-semibold text-text-sec transition hover:bg-hover disabled:opacity-50"
           >
             Cancelar
           </button>
@@ -382,7 +382,7 @@ export function AlertaEditor({ inicial, salvando, onSalvar, onFechar }: Props) {
             type="button"
             onClick={() => onSalvar(rascunho)}
             disabled={erros.length > 0 || salvando}
-            className="rounded-md bg-accent px-3 py-1.5 text-[11px] font-semibold text-white transition hover:bg-accent-hover disabled:opacity-40"
+            className="rounded-md bg-accent px-3 py-1.5 text-[0.6875rem] font-semibold text-white transition hover:bg-accent-hover disabled:opacity-40"
           >
             {salvando ? 'Salvando…' : e.id ? 'Salvar alerta' : 'Criar alerta'}
           </button>

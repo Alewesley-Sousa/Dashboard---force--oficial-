@@ -34,7 +34,7 @@ export function FieldSwitch({
 }: Props) {
   return (
     <div className={cn('flex flex-col gap-1', className)}>
-      <label className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.05em] text-text-sec">
+      <label className="flex items-center gap-1 text-[0.6875rem] font-semibold uppercase tracking-[0.05em] text-text-sec">
         {label}
       </label>
 
@@ -79,14 +79,14 @@ export function FieldSwitch({
         <div className="min-w-0 flex-1">
           <div
             className={cn(
-              'text-[13px] font-bold transition-colors',
+              'text-[0.8125rem] font-bold transition-colors',
               value ? 'text-[#2FA861]' : 'text-[#D45555]',
             )}
           >
             {value ? labelLigado : labelDesligado}
           </div>
           {(value ? descricaoLigado : descricaoDesligado) && (
-            <div className="mt-0.5 text-[11px] leading-snug text-text-sec">
+            <div className="mt-0.5 text-[0.6875rem] leading-snug text-text-sec">
               {value ? descricaoLigado : descricaoDesligado}
             </div>
           )}
@@ -95,7 +95,7 @@ export function FieldSwitch({
         {/* Badge */}
         <span
           className={cn(
-            'shrink-0 rounded-full px-2.5 py-0.5 text-[9.5px] font-bold uppercase tracking-wider',
+            'shrink-0 rounded-full px-2.5 py-0.5 text-[0.59375rem] font-bold uppercase tracking-wider',
             value ? 'bg-a/20 text-[#2FA861]' : 'bg-d/20 text-[#D45555]',
           )}
         >
@@ -104,10 +104,10 @@ export function FieldSwitch({
       </button>
 
       {erro && (
-        <span className="text-[11px] font-medium text-d">{erro}</span>
+        <span className="text-[0.6875rem] font-medium text-d">{erro}</span>
       )}
       {!erro && helpText && (
-        <span className="text-[11px] text-text-ter">{helpText}</span>
+        <span className="text-[0.6875rem] text-text-ter">{helpText}</span>
       )}
     </div>
   );

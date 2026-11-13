@@ -97,7 +97,7 @@ function BadgeStatus({ status }: { status: string | null }) {
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold ring-1',
+        'inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[0.6875rem] font-bold ring-1',
         paleta.bg,
         paleta.text,
         paleta.ring,
@@ -122,7 +122,7 @@ function TimelineStatus({ status }: { status: string | null }) {
     return (
       <div className="flex items-center gap-2 rounded-lg border border-d/20 bg-d/5 px-3 py-2">
         <XCircle size={14} className="text-d" />
-        <span className="text-[11px] font-medium text-d">Evento cancelado</span>
+        <span className="text-[0.6875rem] font-medium text-d">Evento cancelado</span>
       </div>
     );
   }
@@ -147,12 +147,12 @@ function TimelineStatus({ status }: { status: string | null }) {
                 {ativo ? (
                   <Check size={11} strokeWidth={3} />
                 ) : (
-                  <span className="text-[10px] font-bold">{i + 1}</span>
+                  <span className="text-[0.625rem] font-bold">{i + 1}</span>
                 )}
               </div>
               <span
                 className={cn(
-                  'whitespace-nowrap text-[9px] font-medium',
+                  'whitespace-nowrap text-[0.5625rem] font-medium',
                   atual ? 'text-accent' : 'text-text-ter',
                 )}
               >
@@ -198,7 +198,7 @@ function BlocoInfo({
     >
       <div className="mb-1.5 flex items-center gap-1.5">
         <Icone size={11} className={destaque ? 'text-accent' : 'text-text-ter'} />
-        <span className="text-[9px] font-bold uppercase tracking-[0.06em] text-text-ter">
+        <span className="text-[0.5625rem] font-bold uppercase tracking-[0.06em] text-text-ter">
           {label}
         </span>
       </div>
@@ -272,7 +272,7 @@ export function EventoDetalhesModal({
                 <button
                   type="button"
                   onClick={copiarCodigo}
-                  className="group flex items-center gap-1 rounded bg-subcard px-1.5 py-0.5 font-mono text-[10px] font-bold text-text-sec transition hover:bg-hover"
+                  className="group flex items-center gap-1 rounded bg-subcard px-1.5 py-0.5 font-mono text-[0.625rem] font-bold text-text-sec transition hover:bg-hover"
                   title="Copiar código"
                 >
                   {evento.codigo}
@@ -285,7 +285,7 @@ export function EventoDetalhesModal({
               )}
             </div>
 
-            <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px] text-text-sec">
+            <div className="mt-1 flex flex-wrap items-center gap-2 text-[0.6875rem] text-text-sec">
               <span className="flex items-center gap-1">
                 <Calendar size={10} />
                 {formatarData(evento?.data_evento ?? null)}
@@ -293,7 +293,7 @@ export function EventoDetalhesModal({
               {dias !== null && dias >= 0 && (
                 <span
                   className={cn(
-                    'rounded-full px-1.5 py-0.5 text-[9px] font-bold',
+                    'rounded-full px-1.5 py-0.5 text-[0.5625rem] font-bold',
                     dias > 180
                       ? 'bg-d/15 text-d'
                       : dias > 60
@@ -313,7 +313,7 @@ export function EventoDetalhesModal({
             type="button"
             onClick={() => evento && onEditar(evento)}
             disabled={!evento}
-            className="flex items-center gap-1.5 rounded border border-border bg-card px-2.5 py-1.5 text-[11px] font-semibold text-text-sec transition hover:border-accent hover:bg-accent-soft hover:text-accent disabled:opacity-50"
+            className="flex items-center gap-1.5 rounded border border-border bg-card px-2.5 py-1.5 text-[0.6875rem] font-semibold text-text-sec transition hover:border-accent hover:bg-accent-soft hover:text-accent disabled:opacity-50"
           >
             <Pencil size={11} />
             Editar
@@ -355,7 +355,7 @@ export function EventoDetalhesModal({
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <Activity size={12} className="text-text-ter" />
-                  <span className="text-[10px] font-bold uppercase tracking-[0.06em] text-text-ter">
+                  <span className="text-[0.625rem] font-bold uppercase tracking-[0.06em] text-text-ter">
                     Situação
                   </span>
                 </div>
@@ -372,10 +372,10 @@ export function EventoDetalhesModal({
                     <Truck size={18} />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <span className="block text-[9px] font-bold uppercase tracking-wider text-text-ter">
+                    <span className="block text-[0.5625rem] font-bold uppercase tracking-wider text-text-ter">
                       Ativo (veículo)
                     </span>
-                    <span className="block font-mono text-[14px] font-bold text-text">
+                    <span className="block font-mono text-[0.875rem] font-bold text-text">
                       {evento.ativo_codigo}
                     </span>
                   </div>
@@ -388,10 +388,10 @@ export function EventoDetalhesModal({
                     <Package size={18} />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <span className="block text-[9px] font-bold uppercase tracking-wider text-text-ter">
+                    <span className="block text-[0.5625rem] font-bold uppercase tracking-wider text-text-ter">
                       Sub-ativo (item)
                     </span>
-                    <span className="block font-mono text-[14px] font-bold text-text">
+                    <span className="block font-mono text-[0.875rem] font-bold text-text">
                       {evento.sub_ativo_codigo}
                     </span>
                   </div>
@@ -401,7 +401,7 @@ export function EventoDetalhesModal({
 
             {/* Descrição destacada */}
             <BlocoInfo icone={FileText} label="Descrição do evento" destaque>
-              <p className="whitespace-pre-wrap text-[13px] leading-relaxed text-text">
+              <p className="whitespace-pre-wrap text-[0.8125rem] leading-relaxed text-text">
                 {evento.descricao}
               </p>
             </BlocoInfo>
@@ -410,7 +410,7 @@ export function EventoDetalhesModal({
             <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
               {evento.diagnostico && (
                 <BlocoInfo icone={ClipboardList} label="Diagnóstico técnico">
-                  <p className="whitespace-pre-wrap text-[12px] leading-relaxed text-text">
+                  <p className="whitespace-pre-wrap text-[0.75rem] leading-relaxed text-text">
                     {evento.diagnostico}
                   </p>
                 </BlocoInfo>
@@ -418,7 +418,7 @@ export function EventoDetalhesModal({
 
               {evento.recomendacao && (
                 <BlocoInfo icone={Wrench} label="Recomendação">
-                  <p className="whitespace-pre-wrap text-[12px] leading-relaxed text-text">
+                  <p className="whitespace-pre-wrap text-[0.75rem] leading-relaxed text-text">
                     {evento.recomendacao}
                   </p>
                 </BlocoInfo>
@@ -427,7 +427,7 @@ export function EventoDetalhesModal({
               {evento.classe_momento && (
                 <BlocoInfo icone={AlertTriangle} label="Classe no momento">
                   <span
-                    className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold"
+                    className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[0.6875rem] font-bold"
                     style={{
                       backgroundColor: `${CORES_CLASSE[evento.classe_momento]}20`,
                       color:
@@ -451,7 +451,7 @@ export function EventoDetalhesModal({
               {evento.prazo && (
                 <BlocoInfo icone={Clock} label="Prazo">
                   <div className="flex items-center gap-1.5">
-                    <span className="text-[12px] font-semibold text-text">
+                    <span className="text-[0.75rem] font-semibold text-text">
                       {formatarData(evento.prazo)}
                     </span>
                     {(() => {
@@ -461,7 +461,7 @@ export function EventoDetalhesModal({
                       return (
                         <span
                           className={cn(
-                            'rounded-full px-1.5 py-0.5 text-[9px] font-bold',
+                            'rounded-full px-1.5 py-0.5 text-[0.5625rem] font-bold',
                             atrasado ? 'bg-d/15 text-d' : 'bg-a/15 text-[#376F51]',
                           )}
                         >
@@ -475,7 +475,7 @@ export function EventoDetalhesModal({
 
               {evento.responsavel && (
                 <BlocoInfo icone={User} label="Responsável">
-                  <span className="text-[12px] font-medium text-text">
+                  <span className="text-[0.75rem] font-medium text-text">
                     {evento.responsavel}
                   </span>
                 </BlocoInfo>
@@ -483,7 +483,7 @@ export function EventoDetalhesModal({
 
               {evento.validado_por && (
                 <BlocoInfo icone={CheckCircle2} label="Validado por">
-                  <span className="text-[12px] font-medium text-text">
+                  <span className="text-[0.75rem] font-medium text-text">
                     {evento.validado_por}
                   </span>
                 </BlocoInfo>
@@ -502,10 +502,10 @@ export function EventoDetalhesModal({
                   <LinkIcon size={18} />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <span className="block text-[9px] font-bold uppercase tracking-wider text-text-ter">
+                  <span className="block text-[0.5625rem] font-bold uppercase tracking-wider text-text-ter">
                     Evidência
                   </span>
-                  <span className="block truncate text-[12px] font-medium text-text">
+                  <span className="block truncate text-[0.75rem] font-medium text-text">
                     {evento.evidencia_link}
                   </span>
                 </div>
@@ -516,7 +516,7 @@ export function EventoDetalhesModal({
             {/* Observações */}
             {evento.observacoes && (
               <BlocoInfo icone={Info} label="Observações adicionais">
-                <p className="whitespace-pre-wrap text-[12px] leading-relaxed text-text">
+                <p className="whitespace-pre-wrap text-[0.75rem] leading-relaxed text-text">
                   {evento.observacoes}
                 </p>
               </BlocoInfo>
@@ -529,7 +529,7 @@ export function EventoDetalhesModal({
           FOOTER
          ============================================================ */}
       {!isLoading && evento && (
-        <div className="flex items-center justify-between border-t border-border bg-subcard px-5 py-2 text-[10px] text-text-ter">
+        <div className="flex items-center justify-between border-t border-border bg-subcard px-5 py-2 text-[0.625rem] text-text-ter">
           <span className="flex items-center gap-3">
             <span>
               ID: <strong className="text-text-sec">{evento.id}</strong>

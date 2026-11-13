@@ -3,7 +3,7 @@ import { cn } from '@/lib/utils';
 import { partirMensagem } from './alerta-estado';
 
 const TEXTO =
-  'w-full whitespace-pre-wrap break-words rounded border px-2 py-1.5 text-[12px] leading-[1.4] font-[inherit]';
+  'w-full whitespace-pre-wrap break-words rounded border px-2 py-1.5 text-[0.75rem] leading-[1.4] font-[inherit]';
 
 type Props = {
   valor: string;

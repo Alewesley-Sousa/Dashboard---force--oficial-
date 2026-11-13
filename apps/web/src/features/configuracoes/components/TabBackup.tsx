@@ -81,10 +81,10 @@ function StatMini({
         <Icone size={12} />
       </div>
       <div className="flex min-w-0 flex-col">
-        <span className="text-[13px] font-bold leading-none text-text">
+        <span className="text-[0.8125rem] font-bold leading-none text-text">
           {valor}
         </span>
-        <span className="truncate text-[9px] font-medium uppercase tracking-wider text-text-ter">
+        <span className="truncate text-[0.5625rem] font-medium uppercase tracking-wider text-text-ter">
           {label}
         </span>
       </div>
@@ -194,10 +194,10 @@ export function TabBackup() {
             <div className="flex items-center gap-2">
               <Database size={16} className="text-accent" />
               <div className="flex flex-col">
-                <span className="text-[11px] font-semibold text-text">
+                <span className="text-[0.6875rem] font-semibold text-text">
                   Total de registros
                 </span>
-                <span className="text-[9px] text-text-ter">
+                <span className="text-[0.5625rem] text-text-ter">
                   Ativos + Sub-ativos + Pneus + Eventos
                 </span>
               </div>
@@ -250,7 +250,7 @@ export function TabBackup() {
             type="button"
             onClick={() => contagensQ.refetch()}
             disabled={contagensQ.isFetching}
-            className="flex items-center justify-center gap-1 rounded border border-border-sub bg-subcard px-2 py-1 text-[10px] font-semibold text-text-sec transition hover:bg-hover disabled:opacity-50"
+            className="flex items-center justify-center gap-1 rounded border border-border-sub bg-subcard px-2 py-1 text-[0.625rem] font-semibold text-text-sec transition hover:bg-hover disabled:opacity-50"
           >
             <RefreshCw
               size={9}
@@ -279,10 +279,10 @@ export function TabBackup() {
                 <FileSpreadsheet size={14} />
               </div>
               <div className="flex flex-col">
-                <span className="text-[11.5px] font-bold text-text">
+                <span className="text-[0.71875rem] font-bold text-text">
                   Exportar ativos (.csv)
                 </span>
-                <span className="text-[9.5px] text-text-ter">
+                <span className="text-[0.59375rem] text-text-ter">
                   Planilha com todos os ativos cadastrados
                 </span>
               </div>
@@ -294,12 +294,12 @@ export function TabBackup() {
             <div className="flex items-start gap-2">
               <Info size={11} className="mt-0.5 shrink-0 text-text-ter" />
               <div className="flex flex-col">
-                <span className="text-[10px] font-semibold text-text">
+                <span className="text-[0.625rem] font-semibold text-text">
                   Backup completo
                 </span>
-                <span className="text-[9.5px] leading-snug text-text-ter">
+                <span className="text-[0.59375rem] leading-snug text-text-ter">
                   O banco SQLite fica em{' '}
-                  <code className="rounded bg-border px-1 font-mono text-[9px]">
+                  <code className="rounded bg-border px-1 font-mono text-[0.5625rem]">
                     packages/db/data/force.sqlite
                   </code>
                   . Basta copiar o arquivo para um local seguro.
@@ -322,10 +322,10 @@ export function TabBackup() {
             <div className="flex items-start gap-2">
               <Shield size={13} className="mt-0.5 shrink-0 text-a" />
               <div className="flex flex-col">
-                <span className="text-[11px] font-bold text-[#376F51]">
+                <span className="text-[0.6875rem] font-bold text-[#376F51]">
                   Importação segura
                 </span>
-                <span className="text-[9.5px] leading-snug text-text-sec">
+                <span className="text-[0.59375rem] leading-snug text-text-sec">
                   Registros com código existente são atualizados (upsert).
                   Nada é duplicado. Roda em transação — falha em uma linha não
                   afeta o resto.
@@ -338,7 +338,7 @@ export function TabBackup() {
             type="button"
             onClick={() => fileInputRef.current?.click()}
             disabled={importando}
-            className="flex items-center justify-center gap-1.5 rounded-lg border border-a/30 bg-a/[0.06] px-3 py-2 text-[11.5px] font-semibold text-[#376F51] transition hover:border-a hover:bg-a hover:text-white disabled:opacity-50"
+            className="flex items-center justify-center gap-1.5 rounded-lg border border-a/30 bg-a/[0.06] px-3 py-2 text-[0.71875rem] font-semibold text-[#376F51] transition hover:border-a hover:bg-a hover:text-white disabled:opacity-50"
           >
             <Upload size={12} />
             {importando ? 'Importando...' : 'Selecionar planilha'}
@@ -351,7 +351,7 @@ export function TabBackup() {
             className="hidden"
           />
 
-          <p className="text-center text-[9.5px] text-text-ter">
+          <p className="text-center text-[0.59375rem] text-text-ter">
             Aceita .xlsx, .xls, .csv · máx. 20 MB
           </p>
         </div>
@@ -371,40 +371,40 @@ export function TabBackup() {
           <div className="flex items-center gap-2 rounded-lg border border-a/25 bg-a/[0.04] px-3 py-2">
             <CheckCircle2 size={16} className="text-a" />
             <div className="flex flex-col">
-              <span className="text-[11px] font-semibold text-[#376F51]">
+              <span className="text-[0.6875rem] font-semibold text-[#376F51]">
                 Banco operacional
               </span>
-              <span className="text-[9px] text-text-ter">
+              <span className="text-[0.5625rem] text-text-ter">
                 Última verificação: agora
               </span>
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-2 text-[10px]">
+          <div className="grid grid-cols-2 gap-2 text-[0.625rem]">
             <div className="rounded border border-border-sub bg-subcard px-2 py-1.5">
-              <span className="block text-[9px] uppercase tracking-wider text-text-ter">
+              <span className="block text-[0.5625rem] uppercase tracking-wider text-text-ter">
                 Formato
               </span>
-              <span className="block font-mono text-[10px] text-text">
+              <span className="block font-mono text-[0.625rem] text-text">
                 SQLite 3
               </span>
             </div>
             <div className="rounded border border-border-sub bg-subcard px-2 py-1.5">
-              <span className="block text-[9px] uppercase tracking-wider text-text-ter">
+              <span className="block text-[0.5625rem] uppercase tracking-wider text-text-ter">
                 Localização
               </span>
-              <span className="block font-mono text-[9px] text-text">
+              <span className="block font-mono text-[0.5625rem] text-text">
                 {bancoQ.data?.banco.arquivo ?? '—'}
               </span>
             </div>
             <div className="rounded border border-border-sub bg-subcard px-2 py-1.5">
-              <span className="block text-[9px] uppercase tracking-wider text-text-ter">
+              <span className="block text-[0.5625rem] uppercase tracking-wider text-text-ter">
                 Tabelas
               </span>
               <span className="block font-semibold text-text">5</span>
             </div>
             <div className="rounded border border-border-sub bg-subcard px-2 py-1.5">
-              <span className="block text-[9px] uppercase tracking-wider text-text-ter">
+              <span className="block text-[0.5625rem] uppercase tracking-wider text-text-ter">
                 Journal
               </span>
               <span className="block font-semibold text-text">WAL</span>
@@ -413,7 +413,7 @@ export function TabBackup() {
 
           <div className="flex items-start gap-1.5 rounded border border-c/25 bg-c/[0.04] px-2 py-1.5">
             <AlertTriangle size={10} className="mt-0.5 shrink-0 text-[#8F6D2E]" />
-            <span className="text-[9px] leading-snug text-text-sec">
+            <span className="text-[0.5625rem] leading-snug text-text-sec">
               Não apague o arquivo do banco com a API rodando. Sempre faça
               backup antes de migrações grandes.
             </span>

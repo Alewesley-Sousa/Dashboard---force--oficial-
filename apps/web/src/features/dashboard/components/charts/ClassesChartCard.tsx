@@ -87,10 +87,10 @@ function CartaClasses({
       )}
     >
       <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
-        <h3 className="text-[10px] font-semibold uppercase tracking-[0.05em] text-text-sec">
+        <h3 className="text-[0.625rem] font-semibold uppercase tracking-[0.05em] text-text-sec">
           {titulo}
         </h3>
-        <span className="rounded-full bg-accent-soft px-2 py-0.5 text-[10px] font-semibold text-accent whitespace-nowrap">
+        <span className="rounded-full bg-accent-soft px-2 py-0.5 text-[0.625rem] font-semibold text-accent whitespace-nowrap">
           {escopo}
         </span>
       </div>
@@ -101,7 +101,7 @@ function CartaClasses({
 
       <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 border-t border-border-sub pt-3">
         {CLASSES.map((c) => (
-          <span key={c} className="inline-flex items-center gap-1.5 text-[10px] text-text-sec">
+          <span key={c} className="inline-flex items-center gap-1.5 text-[0.625rem] text-text-sec">
             <span
               className="h-2 w-2 shrink-0 rounded-full"
               style={{ backgroundColor: CORES_CLASSE[c] }}
@@ -138,16 +138,16 @@ export function ClassesChartCard() {
     <div className="flex min-w-0 flex-col rounded-lg border border-border bg-card p-4 shadow-sm">
       <div className="mb-4 flex items-start justify-between gap-3">
         <div className="flex min-w-0 flex-col gap-0.5">
-          <h2 className="text-[11px] font-semibold uppercase tracking-[0.06em] text-text-sec">
+          <h2 className="text-[0.6875rem] font-semibold uppercase tracking-[0.06em] text-text-sec">
             Distribuição de classes
           </h2>
-          <p className="truncate text-[11px] font-medium text-text-ter">{contexto}</p>
+          <p className="truncate text-[0.6875rem] font-medium text-text-ter">{contexto}</p>
         </div>
         <button
           type="button"
           onClick={() => setFlipado((v) => !v)}
           title="Alternar ativos / sub-ativos"
-          className="flex shrink-0 items-center gap-1.5 rounded-full border border-border bg-subcard px-3 py-1.5 text-[11px] font-semibold text-text-sec transition hover:border-accent hover:bg-accent-soft hover:text-accent active:scale-95"
+          className="flex shrink-0 items-center gap-1.5 rounded-full border border-border bg-subcard px-3 py-1.5 text-[0.6875rem] font-semibold text-text-sec transition hover:border-accent hover:bg-accent-soft hover:text-accent active:scale-95"
         >
           <ArrowRightLeft size={12} className={cn('transition-transform', flipado && 'rotate-180')} />
           {flipado ? 'Ver ativos' : 'Ver sub-ativos'}

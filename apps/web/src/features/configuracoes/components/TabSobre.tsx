@@ -56,42 +56,42 @@ export function TabSobre() {
               <Package size={24} />
             </div>
             <div>
-              <span className="block text-[13px] font-bold text-text">
+              <span className="block text-[0.8125rem] font-bold text-text">
                 FORCE Dashboard
               </span>
-              <span className="block text-[10.5px] text-text-sec">
+              <span className="block text-[0.65625rem] text-text-sec">
                 Versão {VERSAO} · Build {BUILD_DATE}
               </span>
             </div>
           </div>
 
-          <p className="text-[11px] leading-relaxed text-text-sec">
+          <p className="text-[0.6875rem] leading-relaxed text-text-sec">
             Sistema completo de gestão de ativos, sub-ativos, pneus, eventos e
             disponibilidade da frota. Desenvolvido para substituir planilhas
             manuais e centralizar o controle patrimonial.
           </p>
 
-          <div className="grid grid-cols-2 gap-2 text-[10px]">
+          <div className="grid grid-cols-2 gap-2 text-[0.625rem]">
             <div className="rounded border border-border-sub bg-subcard px-2 py-1.5">
-              <span className="block text-[9px] uppercase tracking-wider text-text-ter">
+              <span className="block text-[0.5625rem] uppercase tracking-wider text-text-ter">
                 Frontend
               </span>
               <span className="block font-semibold text-text">React 19 + Vite</span>
             </div>
             <div className="rounded border border-border-sub bg-subcard px-2 py-1.5">
-              <span className="block text-[9px] uppercase tracking-wider text-text-ter">
+              <span className="block text-[0.5625rem] uppercase tracking-wider text-text-ter">
                 Backend
               </span>
               <span className="block font-semibold text-text">Hono + Drizzle</span>
             </div>
             <div className="rounded border border-border-sub bg-subcard px-2 py-1.5">
-              <span className="block text-[9px] uppercase tracking-wider text-text-ter">
+              <span className="block text-[0.5625rem] uppercase tracking-wider text-text-ter">
                 Banco
               </span>
               <span className="block font-semibold text-text">SQLite</span>
             </div>
             <div className="rounded border border-border-sub bg-subcard px-2 py-1.5">
-              <span className="block text-[9px] uppercase tracking-wider text-text-ter">
+              <span className="block text-[0.5625rem] uppercase tracking-wider text-text-ter">
                 UI
               </span>
               <span className="block font-semibold text-text">Tailwind CSS</span>
@@ -139,7 +139,7 @@ export function TabSobre() {
             <div className="flex flex-col">
               <span
                 className={cn(
-                  'text-[12px] font-bold',
+                  'text-[0.75rem] font-bold',
                   apiOk
                     ? 'text-[#376F51]'
                     : apiErro
@@ -153,7 +153,7 @@ export function TabSobre() {
                     ? 'API online'
                     : 'API offline'}
               </span>
-              <span className="text-[9.5px] text-text-ter">
+              <span className="text-[0.59375rem] text-text-ter">
                 {apiOk
                   ? 'Todos os serviços respondendo'
                   : apiErro
@@ -163,17 +163,17 @@ export function TabSobre() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-2 text-[10px]">
+          <div className="grid grid-cols-2 gap-2 text-[0.625rem]">
             <div className="rounded border border-border-sub bg-subcard px-2 py-1.5">
-              <span className="block text-[9px] uppercase tracking-wider text-text-ter">
+              <span className="block text-[0.5625rem] uppercase tracking-wider text-text-ter">
                 Endpoint
               </span>
-              <span className="block truncate font-mono text-[9.5px] text-text">
+              <span className="block truncate font-mono text-[0.59375rem] text-text">
                 /health
               </span>
             </div>
             <div className="rounded border border-border-sub bg-subcard px-2 py-1.5">
-              <span className="block text-[9px] uppercase tracking-wider text-text-ter">
+              <span className="block text-[0.5625rem] uppercase tracking-wider text-text-ter">
                 Última verificação
               </span>
               <span className="block font-semibold text-text">
@@ -188,7 +188,7 @@ export function TabSobre() {
             type="button"
             onClick={refazerHealthCheck}
             disabled={apiCarregando}
-            className="flex items-center justify-center gap-1.5 rounded-lg border border-border bg-card px-3 py-2 text-[11px] font-semibold text-text-sec transition hover:border-accent hover:bg-accent-soft hover:text-accent disabled:opacity-50"
+            className="flex items-center justify-center gap-1.5 rounded-lg border border-border bg-card px-3 py-2 text-[0.6875rem] font-semibold text-text-sec transition hover:border-accent hover:bg-accent-soft hover:text-accent disabled:opacity-50"
           >
             <RefreshCw
               size={11}
@@ -206,7 +206,7 @@ export function TabSobre() {
         descricao="Informações técnicas e créditos"
         cor="amarelo"
       >
-        <div className="flex flex-col gap-2 text-[11px] leading-relaxed text-text-sec">
+        <div className="flex flex-col gap-2 text-[0.6875rem] leading-relaxed text-text-sec">
           <p>
             O FORCE Dashboard foi construído com foco em <strong className="text-text">manutenibilidade</strong>,{' '}
             <strong className="text-text">tipagem forte</strong> e{' '}
@@ -233,7 +233,7 @@ export function TabSobre() {
             ].map((tech) => (
               <span
                 key={tech}
-                className="rounded-full bg-subcard px-2 py-0.5 text-[9px] font-semibold text-text-sec"
+                className="rounded-full bg-subcard px-2 py-0.5 text-[0.5625rem] font-semibold text-text-sec"
               >
                 {tech}
               </span>
@@ -296,8 +296,8 @@ function AtalhoLink({
       className="flex items-center justify-between gap-2 rounded-lg border border-border bg-card px-3 py-2 transition hover:border-accent/40 hover:bg-accent/[0.03]"
     >
       <div className="flex flex-col">
-        <span className="text-[11px] font-semibold text-text">{label}</span>
-        <span className="text-[9.5px] text-text-ter">{desc}</span>
+        <span className="text-[0.6875rem] font-semibold text-text">{label}</span>
+        <span className="text-[0.59375rem] text-text-ter">{desc}</span>
       </div>
       {externo ? (
         <ExternalLink size={11} className="text-text-ter" />

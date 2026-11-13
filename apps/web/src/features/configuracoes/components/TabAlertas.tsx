@@ -97,8 +97,8 @@ export function TabAlertas() {
     <div className="flex flex-col gap-3">
       <div className="flex flex-wrap items-start justify-between gap-3 rounded-lg border border-accent/25 bg-accent/[0.04] p-3">
         <div className="flex max-w-2xl flex-col">
-          <span className="text-[11.5px] font-bold text-text">Alertas personalizados</span>
-          <span className="text-[10px] leading-snug text-text-sec">
+          <span className="text-[0.71875rem] font-bold text-text">Alertas personalizados</span>
+          <span className="text-[0.625rem] leading-snug text-text-sec">
             Crie seus próprios alertas por condições, por exemplo "pneu com sulco abaixo de 4 mm <strong>e</strong> sem veículo".
             Alertas ligados aparecem no sino de notificações. Os alertas fixos do sistema (sulco, DOT, prazos de eventos…)
             seguem os limites de <strong>Regras</strong>.
@@ -107,14 +107,14 @@ export function TabAlertas() {
         <div className="flex shrink-0 gap-2">
         <Link
           to="/alertas"
-          className="flex items-center gap-1.5 rounded-md border border-border px-3 py-1.5 text-[11px] font-semibold text-text-sec transition hover:bg-hover"
+          className="flex items-center gap-1.5 rounded-md border border-border px-3 py-1.5 text-[0.6875rem] font-semibold text-text-sec transition hover:bg-hover"
         >
           <BellRing size={13} /> Central de alertas
         </Link>
         <button
           type="button"
           onClick={() => setEditor(editorVazio())}
-          className="flex items-center gap-1.5 rounded-md bg-accent px-3 py-1.5 text-[11px] font-semibold text-white transition hover:bg-accent-hover"
+          className="flex items-center gap-1.5 rounded-md bg-accent px-3 py-1.5 text-[0.6875rem] font-semibold text-white transition hover:bg-accent-hover"
         >
           <BellPlus size={13} /> Novo alerta
         </button>
@@ -122,14 +122,14 @@ export function TabAlertas() {
       </div>
 
       {isError && (
-        <div className="rounded border border-d/25 bg-d/[0.05] px-3 py-2 text-[10.5px] text-d">
+        <div className="rounded border border-d/25 bg-d/[0.05] px-3 py-2 text-[0.65625rem] text-d">
           Não foi possível carregar os alertas. Se acabou de atualizar o sistema, rode <code>pnpm db:migrate</code> e reinicie a API.
         </div>
       )}
 
       {!isLoading && !isError && alertas.length === 0 && (
         <div className="flex flex-col gap-3 rounded-xl border border-dashed border-border bg-card p-4">
-          <div className="flex items-center gap-2 text-[11.5px] font-semibold text-text">
+          <div className="flex items-center gap-2 text-[0.71875rem] font-semibold text-text">
             <Sparkles size={14} className="text-accent" /> Comece por um modelo
           </div>
           <div className="grid grid-cols-1 gap-2 md:grid-cols-3">
@@ -140,8 +140,8 @@ export function TabAlertas() {
                 onClick={() => setEditor(m.estado)}
                 className="flex flex-col items-start gap-0.5 rounded-lg border border-border-sub bg-subcard p-3 text-left transition hover:border-accent/50 hover:shadow-sm"
               >
-                <span className="text-[11.5px] font-semibold text-text">{m.titulo}</span>
-                <span className="text-[10px] text-text-sec">{m.descricao}</span>
+                <span className="text-[0.71875rem] font-semibold text-text">{m.titulo}</span>
+                <span className="text-[0.625rem] text-text-sec">{m.descricao}</span>
               </button>
             ))}
           </div>
@@ -161,15 +161,15 @@ export function TabAlertas() {
               <Interruptor ligado={a.ativa} onChange={(v) => aoAlternar(a, v)} rotulo={`Ativar alerta ${a.nome}`} />
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="truncate text-[12px] font-semibold text-text">{a.nome}</span>
-                  <span className={cn('rounded-full px-2 py-0.5 text-[9px] font-bold uppercase', COR_SEVERIDADE[a.severidade])}>
+                  <span className="truncate text-[0.75rem] font-semibold text-text">{a.nome}</span>
+                  <span className={cn('rounded-full px-2 py-0.5 text-[0.5625rem] font-bold uppercase', COR_SEVERIDADE[a.severidade])}>
                     {ROTULO_SEVERIDADE[a.severidade]}
                   </span>
-                  <span className="rounded-full bg-subcard px-2 py-0.5 text-[9px] font-semibold text-text-sec">
+                  <span className="rounded-full bg-subcard px-2 py-0.5 text-[0.5625rem] font-semibold text-text-sec">
                     {ENTIDADES[a.entidade].label}
                   </span>
                 </div>
-                <p className="mt-0.5 text-[10.5px] leading-snug text-text-sec">
+                <p className="mt-0.5 text-[0.65625rem] leading-snug text-text-sec">
                   {a.condicoes
                     .map((c) => descreverCondicao(a.entidade, c))
                     .join(a.combinador === 'todas' ? '  e  ' : '  ou  ')}

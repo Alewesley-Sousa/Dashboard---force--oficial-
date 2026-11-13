@@ -39,7 +39,7 @@ export function Pagination({
           <select
             value={pageSize}
             onChange={(e) => onPageSizeChange(Number(e.target.value))}
-            className="rounded border border-border bg-subcard px-1.5 py-1 text-[11px] text-text outline-none focus:border-accent"
+            className="rounded border border-border bg-subcard px-1.5 py-1 text-[0.6875rem] text-text outline-none focus:border-accent"
           >
             {TAMANHOS.map((t) => (
               <option key={t} value={t}>

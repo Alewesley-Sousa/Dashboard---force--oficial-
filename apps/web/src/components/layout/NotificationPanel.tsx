@@ -94,12 +94,12 @@ function ItemNotificacao({
       {/* Conteúdo */}
       <div className="flex min-w-0 flex-1 flex-col gap-0.5">
         <div className="flex items-baseline justify-between gap-2">
-          <span className="truncate text-[11.5px] font-bold text-text">
+          <span className="truncate text-[0.71875rem] font-bold text-text">
             {titulo}
           </span>
-          <span className="shrink-0 text-[9px] text-text-ter">{tempo}</span>
+          <span className="shrink-0 text-[0.5625rem] text-text-ter">{tempo}</span>
         </div>
-        <p className="line-clamp-2 text-[10.5px] leading-snug text-text-sec">
+        <p className="line-clamp-2 text-[0.65625rem] leading-snug text-text-sec">
           {descricao}
         </p>
 
@@ -108,7 +108,7 @@ function ItemNotificacao({
             type="button"
             onClick={onClickAcao}
             className={cn(
-              'mt-1 flex w-fit items-center gap-1 rounded px-1.5 py-0.5 text-[9.5px] font-semibold transition',
+              'mt-1 flex w-fit items-center gap-1 rounded px-1.5 py-0.5 text-[0.59375rem] font-semibold transition',
               paleta.bg,
               paleta.cor,
               'hover:underline',
@@ -219,7 +219,7 @@ export function NotificationPanel() {
       >
         <Bell size={15} />
         {naoLidasEfetivo > 0 && (
-          <span className="absolute -right-0.5 -top-0.5 flex h-[15px] min-w-[15px] items-center justify-center rounded-full border-2 border-app bg-d px-1 text-[9px] font-bold text-white">
+          <span className="absolute -right-0.5 -top-0.5 flex h-[15px] min-w-[15px] items-center justify-center rounded-full border-2 border-app bg-d px-1 text-[0.5625rem] font-bold text-white">
             {naoLidasEfetivo > 9 ? '9+' : naoLidasEfetivo}
           </span>
         )}
@@ -235,11 +235,11 @@ export function NotificationPanel() {
           <div className="flex items-center justify-between border-b border-border bg-subcard px-3 py-2">
             <div className="flex items-center gap-1.5">
               <Bell size={12} className="text-accent" />
-              <span className="text-[11.5px] font-bold text-text">
+              <span className="text-[0.71875rem] font-bold text-text">
                 Notificações
               </span>
               {naoLidasEfetivo > 0 && (
-                <span className="rounded-full bg-accent/15 px-1.5 py-0.5 text-[9px] font-bold text-accent">
+                <span className="rounded-full bg-accent/15 px-1.5 py-0.5 text-[0.5625rem] font-bold text-accent">
                   {naoLidasEfetivo}
                 </span>
               )}
@@ -301,10 +301,10 @@ export function NotificationPanel() {
                   <CheckCircle2 size={20} />
                 </div>
                 <div>
-                  <p className="text-[12px] font-semibold text-text">
+                  <p className="text-[0.75rem] font-semibold text-text">
                     Tudo em ordem
                   </p>
-                  <p className="mt-0.5 text-[10.5px] text-text-ter">
+                  <p className="mt-0.5 text-[0.65625rem] text-text-ter">
                     Nenhuma notificação no momento
                   </p>
                 </div>
@@ -333,11 +333,11 @@ export function NotificationPanel() {
             <button
               type="button"
               onClick={limparLidas}
-              className="text-[9.5px] font-semibold text-text-ter transition hover:text-d"
+              className="text-[0.59375rem] font-semibold text-text-ter transition hover:text-d"
             >
               Limpar lidas
             </button>
-            <span className="text-[9px] text-text-ter">
+            <span className="text-[0.5625rem] text-text-ter">
               Atualiza a cada 60s
             </span>
           </div>

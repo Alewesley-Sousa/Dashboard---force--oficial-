@@ -39,8 +39,8 @@ export function FieldCheckbox({
         <span>{label}</span>
       </label>
 
-      {erro && <span className="text-[11px] font-medium text-d">{erro}</span>}
-      {!erro && helpText && <span className="text-[11px] text-text-ter">{helpText}</span>}
+      {erro && <span className="text-[0.6875rem] font-medium text-d">{erro}</span>}
+      {!erro && helpText && <span className="text-[0.6875rem] text-text-ter">{helpText}</span>}
     </div>
   );
 }

@@ -17,7 +17,7 @@ function ClassePill({ classe }: { classe: Classe }) {
   const textoEscuro = classe === 'A' || classe === 'B' || classe === 'C';
   return (
     <span
-      className="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold"
+      className="inline-flex items-center rounded-full px-2 py-0.5 text-[0.625rem] font-bold"
       style={{
         backgroundColor: `${cor}73`,
         color: textoEscuro ? '#0A0C12' : '#FFFFFF',
@@ -59,13 +59,13 @@ export function SubAtivosTable({
         <table ref={tabelaRef} className="tabela-cartoes w-full min-w-[900px] border-collapse text-xs">
           <thead>
             <tr className="border-b border-border bg-subcard">
-              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.06em] text-text-sec">Código</th>
-              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.06em] text-text-sec">Tipo</th>
-              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.06em] text-text-sec">Ativo pai</th>
-              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.06em] text-text-sec">Marca / Modelo</th>
-              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.06em] text-text-sec">Classe</th>
-              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.06em] text-text-sec">Disponível</th>
-              <th className="whitespace-nowrap px-3 py-2.5 text-right text-[10px] font-semibold uppercase tracking-[0.06em] text-text-sec">Ações</th>
+              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">Código</th>
+              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">Tipo</th>
+              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">Ativo pai</th>
+              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">Marca / Modelo</th>
+              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">Classe</th>
+              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">Disponível</th>
+              <th className="whitespace-nowrap px-3 py-2.5 text-right text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">Ações</th>
             </tr>
           </thead>
           <tbody>
@@ -93,7 +93,7 @@ export function SubAtivosTable({
                 <td className="px-3 py-2.5">
                   <span
                     className={cn(
-                      'inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold',
+                      'inline-flex items-center rounded-full px-2 py-0.5 text-[0.625rem] font-bold',
                       s.disponivel
                         ? 'bg-a/20 text-[#2FA861]'
                         : 'bg-d/20 text-[#D45555]',
