@@ -1,4 +1,3 @@
-import { useRotulosTabela } from '@/hooks/useRotulosTabela';
 import { Eye, Pencil, Trash2 } from 'lucide-react';
 import { CORES_CLASSE, LABELS_CLASSE, type Classe } from '@/lib/classes-config';
 import { cn } from '@/lib/utils';
@@ -28,6 +27,19 @@ function ClassePill({ classe }: { classe: Classe }) {
   );
 }
 
+function StatusPill({ disponivel }: { disponivel: boolean }) {
+  return (
+    <span
+      className={cn(
+        'inline-flex items-center rounded-full px-2 py-0.5 text-[0.625rem] font-bold',
+        disponivel ? 'bg-a/20 text-[#2FA861]' : 'bg-d/20 text-[#D45555]',
+      )}
+    >
+      {disponivel ? 'Disponível' : 'Indisponível'}
+    </span>
+  );
+}
+
 export function AtivosTable({
   ativos,
   carregando,
@@ -35,7 +47,6 @@ export function AtivosTable({
   onEditar,
   onExcluir,
 }: Props) {
-  const tabelaRef = useRotulosTabela();
   if (carregando && ativos.length === 0) {
     return (
       <div className="rounded-lg border border-border bg-card p-10 text-center text-sm text-text-ter">
@@ -53,9 +64,51 @@ export function AtivosTable({
   }
 
   return (
-    <div className="overflow-hidden rounded-lg border border-border bg-card shadow-sm">
+    <>
+    {/* Mobile: linhas compactas (toque no corpo abre os detalhes) */}
+    <ul className="divide-y divide-border-sub overflow-hidden rounded-lg border border-border bg-card shadow-sm md:hidden">
+      {ativos.map((a) => (
+        <li key={a.id} className="flex items-center gap-1 py-1 pl-3 pr-1">
+          <button
+            type="button"
+            onClick={() => onVerDetalhes(a)}
+            aria-label={`Ver detalhes de ${a.codigo}`}
+            className="flex min-w-0 flex-1 flex-col gap-1 py-1.5 text-left"
+          >
+            <span className="flex items-baseline gap-2">
+              <span className="text-[0.8125rem] font-bold text-text">{a.codigo}</span>
+              <span className="min-w-0 truncate text-[0.75rem] text-text-sec">{a.placa ?? '—'}</span>
+            </span>
+            <span className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[0.6875rem] text-text-ter">
+              <ClassePill classe={a.classe} />
+              <StatusPill disponivel={a.disponivel} />
+              <span className="truncate">{[a.contrato, a.tipo].filter(Boolean).join(' · ') || '—'}</span>
+            </span>
+          </button>
+          <button
+            type="button"
+            onClick={() => onEditar(a)}
+            aria-label={`Editar ${a.codigo}`}
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded text-text-sec transition active:bg-accent-soft hover:text-accent"
+          >
+            <Pencil size={15} />
+          </button>
+          <button
+            type="button"
+            onClick={() => onExcluir(a)}
+            aria-label={`Excluir ${a.codigo}`}
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded text-text-sec transition active:bg-d/15 hover:text-d"
+          >
+            <Trash2 size={15} />
+          </button>
+        </li>
+      ))}
+    </ul>
+
+    {/* Tablet/desktop: tabela */}
+    <div className="hidden overflow-hidden rounded-lg border border-border bg-card shadow-sm md:block">
       <div className="w-full overflow-x-auto">
-        <table ref={tabelaRef} className="tabela-cartoes w-full min-w-[900px] border-collapse text-xs">
+        <table className="w-full min-w-[900px] border-collapse text-xs">
           <thead>
             <tr className="border-b border-border bg-subcard">
               <th className="whitespace-nowrap px-3 py-2.5 text-left text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">Código</th>
@@ -78,16 +131,7 @@ export function AtivosTable({
                 <td className="px-3 py-2.5 text-text">{a.contrato ?? '—'}</td>
                 <td className="px-3 py-2.5 text-text-sec">{a.tipo ?? '—'}</td>
                 <td className="px-3 py-2.5"><ClassePill classe={a.classe} /></td>
-                <td className="px-3 py-2.5">
-                  <span
-                    className={cn(
-                      'inline-flex items-center rounded-full px-2 py-0.5 text-[0.625rem] font-bold',
-                      a.disponivel ? 'bg-a/20 text-[#2FA861]' : 'bg-d/20 text-[#D45555]',
-                    )}
-                  >
-                    {a.disponivel ? 'Disponível' : 'Indisponível'}
-                  </span>
-                </td>
+                <td className="px-3 py-2.5"><StatusPill disponivel={a.disponivel} /></td>
                 <td className="px-3 py-2.5">
                   <div className="flex items-center justify-end gap-1">
                     <button
@@ -125,5 +169,6 @@ export function AtivosTable({
         </table>
       </div>
     </div>
+    </>
   );
 }
