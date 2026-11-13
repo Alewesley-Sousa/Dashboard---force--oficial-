@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
-import { Pencil, Trash2 } from 'lucide-react';
+import { Eye, Pencil, Trash2 } from 'lucide-react';
+import { MenuAcoes, type AcaoMenu } from './MenuAcoes';
 
 /** Lista compacta para telas pequenas (use junto de `hidden md:block` na tabela). */
 export function ListaCompacta({ children }: { children: ReactNode }) {
@@ -21,12 +22,20 @@ type Props = {
   onExcluir: () => void;
   /** Rótulo de acessibilidade, ex.: "VP0001". */
   nome: string;
+  /** Texto da ação do corpo no menu; `null` omite (quando "abrir" e "editar" são a mesma coisa). */
+  rotuloAbrir?: string | null;
 };
 
-/** Linha de ~3,5rem: corpo clicável + editar/excluir com 40px de toque. */
-export function LinhaCompacta({ topo, base, onAbrir, onEditar, onExcluir, nome }: Props) {
+/** Linha de ~3,5rem: corpo clicável + menu "⋮" (44px) com as ações. */
+export function LinhaCompacta({ topo, base, onAbrir, onEditar, onExcluir, nome, rotuloAbrir = 'Ver detalhes' }: Props) {
+  const acoes: AcaoMenu[] = [
+    ...(rotuloAbrir ? [{ rotulo: rotuloAbrir, icone: <Eye size={16} />, onSelecionar: onAbrir }] : []),
+    { rotulo: 'Editar', icone: <Pencil size={16} />, onSelecionar: onEditar },
+    { rotulo: 'Excluir', icone: <Trash2 size={16} />, onSelecionar: onExcluir, perigo: true },
+  ];
+
   return (
-    <li className="flex items-center gap-1 py-1 pl-3 pr-1">
+    <li className="flex items-center gap-1 py-1 pl-3 pr-0.5">
       <button
         type="button"
         onClick={onAbrir}
@@ -36,22 +45,7 @@ export function LinhaCompacta({ topo, base, onAbrir, onEditar, onExcluir, nome }
         <span className="flex min-w-0 items-baseline gap-2">{topo}</span>
         <span className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[0.6875rem] text-text-ter">{base}</span>
       </button>
-      <button
-        type="button"
-        onClick={onEditar}
-        aria-label={`Editar ${nome}`}
-        className="flex h-10 w-10 shrink-0 items-center justify-center rounded text-text-sec transition active:bg-accent-soft hover:text-accent"
-      >
-        <Pencil size={15} />
-      </button>
-      <button
-        type="button"
-        onClick={onExcluir}
-        aria-label={`Excluir ${nome}`}
-        className="flex h-10 w-10 shrink-0 items-center justify-center rounded text-text-sec transition active:bg-d/15 hover:text-d"
-      >
-        <Trash2 size={15} />
-      </button>
+      <MenuAcoes titulo={nome} acoes={acoes} />
     </li>
   );
 }

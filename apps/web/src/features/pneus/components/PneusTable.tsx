@@ -34,6 +34,7 @@ export function PneusTable({ pneus, carregando, onEditar, onExcluir }: Props) {
         <LinhaCompacta
           key={p.id}
           nome={p.codigo}
+          rotuloAbrir={null}
           onAbrir={() => onEditar(p)}
           onEditar={() => onEditar(p)}
           onExcluir={() => onExcluir(p)}

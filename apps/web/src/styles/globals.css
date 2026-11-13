@@ -254,3 +254,12 @@
 .fonte-grande {
   font-size: 17px;
 }
+
+@keyframes folha-acoes-in {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
