@@ -13,6 +13,7 @@ import {
   Shield,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { SeletorLista, type OpcaoSeletor } from '@/components/ui/SeletorLista';
 import type { TipoImport } from '../hooks/useImportar';
 import type { TemplateImportacao } from '../lib/templates';
 
@@ -403,6 +404,24 @@ export function SeletorTipoImportacao({
 }: Props) {
   const tipoSelecionado =
     TIPOS_CONFIG.find((t) => t.id === tipo) ?? TIPOS_CONFIG[0];
+  const templateAtual = templates.find((t) => t.id === tipoSelecionado.templateId);
+  const opcoesSeletor: OpcaoSeletor<TipoImport>[] = TIPOS_CONFIG.map((o) => ({
+    id: o.id,
+    label: o.titulo,
+    descricao: o.descricao,
+    icone: o.icone,
+    cor: o.cor,
+    bg: o.corBg,
+    borda: o.corBorda,
+    selo:
+      temArquivo && contagens?.[o.id]
+        ? (
+          <span className={cn('rounded-full px-1.5 py-0.5 text-[0.5625rem] font-bold', o.corBg, o.cor)}>
+            {contagens[o.id]}
+          </span>
+        )
+        : undefined,
+  }));
 
   return (
     <div className="flex flex-col">
@@ -411,8 +430,29 @@ export function SeletorTipoImportacao({
         totalDisponivel={TIPOS_CONFIG.length}
       />
 
-      {/* Grid 3 colunas */}
-      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+      {/* Abaixo de lg: seletor compacto + atalho para o template do tipo escolhido */}
+      <div className="flex flex-col gap-2 lg:hidden">
+        <SeletorLista
+          opcoes={opcoesSeletor}
+          valor={tipo}
+          onChange={onChange}
+          ariaLabel="O que importar"
+          disabled={disabled}
+        />
+        {templateAtual && onVerTemplate && (
+          <button
+            type="button"
+            onClick={() => onVerTemplate(templateAtual)}
+            className="flex min-h-10 w-fit items-center gap-1.5 rounded-md border border-border px-3 text-[0.6875rem] font-semibold text-[#217346] transition hover:bg-hover"
+          >
+            <FileSpreadsheet size={12} />
+            Ver template
+          </button>
+        )}
+      </div>
+
+      {/* A partir de lg: grade de cards */}
+      <div className="hidden grid-cols-3 gap-2.5 lg:grid">
         {TIPOS_CONFIG.map((opcao, index) => {
           const template = templates.find((t) => t.id === opcao.templateId);
           return (
