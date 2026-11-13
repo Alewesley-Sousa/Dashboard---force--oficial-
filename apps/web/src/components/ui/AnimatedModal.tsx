@@ -88,7 +88,7 @@ export function AnimatedModal({
   return createPortal(
     <div
       className={cn(
-        'fixed inset-0 flex items-center justify-center p-4',
+        'fixed inset-0 flex items-end justify-center p-0 sm:items-center sm:p-4',
         'transition-all duration-[300ms] ease-out',
         animandoSaida
           ? 'opacity-0 backdrop-blur-0 pointer-events-none'
@@ -107,7 +107,7 @@ export function AnimatedModal({
     >
       <div
         className={cn(
-          'flex w-full flex-col rounded-xl border border-border bg-card shadow-2xl',
+          'flex w-full flex-col rounded-t-xl rounded-b-none border border-border bg-card pb-[env(safe-area-inset-bottom)] shadow-2xl sm:rounded-xl sm:pb-0',
           maxWidth,
           className,
         )}
@@ -115,7 +115,7 @@ export function AnimatedModal({
           animation: animandoSaida
             ? `force-modal-out ${duracaoSaida}ms cubic-bezier(0.4, 0, 0.6, 1) forwards`
             : 'force-modal-in 400ms cubic-bezier(0.34, 1.56, 0.64, 1)',
-          maxHeight: '90vh',
+          maxHeight: '90dvh',
         }}
       >
         {children}

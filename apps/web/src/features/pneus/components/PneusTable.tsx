@@ -1,3 +1,4 @@
+import { useRotulosTabela } from '@/hooks/useRotulosTabela';
 import { Pencil, Trash2 } from 'lucide-react';
 import type { PneuResponse } from '../hooks/usePneusMutations';
 
@@ -9,6 +10,7 @@ type Props = {
 };
 
 export function PneusTable({ pneus, carregando, onEditar, onExcluir }: Props) {
+  const tabelaRef = useRotulosTabela();
   if (carregando && pneus.length === 0) {
     return (
       <div className="rounded-lg border border-border bg-card p-10 text-center text-sm text-text-ter">
@@ -29,7 +31,7 @@ export function PneusTable({ pneus, carregando, onEditar, onExcluir }: Props) {
   return (
     <div className="overflow-hidden rounded-lg border border-border bg-card shadow-sm">
       <div className="w-full overflow-x-auto">
-        <table className="w-full min-w-[1000px] border-collapse text-xs">
+        <table ref={tabelaRef} className="tabela-cartoes w-full min-w-[1000px] border-collapse text-xs">
           <thead>
             <tr className="border-b border-border bg-subcard">
               <th className="whitespace-nowrap px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.06em] text-text-sec">

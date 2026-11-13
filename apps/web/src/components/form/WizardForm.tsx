@@ -209,12 +209,12 @@ export function WizardForm({
 
   return (
     <div
-      className="fixed inset-0 z-[300] flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-[300] flex items-end justify-center bg-black/50 p-0 backdrop-blur-sm sm:items-center sm:p-4"
       onClick={(e) => {
         if (e.target === e.currentTarget && !ocupado) onFechar();
       }}
     >
-      <div className="flex max-h-[90dvh] w-full max-w-2xl flex-col rounded-xl border border-border bg-card shadow-2xl">
+      <div className="flex max-h-[90dvh] w-full max-w-2xl flex-col rounded-t-xl rounded-b-none border border-border bg-card pb-[env(safe-area-inset-bottom)] shadow-2xl sm:rounded-xl sm:pb-0">
         <div className="flex items-start justify-between border-b border-border px-6 py-4">
           <div className="min-w-0">
             <h2 className="text-lg font-bold text-text">

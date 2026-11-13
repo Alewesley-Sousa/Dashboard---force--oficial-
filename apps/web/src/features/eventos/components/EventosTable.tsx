@@ -1,3 +1,4 @@
+import { useRotulosTabela } from '@/hooks/useRotulosTabela';
 import { Eye, Pencil, Trash2, AlertTriangle, ClipboardList, Wrench, MapPin, FileText } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { EventoResponse } from '../hooks/useEventosMutations';
@@ -51,6 +52,7 @@ export function EventosTable({
   onEditar,
   onExcluir,
 }: Props) {
+  const tabelaRef = useRotulosTabela();
   if (carregando && eventos.length === 0) {
     return (
       <div className="rounded-lg border border-border bg-card p-10 text-center text-sm text-text-ter">
@@ -70,7 +72,7 @@ export function EventosTable({
   return (
     <div className="overflow-hidden rounded-lg border border-border bg-card shadow-sm">
       <div className="w-full overflow-x-auto">
-        <table className="w-full min-w-[1000px] border-collapse text-xs">
+        <table ref={tabelaRef} className="tabela-cartoes w-full min-w-[1000px] border-collapse text-xs">
           <thead>
             <tr className="border-b border-border bg-subcard">
               <th className="whitespace-nowrap px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.06em] text-text-sec">Data</th>

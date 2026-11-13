@@ -1,3 +1,4 @@
+import { useRotulosTabela } from '@/hooks/useRotulosTabela';
 import { Eye, Pencil, Trash2 } from 'lucide-react';
 import { CORES_CLASSE, LABELS_CLASSE, type Classe } from '@/lib/classes-config';
 import { cn } from '@/lib/utils';
@@ -34,6 +35,7 @@ export function AtivosTable({
   onEditar,
   onExcluir,
 }: Props) {
+  const tabelaRef = useRotulosTabela();
   if (carregando && ativos.length === 0) {
     return (
       <div className="rounded-lg border border-border bg-card p-10 text-center text-sm text-text-ter">
@@ -53,7 +55,7 @@ export function AtivosTable({
   return (
     <div className="overflow-hidden rounded-lg border border-border bg-card shadow-sm">
       <div className="w-full overflow-x-auto">
-        <table className="w-full min-w-[900px] border-collapse text-xs">
+        <table ref={tabelaRef} className="tabela-cartoes w-full min-w-[900px] border-collapse text-xs">
           <thead>
             <tr className="border-b border-border bg-subcard">
               <th className="whitespace-nowrap px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.06em] text-text-sec">Código</th>
