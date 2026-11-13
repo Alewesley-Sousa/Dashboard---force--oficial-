@@ -1,9 +1,11 @@
-import { useEffect, useMemo, useState } from 'react';
-import { Plus, Search } from 'lucide-react';
+import { useDeferredValue, useEffect, useMemo, useState } from 'react';
+import { Plus } from 'lucide-react';
 import { toast } from 'sonner';
 import { CONTRATOS } from '@/lib/constantes';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { Pagination } from '@/components/ui/Pagination';
+import { CampoBusca } from '@/components/ui/CampoBusca';
+import { montarSugestoes } from '@/lib/sugestoes-busca';
 import {
   useCriarAtivo,
   useEditarAtivo,
@@ -38,8 +40,20 @@ export function AtivosPage() {
   const ativos = data?.items ?? [];
   const total = data?.total ?? 0;
 
+  const buscaTabela = useDeferredValue(busca);
+  const sugestoes = useMemo(
+    () =>
+      montarSugestoes(ativos, [
+        { categoria: 'Código', valor: (a) => a.codigo },
+        { categoria: 'Placa', valor: (a) => a.placa },
+        { categoria: 'Tipo', valor: (a) => a.tipo },
+        { categoria: 'Titular', valor: (a) => a.titular },
+      ]),
+    [ativos],
+  );
+
   const filtrados = useMemo(() => {
-    const termo = busca.trim().toLowerCase();
+    const termo = buscaTabela.trim().toLowerCase();
     return ativos.filter((a) => {
       if (filtroContrato !== 'todos' && a.contrato !== filtroContrato) return false;
       if (termo) {
@@ -48,7 +62,7 @@ export function AtivosPage() {
       }
       return true;
     });
-  }, [ativos, busca, filtroContrato]);
+  }, [ativos, buscaTabela, filtroContrato]);
 
   function abrirNovo() {
     setAtivoEditando(null);
@@ -114,16 +128,12 @@ export function AtivosPage() {
       </div>
 
       <div className="flex flex-wrap items-center gap-2 rounded-lg border border-border bg-card px-3 py-2.5 shadow-sm">
-        <div className="flex min-w-[200px] flex-1 items-center gap-2 rounded border border-border bg-subcard px-2.5 py-1.5 focus-within:border-accent focus-within:ring-2 focus-within:ring-accent/20">
-          <Search size={14} className="shrink-0 text-text-ter" />
-          <input
-            type="text"
-            value={busca}
-            onChange={(e) => setBusca(e.target.value)}
-            placeholder="Buscar por código, placa, tipo ou titular..."
-            className="min-w-0 flex-1 border-none bg-transparent text-xs text-text outline-none placeholder:text-text-ter"
-          />
-        </div>
+        <CampoBusca
+          valor={busca}
+          onChange={setBusca}
+          placeholder="Buscar por código, placa, tipo ou titular..."
+          sugestoes={sugestoes}
+        />
 
         <select
           value={filtroContrato}

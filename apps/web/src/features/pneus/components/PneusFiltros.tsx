@@ -1,4 +1,6 @@
-import { X, Search } from 'lucide-react';
+import { X } from 'lucide-react';
+import { CampoBusca } from '@/components/ui/CampoBusca';
+import type { Sugestao } from '@/lib/sugestoes-busca';
 import { useOpcoesPneus, type FiltrosPneus } from '../hooks/usePneus';
 import { EIXOS_PNEU, LADOS_PNEU, uniq } from '@/lib/constantes';
 import { cn } from '@/lib/utils';
@@ -6,6 +8,7 @@ import { cn } from '@/lib/utils';
 type Props = {
   busca: string;
   onBuscaChange: (v: string) => void;
+  sugestoes?: Sugestao[];
   filtros: FiltrosPneus;
   onFiltrosChange: (f: FiltrosPneus) => void;
   onLimpar: () => void;
@@ -18,6 +21,7 @@ const CLASSE_SELECT =
 export function PneusFiltros({
   busca,
   onBuscaChange,
+  sugestoes,
   filtros,
   onFiltrosChange,
   onLimpar,
@@ -51,16 +55,12 @@ export function PneusFiltros({
     <div className="flex flex-col gap-2 rounded-lg border border-border bg-card p-3 shadow-sm">
       {/* Linha 1: busca + ativo pai + situação */}
       <div className="flex flex-wrap items-center gap-2">
-        <div className="flex min-w-[200px] flex-1 items-center gap-2 rounded border border-border bg-subcard px-2.5 py-1.5 focus-within:border-accent focus-within:ring-2 focus-within:ring-accent/20">
-          <Search size={14} className="shrink-0 text-text-ter" />
-          <input
-            type="text"
-            value={busca}
-            onChange={(e) => onBuscaChange(e.target.value)}
-            placeholder="Buscar por código, DOT, marca..."
-            className="min-w-0 flex-1 border-none bg-transparent text-xs text-text outline-none placeholder:text-text-ter"
-          />
-        </div>
+        <CampoBusca
+          valor={busca}
+          onChange={onBuscaChange}
+          placeholder="Buscar por código, DOT, marca..."
+          sugestoes={sugestoes}
+        />
 
         <select
           value={filtros.ativo ?? ''}

@@ -1,8 +1,10 @@
-import { useEffect, useState } from 'react';
-import { Plus, Search } from 'lucide-react';
+import { useDeferredValue, useEffect, useMemo, useState } from 'react';
+import { Plus } from 'lucide-react';
 import { toast } from 'sonner';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { Pagination } from '@/components/ui/Pagination';
+import { CampoBusca } from '@/components/ui/CampoBusca';
+import { montarSugestoes } from '@/lib/sugestoes-busca';
 import {
   useCriarSubAtivo,
   useEditarSubAtivo,
@@ -36,10 +38,23 @@ export function SubAtivosPage() {
   const subAtivos = data?.items ?? [];
   const total = data?.total ?? 0;
 
+  const buscaTabela = useDeferredValue(busca);
+  const sugestoes = useMemo(
+    () =>
+      montarSugestoes(subAtivos, [
+        { categoria: 'Código', valor: (s) => s.codigo },
+        { categoria: 'Tipo', valor: (s) => s.tipo },
+        { categoria: 'Ativo pai', valor: (s) => s.ativo_pai_codigo },
+        { categoria: 'Marca', valor: (s) => s.marca },
+        { categoria: 'Modelo', valor: (s) => s.modelo },
+      ]),
+    [subAtivos],
+  );
+
   const filtrados = subAtivos.filter((s) => {
-    if (!busca.trim()) return true;
+    if (!buscaTabela.trim()) return true;
     const alvo = `${s.codigo} ${s.tipo ?? ''} ${s.ativo_pai_codigo} ${s.marca ?? ''} ${s.modelo ?? ''} ${s.observacoes ?? ''}`.toLowerCase();
-    return alvo.includes(busca.trim().toLowerCase());
+    return alvo.includes(buscaTabela.trim().toLowerCase());
   });
 
   function abrirNovo() {
@@ -105,16 +120,12 @@ export function SubAtivosPage() {
 
       {/* Filtros */}
       <div className="flex flex-wrap items-center gap-2 rounded-lg border border-border bg-card px-3 py-2.5 shadow-sm">
-        <div className="flex min-w-[200px] flex-1 items-center gap-2 rounded border border-border bg-subcard px-2.5 py-1.5 focus-within:border-accent focus-within:ring-2 focus-within:ring-accent/20">
-          <Search size={14} className="shrink-0 text-text-ter" />
-          <input
-            type="text"
-            value={busca}
-            onChange={(e) => setBusca(e.target.value)}
-            placeholder="Buscar por código, tipo, ativo pai, marca..."
-            className="min-w-0 flex-1 border-none bg-transparent text-xs text-text outline-none placeholder:text-text-ter"
-          />
-        </div>
+        <CampoBusca
+          valor={busca}
+          onChange={setBusca}
+          placeholder="Buscar por código, tipo, ativo pai, marca..."
+          sugestoes={sugestoes}
+        />
       </div>
 
       {/* Tabela + paginação */}

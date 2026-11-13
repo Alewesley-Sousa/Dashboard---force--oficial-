@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useDeferredValue, useEffect, useMemo, useState } from 'react';
 import { Plus } from 'lucide-react';
 import { toast } from 'sonner';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
@@ -12,6 +12,7 @@ import {
 import { useListarPneus, type FiltrosPneus } from '../hooks/usePneus';
 import { PneuForm } from '../components/PneuForm';
 import { PneusTable } from '../components/PneusTable';
+import { montarSugestoes } from '@/lib/sugestoes-busca';
 import { PneusFiltros } from '../components/PneusFiltros';
 
 export function PneusPage() {
@@ -38,14 +39,27 @@ export function PneusPage() {
   const total = data?.total ?? 0;
 
   // Busca client-side na página atual
+  const buscaTabela = useDeferredValue(busca);
+  const sugestoes = useMemo(
+    () =>
+      montarSugestoes(pneus, [
+        { categoria: 'Código', valor: (p) => p.codigo },
+        { categoria: 'Ativo', valor: (p) => p.ativo_pai_codigo },
+        { categoria: 'Marca', valor: (p) => p.marca },
+        { categoria: 'Medida', valor: (p) => p.medida },
+        { categoria: 'DOT', valor: (p) => p.dot },
+      ]),
+    [pneus],
+  );
+
   const filtrados = useMemo(() => {
-    if (!busca.trim()) return pneus;
-    const termo = busca.trim().toLowerCase();
+    if (!buscaTabela.trim()) return pneus;
+    const termo = buscaTabela.trim().toLowerCase();
     return pneus.filter((p) => {
       const alvo = `${p.codigo} ${p.ativo_pai_codigo ?? ''} ${p.eixo ?? ''} ${p.lado ?? ''} ${p.marca ?? ''} ${p.medida ?? ''} ${p.dot ?? ''} ${p.sulco_atual ?? ''}`.toLowerCase();
       return alvo.includes(termo);
     });
-  }, [pneus, busca]);
+  }, [pneus, buscaTabela]);
 
   function abrirNovo() {
     setPneuEditando(null);
@@ -114,6 +128,7 @@ export function PneusPage() {
       <PneusFiltros
         busca={busca}
         onBuscaChange={setBusca}
+        sugestoes={sugestoes}
         filtros={filtros}
         onFiltrosChange={setFiltros}
         onLimpar={limparFiltros}
