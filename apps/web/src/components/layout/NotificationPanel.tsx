@@ -228,7 +228,7 @@ export function NotificationPanel() {
       {/* Painel */}
       {aberto && (
         <div
-          className="absolute right-0 top-[calc(100%+8px)] z-[200] w-[360px] max-w-[90vw] overflow-hidden rounded-xl border border-border bg-card shadow-2xl"
+          className="fixed inset-x-[2.5vw] top-[4.5rem] sm:absolute sm:inset-x-auto sm:right-0 sm:top-[calc(100%+8px)] sm:w-[22.5rem] sm:max-w-[90vw] z-[200] flex max-h-[min(85dvh,calc(100dvh-5.5rem))] flex-col overflow-hidden rounded-xl border border-border bg-card shadow-2xl"
           style={{ animation: 'notif-drop-in 200ms ease-out' }}
         >
           {/* Header */}
@@ -280,7 +280,7 @@ export function NotificationPanel() {
           </div>
 
           {/* Corpo */}
-          <div className="max-h-[360px] overflow-y-auto">
+          <div className="min-h-0 flex-1 overflow-y-auto sm:max-h-[22.5rem] sm:flex-none">
             {carregando && notificacoes.length === 0 && (
               <div className="flex flex-col gap-1.5 p-3">
                 {[1, 2, 3].map((i) => (

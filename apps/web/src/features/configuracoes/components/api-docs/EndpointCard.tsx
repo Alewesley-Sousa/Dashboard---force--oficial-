@@ -3,6 +3,7 @@ import { Check, ChevronDown, Copy, Terminal } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { Endpoint, Param } from './catalogo';
 import { COR_METODO, curlDe } from './estilos';
+import { Secao } from './Secao';
 import { TestarEndpoint } from './TestarEndpoint';
 
 /** Mostra a rota destacando os parâmetros (`:codigo`). */
@@ -113,7 +114,7 @@ export function EndpointCard({ ep, base, mode, aberto, onToggle }: Props) {
       </button>
 
       {aberto && (
-        <div className="flex flex-col gap-3 border-t border-border-sub px-3 py-3">
+        <div className="flex flex-col gap-2.5 border-t border-border-sub px-2.5 py-2.5 lg:gap-3 lg:px-3 lg:py-3">
           {ep.desc && <p className="text-[0.6875rem] leading-snug text-text-sec">{ep.desc}</p>}
           {ep.nota && <p className="rounded bg-c/10 px-2 py-1 text-[0.625rem] text-[#8F6D2E]">{ep.nota}</p>}
 
@@ -123,20 +124,29 @@ export function EndpointCard({ ep, base, mode, aberto, onToggle }: Props) {
             <BotaoCopiar texto={curl} rotulo="curl" icone={<Terminal size={10} />} />
           </div>
 
-          {ep.path && <Tabela titulo="Parâmetros de rota" params={ep.path} />}
-          {ep.query && <Tabela titulo="Parâmetros de busca (query)" params={ep.query} />}
-          {ep.body && <Tabela titulo={ep.multipart ? 'Envio de arquivo (multipart/form-data)' : 'Corpo (JSON)'} params={ep.body} />}
+          {(ep.path || ep.query || ep.body || ep.corpoExemplo !== undefined) && (
+            <Secao titulo="Parâmetros e exemplo de corpo">
+              {ep.path && <Tabela titulo="Parâmetros de rota" params={ep.path} />}
+              {ep.query && <Tabela titulo="Parâmetros de busca (query)" params={ep.query} />}
+              {ep.body && <Tabela titulo={ep.multipart ? 'Envio de arquivo (multipart/form-data)' : 'Corpo (JSON)'} params={ep.body} />}
 
-          {ep.corpoExemplo !== undefined && (
-            <div>
-              <div className="mb-1 text-[0.5625rem] font-bold uppercase tracking-wider text-text-ter">Exemplo de corpo</div>
-              <pre className="overflow-auto rounded border border-border-sub bg-subcard p-2 font-mono text-[0.59375rem] leading-relaxed text-text">
-                {JSON.stringify(ep.corpoExemplo, null, 2)}
-              </pre>
-            </div>
+              {ep.corpoExemplo !== undefined && (
+                <div>
+                  <div className="mb-1 text-[0.5625rem] font-bold uppercase tracking-wider text-text-ter">Exemplo de corpo</div>
+                  <pre className="overflow-auto rounded border border-border-sub bg-subcard p-2 font-mono text-[0.59375rem] leading-relaxed text-text">
+                    {JSON.stringify(ep.corpoExemplo, null, 2)}
+                  </pre>
+                </div>
+              )}
+
+            </Secao>
           )}
 
-          {testavel && <TestarEndpoint ep={ep} base={base} />}
+          {testavel && (
+            <Secao titulo="Testar agora" destaque>
+              <TestarEndpoint ep={ep} base={base} />
+            </Secao>
+          )}
           {!testavel && ep.metodo !== 'GET' && (
             <p className="text-[0.625rem] text-text-ter">
               Esta rota altera dados, então não há botão de teste aqui. Use o <strong>curl</strong> acima ou o Postman.

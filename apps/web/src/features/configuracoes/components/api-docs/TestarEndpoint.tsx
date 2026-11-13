@@ -84,7 +84,7 @@ export function TestarEndpoint({ ep, base }: { ep: Endpoint; base: string }) {
       </div>
 
       {campos.length > 0 && (
-        <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
+        <div className="grid grid-cols-2 gap-1.5">
           {campos.map((c) => (
             <label key={`${c.grupo}-${c.nome}`} className="flex flex-col gap-0.5">
               <span className="font-mono text-[0.59375rem] text-text-sec">
@@ -147,7 +147,7 @@ export function TestarEndpoint({ ep, base }: { ep: Endpoint; base: string }) {
 
       {res && (
         <div>
-          <pre className="max-h-72 overflow-auto rounded border border-border-sub bg-card p-2.5 font-mono text-[0.59375rem] leading-relaxed text-text">
+          <pre className="max-h-44 overflow-auto lg:max-h-72 rounded border border-border-sub bg-card p-2.5 font-mono text-[0.59375rem] leading-relaxed text-text">
             {res.texto || '(resposta vazia)'}
           </pre>
           {res.truncado && (
