@@ -322,7 +322,7 @@ export function EventoDetalhesModal({
             type="button"
             onClick={() => evento && onExcluir(evento)}
             disabled={!evento}
-            className="flex h-7 w-7 items-center justify-center rounded text-text-sec transition hover:bg-d/15 hover:text-d disabled:opacity-50"
+            className="flex h-7 w-7 pointer-coarse:h-10 pointer-coarse:w-10 items-center justify-center rounded text-text-sec transition hover:bg-d/15 hover:text-d disabled:opacity-50"
             title="Excluir evento"
           >
             <Trash2 size={12} />

@@ -15,7 +15,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           id="app-content"
           className="scroll-force-fina flex-1 min-h-0 min-w-0 overflow-y-auto overflow-x-hidden pr-1 pb-4"
         >
-          {children}
+          <div className="mx-auto w-full max-w-[112rem]">{children}</div>
         </main>
       </div>
 

@@ -180,7 +180,7 @@ export function TabAlertas() {
                   type="button"
                   onClick={() => setEditor(editorDe(a))}
                   title="Editar"
-                  className="flex h-7 w-7 items-center justify-center rounded text-text-sec transition hover:bg-accent-soft hover:text-accent"
+                  className="flex h-7 w-7 pointer-coarse:h-10 pointer-coarse:w-10 items-center justify-center rounded text-text-sec transition hover:bg-accent-soft hover:text-accent"
                 >
                   <Pencil size={13} />
                 </button>
@@ -188,7 +188,7 @@ export function TabAlertas() {
                   type="button"
                   onClick={() => setExcluindo(a)}
                   title="Excluir"
-                  className="flex h-7 w-7 items-center justify-center rounded text-text-sec transition hover:bg-d/15 hover:text-d"
+                  className="flex h-7 w-7 pointer-coarse:h-10 pointer-coarse:w-10 items-center justify-center rounded text-text-sec transition hover:bg-d/15 hover:text-d"
                 >
                   <Trash2 size={13} />
                 </button>

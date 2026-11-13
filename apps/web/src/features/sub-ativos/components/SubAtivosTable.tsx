@@ -109,7 +109,7 @@ export function SubAtivosTable({
                       onClick={() => onVerDetalhes(s)}
                       title="Ver detalhes"
                       aria-label={`Ver detalhes de ${s.codigo}`}
-                      className="flex h-7 w-7 items-center justify-center rounded text-text-sec transition hover:bg-accent/10 hover:text-accent"
+                      className="flex h-7 w-7 pointer-coarse:h-10 pointer-coarse:w-10 items-center justify-center rounded text-text-sec transition hover:bg-accent/10 hover:text-accent"
                     >
                       <Eye size={14} />
                     </button>
@@ -118,7 +118,7 @@ export function SubAtivosTable({
                       onClick={() => onEditar(s)}
                       title="Editar"
                       aria-label={`Editar ${s.codigo}`}
-                      className="flex h-7 w-7 items-center justify-center rounded text-text-sec transition hover:bg-accent-soft hover:text-accent"
+                      className="flex h-7 w-7 pointer-coarse:h-10 pointer-coarse:w-10 items-center justify-center rounded text-text-sec transition hover:bg-accent-soft hover:text-accent"
                     >
                       <Pencil size={14} />
                     </button>
@@ -127,7 +127,7 @@ export function SubAtivosTable({
                       onClick={() => onExcluir(s)}
                       title="Excluir"
                       aria-label={`Excluir ${s.codigo}`}
-                      className="flex h-7 w-7 items-center justify-center rounded text-text-sec transition hover:bg-d/15 hover:text-d"
+                      className="flex h-7 w-7 pointer-coarse:h-10 pointer-coarse:w-10 items-center justify-center rounded text-text-sec transition hover:bg-d/15 hover:text-d"
                     >
                       <Trash2 size={14} />
                     </button>

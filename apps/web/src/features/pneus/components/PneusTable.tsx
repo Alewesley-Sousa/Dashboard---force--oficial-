@@ -105,7 +105,7 @@ export function PneusTable({ pneus, carregando, onEditar, onExcluir }: Props) {
                       onClick={() => onEditar(p)}
                       title="Editar"
                       aria-label={`Editar ${p.codigo}`}
-                      className="flex h-7 w-7 items-center justify-center rounded text-text-sec transition hover:bg-accent-soft hover:text-accent"
+                      className="flex h-7 w-7 pointer-coarse:h-10 pointer-coarse:w-10 items-center justify-center rounded text-text-sec transition hover:bg-accent-soft hover:text-accent"
                     >
                       <Pencil size={14} />
                     </button>
@@ -114,7 +114,7 @@ export function PneusTable({ pneus, carregando, onEditar, onExcluir }: Props) {
                       onClick={() => onExcluir(p)}
                       title="Excluir"
                       aria-label={`Excluir ${p.codigo}`}
-                      className="flex h-7 w-7 items-center justify-center rounded text-text-sec transition hover:bg-d/15 hover:text-d"
+                      className="flex h-7 w-7 pointer-coarse:h-10 pointer-coarse:w-10 items-center justify-center rounded text-text-sec transition hover:bg-d/15 hover:text-d"
                     >
                       <Trash2 size={14} />
                     </button>

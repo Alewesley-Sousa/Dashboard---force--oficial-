@@ -155,7 +155,7 @@ export function AlertasPage() {
         <select
           value={alertaId}
           onChange={(ev) => setAlertaId(ev.target.value === 'todos' ? 'todos' : Number(ev.target.value))}
-          className="rounded border border-border bg-card px-2 py-1.5 text-[11px] text-text outline-none focus:border-accent"
+          className="max-w-full rounded border border-border bg-card px-2 py-1.5 text-[11px] text-text outline-none focus:border-accent"
           aria-label="Filtrar por alerta"
         >
           <option value="todos">Todos os alertas</option>
@@ -163,13 +163,13 @@ export function AlertasPage() {
             <option key={a.id} value={a.id}>{a.nome}</option>
           ))}
         </select>
-        <label className="flex items-center gap-1.5 rounded border border-border bg-card px-2 py-1.5 text-text-sec focus-within:border-accent">
+        <label className="flex w-full items-center gap-1.5 rounded border border-border bg-card px-2 py-1.5 text-text-sec focus-within:border-accent sm:w-auto">
           <Search size={12} />
           <input
             value={busca}
             onChange={(ev) => setBusca(ev.target.value)}
             placeholder="Buscar item ou mensagem"
-            className="w-48 bg-transparent text-[11px] text-text outline-none"
+            className="min-w-0 flex-1 bg-transparent text-[11px] text-text outline-none sm:w-48 sm:flex-none"
           />
         </label>
       </div>

@@ -135,7 +135,7 @@ export function AtivoDetalhesModal({
               type="button"
               onClick={() => ativo && onExcluir(ativo.codigo)}
               disabled={!ativo}
-              className="flex h-7 w-7 items-center justify-center rounded text-text-sec transition hover:bg-d/15 hover:text-d disabled:opacity-50"
+              className="flex h-7 w-7 pointer-coarse:h-10 pointer-coarse:w-10 items-center justify-center rounded text-text-sec transition hover:bg-d/15 hover:text-d disabled:opacity-50"
               title="Excluir ativo"
             >
               <Trash2 size={12} />

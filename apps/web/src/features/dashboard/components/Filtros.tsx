@@ -129,7 +129,7 @@ export function Filtros() {
         </div>
 
         {/* Status + limpar */}
-        <div className="ml-auto flex items-center gap-3 border-l border-border-sub pl-4">
+        <div className="flex w-full flex-wrap items-center gap-3 border-t border-border-sub pt-3 sm:ml-auto sm:w-auto sm:border-l sm:border-t-0 sm:pl-4 sm:pt-0">
           <span className="text-[11px] text-text-sec">
             Mostrando{' '}
             <strong className="text-text">

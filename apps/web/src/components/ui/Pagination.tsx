@@ -23,7 +23,7 @@ export function Pagination({
   const fim = Math.min(page * pageSize, total);
 
   const btnBase =
-    'flex h-7 w-7 items-center justify-center rounded border border-border bg-card text-text-sec transition hover:bg-hover hover:text-text disabled:cursor-not-allowed disabled:opacity-40';
+    'flex h-7 w-7 pointer-coarse:h-10 pointer-coarse:w-10 items-center justify-center rounded border border-border bg-card text-text-sec transition hover:bg-hover hover:text-text disabled:cursor-not-allowed disabled:opacity-40';
 
   return (
     <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border bg-card px-3 py-2.5">

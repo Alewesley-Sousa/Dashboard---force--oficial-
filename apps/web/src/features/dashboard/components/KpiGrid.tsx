@@ -14,7 +14,8 @@ export function KpiGrid() {
   }
 
   return (
-    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="@container">
+    <div className="grid grid-cols-1 gap-4 @md:grid-cols-2 @3xl:grid-cols-4">
       <KpiCard titulo="Ativos" dado={data?.ativos} carregando={isLoading} />
       <KpiCard titulo="Sub-ativos" dado={data?.subativos} carregando={isLoading} />
       <KpiCard titulo="Eventos abertos" dado={data?.eventos} carregando={isLoading} />
@@ -24,6 +25,7 @@ export function KpiGrid() {
         carregando={isLoading}
         variante="alerta"
       />
+    </div>
     </div>
   );
 }

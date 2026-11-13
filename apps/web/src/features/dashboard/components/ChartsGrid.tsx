@@ -4,9 +4,9 @@ import { AvailabilityGauge } from './charts/AvailabilityGauge';
 
 export function ChartsGrid() {
   return (
-    <div className="mb-4 flex flex-col gap-4">
+    <div className="@container mb-4 flex flex-col gap-4">
       {/* Linha 1: Classes + Slot direito (heatmap ou donut) */}
-      <div className="grid items-stretch gap-4 lg:grid-cols-[minmax(320px,5fr)_minmax(0,7fr)]">
+      <div className="grid items-stretch gap-4 @4xl:grid-cols-[minmax(20rem,5fr)_minmax(0,7fr)]">
         <ClassesChartCard />
         <div className="flex min-w-0 flex-col">
           <ContratoSlot />

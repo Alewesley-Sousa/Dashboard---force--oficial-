@@ -173,7 +173,7 @@ function AcoesRapidas() {
             onClick={() => navigate(a.url)}
             className="group flex flex-col items-start gap-1.5 rounded-lg border border-border bg-card p-2.5 text-left transition-all hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-sm"
           >
-            <div className="flex h-7 w-7 items-center justify-center rounded-md bg-accent/10 text-accent transition group-hover:bg-accent group-hover:text-white">
+            <div className="flex h-7 w-7 pointer-coarse:h-10 pointer-coarse:w-10 items-center justify-center rounded-md bg-accent/10 text-accent transition group-hover:bg-accent group-hover:text-white">
               <Icone size={13} />
             </div>
             <div>

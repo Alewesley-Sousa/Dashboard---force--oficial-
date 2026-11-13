@@ -125,7 +125,7 @@ export function AlertaEditor({ inicial, salvando, onSalvar, onFechar }: Props) {
           <button
             type="button"
             onClick={onFechar}
-            className="flex h-7 w-7 items-center justify-center rounded text-text-sec transition hover:bg-hover hover:text-text"
+            className="flex h-7 w-7 pointer-coarse:h-10 pointer-coarse:w-10 items-center justify-center rounded text-text-sec transition hover:bg-hover hover:text-text"
             aria-label="Fechar"
           >
             <X size={14} />

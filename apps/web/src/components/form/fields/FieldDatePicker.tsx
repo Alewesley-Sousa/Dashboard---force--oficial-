@@ -299,7 +299,7 @@ export function FieldDatePicker({
               <button
                 type="button"
                 onClick={() => irParaAno(-1)}
-                className="flex h-7 w-7 items-center justify-center rounded text-text-sec transition hover:bg-hover hover:text-text"
+                className="flex h-7 w-7 pointer-coarse:h-10 pointer-coarse:w-10 items-center justify-center rounded text-text-sec transition hover:bg-hover hover:text-text"
                 title="Ano anterior"
               >
                 <ChevronsLeft size={13} />
@@ -307,7 +307,7 @@ export function FieldDatePicker({
               <button
                 type="button"
                 onClick={() => irParaMes(-1)}
-                className="flex h-7 w-7 items-center justify-center rounded text-text-sec transition hover:bg-hover hover:text-text"
+                className="flex h-7 w-7 pointer-coarse:h-10 pointer-coarse:w-10 items-center justify-center rounded text-text-sec transition hover:bg-hover hover:text-text"
                 title="Mês anterior"
               >
                 <ChevronLeft size={13} />
@@ -347,7 +347,7 @@ export function FieldDatePicker({
               <button
                 type="button"
                 onClick={() => irParaMes(1)}
-                className="flex h-7 w-7 items-center justify-center rounded text-text-sec transition hover:bg-hover hover:text-text"
+                className="flex h-7 w-7 pointer-coarse:h-10 pointer-coarse:w-10 items-center justify-center rounded text-text-sec transition hover:bg-hover hover:text-text"
                 title="Próximo mês"
               >
                 <ChevronRight size={13} />
@@ -355,7 +355,7 @@ export function FieldDatePicker({
               <button
                 type="button"
                 onClick={() => irParaAno(1)}
-                className="flex h-7 w-7 items-center justify-center rounded text-text-sec transition hover:bg-hover hover:text-text"
+                className="flex h-7 w-7 pointer-coarse:h-10 pointer-coarse:w-10 items-center justify-center rounded text-text-sec transition hover:bg-hover hover:text-text"
                 title="Próximo ano"
               >
                 <ChevronsRight size={13} />

@@ -3,9 +3,11 @@ import { TopSubativosTable } from './TopSubativosTable';
 
 export function TablesGrid() {
   return (
-    <div className="mb-4 grid items-start gap-4 lg:grid-cols-2">
-      <TopAtivosTable />
-      <TopSubativosTable />
+    <div className="@container mb-4">
+      <div className="grid items-start gap-4 @4xl:grid-cols-2">
+        <TopAtivosTable />
+        <TopSubativosTable />
+      </div>
     </div>
   );
 }

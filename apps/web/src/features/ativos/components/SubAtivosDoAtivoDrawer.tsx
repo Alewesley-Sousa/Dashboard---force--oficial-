@@ -405,10 +405,10 @@ export function SubAtivosDoAtivoDrawer({ ativoCodigo, aberto, onFechar }: Props)
           </div>
 
           <div className="flex items-center rounded border border-border bg-card p-0.5">
-            <button type="button" onClick={() => setView('lista')} title="Visualizar como lista" className={cn('flex h-7 w-7 items-center justify-center rounded transition', view === 'lista' ? 'bg-accent text-white' : 'text-text-sec hover:bg-hover')}>
+            <button type="button" onClick={() => setView('lista')} title="Visualizar como lista" className={cn('flex h-7 w-7 pointer-coarse:h-10 pointer-coarse:w-10 items-center justify-center rounded transition', view === 'lista' ? 'bg-accent text-white' : 'text-text-sec hover:bg-hover')}>
               <List size={13} />
             </button>
-            <button type="button" onClick={() => setView('grid')} title="Visualizar como grade" className={cn('flex h-7 w-7 items-center justify-center rounded transition', view === 'grid' ? 'bg-accent text-white' : 'text-text-sec hover:bg-hover')}>
+            <button type="button" onClick={() => setView('grid')} title="Visualizar como grade" className={cn('flex h-7 w-7 pointer-coarse:h-10 pointer-coarse:w-10 items-center justify-center rounded transition', view === 'grid' ? 'bg-accent text-white' : 'text-text-sec hover:bg-hover')}>
               <LayoutGrid size={13} />
             </button>
           </div>
@@ -500,11 +500,11 @@ export function SubAtivosDoAtivoDrawer({ ativoCodigo, aberto, onFechar }: Props)
             Mostrando <strong className="text-text">{inicio}</strong>–<strong className="text-text">{fim}</strong> de <strong className="text-text">{total}</strong>
           </span>
           <div className="flex items-center gap-1">
-            <button type="button" onClick={() => setPage((p) => Math.max(1, p - 1))} disabled={page <= 1} className="flex h-7 w-7 items-center justify-center rounded border border-border bg-card text-text-sec transition hover:bg-hover disabled:cursor-not-allowed disabled:opacity-40">
+            <button type="button" onClick={() => setPage((p) => Math.max(1, p - 1))} disabled={page <= 1} className="flex h-7 w-7 pointer-coarse:h-10 pointer-coarse:w-10 items-center justify-center rounded border border-border bg-card text-text-sec transition hover:bg-hover disabled:cursor-not-allowed disabled:opacity-40">
               <ChevronLeft size={14} />
             </button>
             <span className="px-2 text-[11px] text-text-sec">Página <strong className="text-text">{page}</strong> de <strong className="text-text">{totalPaginas}</strong></span>
-            <button type="button" onClick={() => setPage((p) => Math.min(totalPaginas, p + 1))} disabled={page >= totalPaginas} className="flex h-7 w-7 items-center justify-center rounded border border-border bg-card text-text-sec transition hover:bg-hover disabled:cursor-not-allowed disabled:opacity-40">
+            <button type="button" onClick={() => setPage((p) => Math.min(totalPaginas, p + 1))} disabled={page >= totalPaginas} className="flex h-7 w-7 pointer-coarse:h-10 pointer-coarse:w-10 items-center justify-center rounded border border-border bg-card text-text-sec transition hover:bg-hover disabled:cursor-not-allowed disabled:opacity-40">
               <ChevronRight size={14} />
             </button>
           </div>

@@ -124,7 +124,7 @@ export function EventosTable({
                         type="button"
                         onClick={() => onVerDetalhes(e)}
                         title="Ver detalhes"
-                        className="flex h-7 w-7 items-center justify-center rounded text-text-sec transition hover:bg-accent/10 hover:text-accent"
+                        className="flex h-7 w-7 pointer-coarse:h-10 pointer-coarse:w-10 items-center justify-center rounded text-text-sec transition hover:bg-accent/10 hover:text-accent"
                       >
                         <Eye size={14} />
                       </button>
@@ -132,7 +132,7 @@ export function EventosTable({
                         type="button"
                         onClick={() => onEditar(e)}
                         title="Editar"
-                        className="flex h-7 w-7 items-center justify-center rounded text-text-sec transition hover:bg-accent-soft hover:text-accent"
+                        className="flex h-7 w-7 pointer-coarse:h-10 pointer-coarse:w-10 items-center justify-center rounded text-text-sec transition hover:bg-accent-soft hover:text-accent"
                       >
                         <Pencil size={14} />
                       </button>
@@ -140,7 +140,7 @@ export function EventosTable({
                         type="button"
                         onClick={() => onExcluir(e)}
                         title="Excluir"
-                        className="flex h-7 w-7 items-center justify-center rounded text-text-sec transition hover:bg-d/15 hover:text-d"
+                        className="flex h-7 w-7 pointer-coarse:h-10 pointer-coarse:w-10 items-center justify-center rounded text-text-sec transition hover:bg-d/15 hover:text-d"
                       >
                         <Trash2 size={14} />
                       </button>
