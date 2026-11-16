@@ -42,7 +42,7 @@ SQLite (data/force.sqlite)
 | Regras de pneu/sulco/DOT | `packages/shared/src/domain/pneu-limites.ts`, `pneu.ts` |
 | Regras ajustáveis | `packages/shared/src/domain/configuracoes.ts` |
 | Alertas (campos, avaliação, mensagem) | `packages/shared/src/domain/alertas.ts` |
-| Central de alertas, baixas | `apps/api/src/modules/alertas/alertas.service.ts` |
+| Central de alertas, baixas | `apps/api/src/modules/alertas/` (`avaliacao.ts`; `alertas.service.ts` é a fachada) |
 | Importação de planilha | `packages/shared/src/imports/aliases.ts`, `apps/api/src/modules/imports/` |
 | Rotas montadas | `apps/api/src/app.ts` |
 | Telas | `apps/web/src/features/<recurso>/` |
