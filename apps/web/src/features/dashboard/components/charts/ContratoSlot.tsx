@@ -1,7 +1,7 @@
 import { Doughnut } from 'react-chartjs-2';
 import { Chart as ChartJS, ArcElement, Tooltip } from 'chart.js';
 import ChartDataLabels from 'chartjs-plugin-datalabels';
-import { useContratos } from '../../hooks/useContratos';
+import { useContratosDashboard } from '../../hooks/useContratosDashboard';
 import { useFilterStore } from '@/stores/filter-store';
 import {
   CLASSES,
@@ -195,7 +195,7 @@ function DonutContrato({
 
 /* ---------- SLOT ---------- */
 export function ContratoSlot() {
-  const { data, isLoading } = useContratos();
+  const { data, isLoading } = useContratosDashboard();
   const contrato = useFilterStore((s) => s.contrato);
 
   if (isLoading && !data) {

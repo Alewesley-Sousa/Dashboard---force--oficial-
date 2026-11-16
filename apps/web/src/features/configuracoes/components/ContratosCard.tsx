@@ -5,12 +5,12 @@ import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { ApiError } from '@/lib/api/client';
 import { ConfigCard } from './ConfigCard';
 import {
-  useContratos,
+  useContratosConfig,
   useCriarContrato,
   useEditarContrato,
   useExcluirContrato,
   type Contrato,
-} from '../hooks/useContratos';
+} from '../hooks/useContratosConfig';
 
 const INPUT =
   'min-w-0 rounded border border-border bg-card px-2 py-1 text-[0.6875rem] text-text outline-none focus:border-accent';
@@ -20,7 +20,7 @@ function mensagemDeErro(e: unknown, padrao: string): string {
 }
 
 export function ContratosCard() {
-  const { data: contratos = [], isLoading } = useContratos();
+  const { data: contratos = [], isLoading } = useContratosConfig();
   const criar = useCriarContrato();
   const editar = useEditarContrato();
   const excluir = useExcluirContrato();

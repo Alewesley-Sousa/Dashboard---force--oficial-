@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { getContratos, getHeatmap } from '@/lib/api/endpoints';
 import { useFilterStore } from '@/stores/filter-store';
 
-export function useContratos() {
+export function useContratosDashboard() {
   const contrato = useFilterStore((s) => s.contrato);
   const classe = useFilterStore((s) => s.classe);
   const focoId = useFilterStore((s) => s.focoId);

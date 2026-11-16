@@ -5,7 +5,7 @@ export type Contrato = { id: number; sigla: string; nome: string; ativos: number
 
 const CHAVE = ['contratos'] as const;
 
-export function useContratos() {
+export function useContratosConfig() {
   return useQuery({
     queryKey: CHAVE,
     queryFn: () => apiFetch<Contrato[]>('/contratos'),
