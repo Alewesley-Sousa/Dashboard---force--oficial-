@@ -9,8 +9,8 @@ import { SubAtivosDoAtivoDrawer } from './SubAtivosDoAtivoDrawer';
 import { EsquemaPneus } from './EsquemaPneus';
 import { cn } from '@/lib/utils';
 import { type Aba, type Ativo, type Props, type RespostaEventos, type RespostaSimples } from './ativo-detalhes/tipos';
-import { BadgeClasse, BadgeDisponibilidade } from './ativo-detalhes/badges';
-import { Bloco, ItemEvento, LinhaInfo, StatCard } from './ativo-detalhes/blocos';
+import { BadgeClasse, BadgeDisponibilidade } from '@/components/detalhes/badges';
+import { Bloco, ItemEvento, LinhaInfo, StatCard } from '@/components/detalhes/blocos';
 import { SkeletonDetalhes, TicketInterno } from './ativo-detalhes/ticket';
 
 /* ============================================================

@@ -1,9 +1,8 @@
 import { useState } from 'react';
-import { Truck, Copy, Check, ExternalLink } from 'lucide-react';
+import { Truck, Copy, Check, ExternalLink, FileText, ClipboardList, AlertTriangle, MapPin, Activity } from 'lucide-react';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
-import { type Evento } from './tipos';
-import { IconeEvento, diasDesde, formatarData } from './helpers';
+import { diasDesde, formatarData } from './helpers';
 
 /* ============================================================
    STAT CARD — valor aceita unknown (null incluso)
@@ -180,14 +179,23 @@ export function Bloco({
    ITEM EVENTO
    ============================================================ */
 
-export function ItemEvento({ evento }: { evento: Evento }) {
-  const Icone = IconeEvento({ tipo: evento.tipo });
+/** Ícone do tipo de evento (renderiza direto, sem criar componente durante a renderização). */
+export function IconeEvento({ tipo, size, className }: { tipo: string; size: number; className?: string }) {
+  const t = tipo.toLowerCase();
+  if (t.includes('avaria')) return <AlertTriangle size={size} className={className} />;
+  if (t.includes('vistoria')) return <ClipboardList size={size} className={className} />;
+  if (t.includes('manuten')) return <Activity size={size} className={className} />;
+  if (t.includes('moviment')) return <MapPin size={size} className={className} />;
+  return <FileText size={size} className={className} />;
+}
+
+export function ItemEvento({ evento }: { evento: { tipo: string; data_evento: string; descricao: string } }) {
   const dias = diasDesde(evento.data_evento);
 
   return (
     <div className="flex items-start gap-2 border-b border-border-sub py-2 last:border-b-0">
       <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-subcard">
-        <Icone size={11} className="text-text-sec" />
+        <IconeEvento tipo={evento.tipo} size={11} className="text-text-sec" />
       </div>
       <div className="flex min-w-0 flex-1 flex-col">
         <div className="flex items-baseline justify-between gap-2">
