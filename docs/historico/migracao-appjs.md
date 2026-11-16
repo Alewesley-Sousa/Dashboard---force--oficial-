@@ -1,3 +1,5 @@
+> ⚠️ **Documento histórico.** Registra o planejamento da migração do antigo `app.js` para a stack atual (React + Hono + SQLite). A migração já foi concluída e o conteúdo **não reflete o sistema de hoje** (não cobre alertas, Central de alertas nem Configurações). Para o estado atual, veja [`../arquitetura.md`](../arquitetura.md) e o [README](../../README.md).
+
 # Documento de Migração — FORCE Dashboard
 
 Abaixo está o documento completo, estruturado para ser salvo como `docs/MIGRATION.md` (ou similar) no repositório. Ele cobre stack, arquitetura, estrutura de pastas, responsabilidade de cada arquivo, modelo SQLite, API, roadmap por fases, convenções, testes e onboarding. Foi escrito em português e no formato "spec viva" — pode evoluir junto com o código.

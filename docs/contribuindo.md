@@ -1,0 +1,51 @@
+# Contribuindo
+
+## Antes de abrir o commit
+
+```bash
+pnpm typecheck && pnpm test && pnpm lint
+```
+
+Mudou comportamento? **Atualize o `.md` correspondente em `docs/`** (e o catálogo de API, se mexeu em rota).
+
+## Receitas
+
+**Novo campo em uma entidade**
+1. `packages/db/src/schema.ts` → `pnpm db:generate` → `pnpm db:migrate`.
+2. Schema Zod em `packages/shared/src/schemas/`.
+3. Service e rota em `apps/api/src/modules/<recurso>/`.
+4. Tipo/endpoint em `apps/web/src/lib/api/`, depois formulário e tabela.
+5. Se o campo deve valer em alertas, adicione em `ENTIDADES` (`shared/domain/alertas.ts`).
+
+**Novo endpoint**
+1. Função no `<recurso>.service.ts`; handler no `<recurso>.routes.ts` (só valida e chama o service).
+2. Rota nova de recurso? Monte em `apps/api/src/app.ts`.
+3. Registre no `features/configuracoes/components/api-docs/catalogo.ts`.
+4. Web: função em `lib/api/endpoints.ts` e hook em `features/<recurso>/hooks`.
+
+**Nova regra de negócio**
+1. Função pura em `packages/shared/src/domain/<área>.ts` (exporte pelo `index.ts`).
+2. Teste em `domain.test.ts` ou `regras.test.ts`.
+3. Limite ajustável pelo dono? Inclua em `configuracoes.ts`, não como constante solta.
+
+**Novo alerta pronto (modelo)**: `apps/web/src/features/configuracoes/components/modelos-alerta.ts`.
+
+**Dependência**: `pnpm add <lib> --filter @force/<pacote>`. Dependências internas: `"@force/x": "workspace:*"` no `package.json`.
+
+## Convenções de código
+
+- Domínio em português (`Ativo`, `Evento`); evite `data`, `item`, `obj` genéricos.
+- Condição com nome: `eventoEncerrado(status)` em vez de regex solta.
+- Padrão visual repetido 3+ vezes vira componente.
+- Comentário explica o **porquê**, não o quê.
+- Arquivo acima de ~300 linhas: pergunte o que dá para extrair (aviso, não regra).
+- **Não remova** logs de auditoria, validações ou mensagens de erro ao "limpar" código: elas carregam regra e rastreabilidade.
+- Tailwind mobile-first; veja [frontend.md](frontend.md).
+
+## Gerado × editável
+
+| Arquivo | Editar à mão? |
+|---|---|
+| `packages/db/migrations/*.sql` aplicadas | ❌ (crie outra) |
+| `data/force.sqlite` | ❌ (use `db:studio`) |
+| `pnpm-lock.yaml`, `dist/`, `.turbo/` | ❌ |

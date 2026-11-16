@@ -1,8 +1,26 @@
-# Responsividade — padrões e checklist
+# Frontend
+
+`apps/web`: React 19, Vite, Tailwind 4, TanStack Query, react-router-dom 7, zustand.
+
+## Organização
+
+```
+src/
+├── app/                 App, providers e rotas
+├── components/layout/   AppShell, Sidebar, Topbar
+├── features/<recurso>/  pages/ · components/ · hooks/   (ativos, alertas, configuracoes, dashboard, eventos, imports, lixeira, pneus, sub-ativos)
+├── components/ui/       peças compartilhadas (SeletorLista, MenuAcoes, LinhaCompacta, CampoBusca, AnimatedModal…)
+├── lib/api/             client, endpoints, mutations
+└── stores/              estado local (zustand)
+```
+
+Regra: página monta, hook busca dados, função pura (em `shared` ou `lib/`) decide.
+
+## Responsividade — padrões e checklist
 
 Mobile-first com Tailwind 4: o estilo base é o do celular; `sm:`, `md:`, `lg:` só acrescentam.
 
-## Padrões do projeto
+### Padrões do projeto
 
 | Necessidade | Como fazer |
 |---|---|
@@ -16,7 +34,7 @@ Mobile-first com Tailwind 4: o estilo base é o do celular; `sm:`, `md:`, `lg:` 
 | Tamanho de texto | `text-[0.6875rem]` (rem), não px. |
 | Larguras | `min-w-0`, `flex-1`, `w-full`, `max-w-[…rem]`; evite `w-[Npx]` fixo. O conteúdo das páginas é limitado a `112rem` no AppShell. |
 
-## Checklist por largura
+### Checklist por largura
 
 Testar no DevTools (modo dispositivo) e, ao final, em um iPhone/Android reais.
 
