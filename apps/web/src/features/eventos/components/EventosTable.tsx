@@ -2,6 +2,8 @@ import { LinhaCompacta, ListaCompacta } from '@/components/ui/LinhaCompacta';
 import { Eye, Pencil, Trash2, AlertTriangle, ClipboardList, Wrench, MapPin, FileText } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { EventoResponse } from '../hooks/useEventosMutations';
+import { Th } from '@/components/ui/Th';
+import { BotaoIcone } from '@/components/ui/BotaoIcone';
 
 type Props = {
   eventos: EventoResponse[];
@@ -104,12 +106,12 @@ export function EventosTable({
         <table className="w-full min-w-[1000px] border-collapse text-xs">
           <thead>
             <tr className="border-b border-border bg-subcard">
-              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">Data</th>
-              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">Tipo</th>
-              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">Descrição</th>
-              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">Alvo</th>
-              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">Status</th>
-              <th className="whitespace-nowrap px-3 py-2.5 text-right text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">Ações</th>
+              <Th>Data</Th>
+              <Th>Tipo</Th>
+              <Th>Descrição</Th>
+              <Th>Alvo</Th>
+              <Th>Status</Th>
+              <Th direita>Ações</Th>
             </tr>
           </thead>
           <tbody>
@@ -149,30 +151,27 @@ export function EventosTable({
                   </td>
                   <td className="px-3 py-2.5">
                     <div className="flex items-center justify-end gap-1">
-                      <button
-                        type="button"
+                      <BotaoIcone
                         onClick={() => onVerDetalhes(e)}
                         title="Ver detalhes"
-                        className="flex h-7 w-7 pointer-coarse:h-10 pointer-coarse:w-10 items-center justify-center rounded text-text-sec transition hover:bg-accent/10 hover:text-accent"
+                        tom="ver"
                       >
                         <Eye size={14} />
-                      </button>
-                      <button
-                        type="button"
+                      </BotaoIcone>
+                      <BotaoIcone
                         onClick={() => onEditar(e)}
                         title="Editar"
-                        className="flex h-7 w-7 pointer-coarse:h-10 pointer-coarse:w-10 items-center justify-center rounded text-text-sec transition hover:bg-accent-soft hover:text-accent"
+                        tom="editar"
                       >
                         <Pencil size={14} />
-                      </button>
-                      <button
-                        type="button"
+                      </BotaoIcone>
+                      <BotaoIcone
                         onClick={() => onExcluir(e)}
                         title="Excluir"
-                        className="flex h-7 w-7 pointer-coarse:h-10 pointer-coarse:w-10 items-center justify-center rounded text-text-sec transition hover:bg-d/15 hover:text-d"
+                        tom="perigo"
                       >
                         <Trash2 size={14} />
-                      </button>
+                      </BotaoIcone>
                     </div>
                   </td>
                 </tr>

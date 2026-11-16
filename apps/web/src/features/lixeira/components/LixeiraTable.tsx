@@ -19,6 +19,7 @@ import {
   type TipoLixeira,
   type ItemGenerico,
 } from '../hooks/useLixeira';
+import { Th } from '@/components/ui/Th';
 
 type Props = {
   tipo: TipoLixeira;
@@ -220,21 +221,21 @@ export function LixeiraTable({
           <thead className="sticky top-0 z-10 bg-subcard">
             <tr className="border-b border-border">
               <th className="w-8 px-2 py-2.5" />
-              <th className="px-3 py-2.5 text-left text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">
+              <Th quebra>
                 Código
-              </th>
-              <th className="px-3 py-2.5 text-left text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">
+              </Th>
+              <Th quebra>
                 {config.coluna2}
-              </th>
-              <th className="px-3 py-2.5 text-left text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">
+              </Th>
+              <Th quebra>
                 {config.coluna3}
-              </th>
-              <th className="px-3 py-2.5 text-left text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">
+              </Th>
+              <Th quebra>
                 Excluído
-              </th>
-              <th className="px-3 py-2.5 text-right text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">
+              </Th>
+              <Th direita quebra>
                 Ação
-              </th>
+              </Th>
             </tr>
           </thead>
           <tbody>

@@ -10,3 +10,10 @@ export {
   ORDEM_CLASSE,
   type Classe,
 } from '@force/shared';
+
+/** Cor do selo de "dias em aberto": ≥180 vermelho, ≥60 laranja, senão neutro. */
+export function classeDias(dias: number): string {
+  if (dias >= 180) return 'bg-d/20 text-[#ff9e9e]';
+  if (dias >= 60) return 'bg-c/20 text-[#ffb07e]';
+  return 'bg-border text-text-sec';
+}

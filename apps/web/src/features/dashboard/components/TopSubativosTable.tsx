@@ -1,13 +1,8 @@
 import { useTopSubativos } from '../hooks/useTopSubativos';
 import { useFilterStore } from '@/stores/filter-store';
-import { CORES_CLASSE, LABELS_CLASSE, type Classe } from '@/lib/classes-config';
+import { CORES_CLASSE, LABELS_CLASSE, classeDias, type Classe } from '@/lib/classes-config';
 import { cn } from '@/lib/utils';
-
-function classeDias(dias: number): string {
-  if (dias >= 180) return 'bg-d/20 text-[#ff9e9e]';
-  if (dias >= 60) return 'bg-c/20 text-[#ffb07e]';
-  return 'bg-border text-text-sec';
-}
+import { Th } from '@/components/ui/Th';
 
 export function TopSubativosTable() {
   const { data, isLoading } = useTopSubativos();
@@ -80,24 +75,24 @@ export function TopSubativosTable() {
         <table className="w-full min-w-[480px] border-collapse text-xs">
           <thead>
             <tr className="border-b border-border">
-              <th className="whitespace-nowrap px-1.5 py-2 text-left text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">
+              <Th compacto>
                 Sub-ativo ID
-              </th>
-              <th className="whitespace-nowrap px-1.5 py-2 text-left text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">
+              </Th>
+              <Th compacto>
                 Ativo Pai
-              </th>
-              <th className="whitespace-nowrap px-1.5 py-2 text-left text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">
+              </Th>
+              <Th compacto>
                 Classe
-              </th>
-              <th className="whitespace-nowrap px-1.5 py-2 text-left text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">
+              </Th>
+              <Th compacto>
                 Data evento
-              </th>
-              <th className="whitespace-nowrap px-1.5 py-2 text-left text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">
+              </Th>
+              <Th compacto>
                 Dias
-              </th>
-              <th className="whitespace-nowrap px-1.5 py-2 text-left text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">
+              </Th>
+              <Th compacto>
                 Recomendação
-              </th>
+              </Th>
             </tr>
           </thead>
           <tbody>

@@ -21,6 +21,7 @@ import {
 import { AlertaEditor } from './AlertaEditor';
 import { editorDe, editorVazio, type EstadoEditor } from './alerta-estado';
 import { MODELOS_ALERTA } from './modelos-alerta';
+import { BotaoIcone } from '@/components/ui/BotaoIcone';
 
 const COR_SEVERIDADE: Record<Severidade, string> = {
   info: 'bg-accent/10 text-accent',
@@ -176,22 +177,20 @@ export function TabAlertas() {
                 </p>
               </div>
               <div className="flex items-center gap-1">
-                <button
-                  type="button"
+                <BotaoIcone
                   onClick={() => setEditor(editorDe(a))}
                   title="Editar"
-                  className="flex h-7 w-7 pointer-coarse:h-10 pointer-coarse:w-10 items-center justify-center rounded text-text-sec transition hover:bg-accent-soft hover:text-accent"
+                  tom="editar"
                 >
                   <Pencil size={13} />
-                </button>
-                <button
-                  type="button"
+                </BotaoIcone>
+                <BotaoIcone
                   onClick={() => setExcluindo(a)}
                   title="Excluir"
-                  className="flex h-7 w-7 pointer-coarse:h-10 pointer-coarse:w-10 items-center justify-center rounded text-text-sec transition hover:bg-d/15 hover:text-d"
+                  tom="perigo"
                 >
                   <Trash2 size={13} />
-                </button>
+                </BotaoIcone>
               </div>
             </li>
           ))}

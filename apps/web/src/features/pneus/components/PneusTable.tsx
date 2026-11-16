@@ -1,6 +1,8 @@
 import { LinhaCompacta, ListaCompacta } from '@/components/ui/LinhaCompacta';
 import { Pencil, Trash2 } from 'lucide-react';
 import type { PneuResponse } from '../hooks/usePneusMutations';
+import { Th } from '@/components/ui/Th';
+import { BotaoIcone } from '@/components/ui/BotaoIcone';
 
 type Props = {
   pneus: PneuResponse[];
@@ -62,30 +64,30 @@ export function PneusTable({ pneus, carregando, onEditar, onExcluir }: Props) {
         <table className="w-full min-w-[1000px] border-collapse text-xs">
           <thead>
             <tr className="border-b border-border bg-subcard">
-              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">
+              <Th>
                 Código
-              </th>
-              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">
+              </Th>
+              <Th>
                 Ativo pai
-              </th>
-              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">
+              </Th>
+              <Th>
                 Eixo / Lado
-              </th>
-              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">
+              </Th>
+              <Th>
                 Marca / Medida
-              </th>
-              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">
+              </Th>
+              <Th>
                 DOT
-              </th>
-              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">
+              </Th>
+              <Th>
                 Sulco
-              </th>
-              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">
+              </Th>
+              <Th>
                 Instalação
-              </th>
-              <th className="whitespace-nowrap px-3 py-2.5 text-right text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">
+              </Th>
+              <Th direita>
                 Ações
-              </th>
+              </Th>
             </tr>
           </thead>
           <tbody>
@@ -128,24 +130,22 @@ export function PneusTable({ pneus, carregando, onEditar, onExcluir }: Props) {
                 </td>
                 <td className="px-3 py-2.5">
                   <div className="flex items-center justify-end gap-1">
-                    <button
-                      type="button"
+                    <BotaoIcone
                       onClick={() => onEditar(p)}
                       title="Editar"
                       aria-label={`Editar ${p.codigo}`}
-                      className="flex h-7 w-7 pointer-coarse:h-10 pointer-coarse:w-10 items-center justify-center rounded text-text-sec transition hover:bg-accent-soft hover:text-accent"
+                      tom="editar"
                     >
                       <Pencil size={14} />
-                    </button>
-                    <button
-                      type="button"
+                    </BotaoIcone>
+                    <BotaoIcone
                       onClick={() => onExcluir(p)}
                       title="Excluir"
                       aria-label={`Excluir ${p.codigo}`}
-                      className="flex h-7 w-7 pointer-coarse:h-10 pointer-coarse:w-10 items-center justify-center rounded text-text-sec transition hover:bg-d/15 hover:text-d"
+                      tom="perigo"
                     >
                       <Trash2 size={14} />
-                    </button>
+                    </BotaoIcone>
                   </div>
                 </td>
               </tr>

@@ -1,8 +1,10 @@
 import { LinhaCompacta, ListaCompacta } from '@/components/ui/LinhaCompacta';
 import { Eye, Pencil, Trash2 } from 'lucide-react';
-import { CORES_CLASSE, LABELS_CLASSE, type Classe } from '@/lib/classes-config';
+import { ClassePill } from '@/components/ui/pills';
 import { cn } from '@/lib/utils';
 import type { SubAtivoResponse } from '../hooks/useSubAtivosMutations';
+import { Th } from '@/components/ui/Th';
+import { BotaoIcone } from '@/components/ui/BotaoIcone';
 
 type Props = {
   subAtivos: SubAtivoResponse[];
@@ -11,22 +13,6 @@ type Props = {
   onEditar: (s: SubAtivoResponse) => void;
   onExcluir: (s: SubAtivoResponse) => void;
 };
-
-function ClassePill({ classe }: { classe: Classe }) {
-  const cor = CORES_CLASSE[classe];
-  const textoEscuro = classe === 'A' || classe === 'B' || classe === 'C';
-  return (
-    <span
-      className="inline-flex items-center rounded-full px-2 py-0.5 text-[0.625rem] font-bold"
-      style={{
-        backgroundColor: `${cor}73`,
-        color: textoEscuro ? '#0A0C12' : '#FFFFFF',
-      }}
-    >
-      {LABELS_CLASSE[classe]}
-    </span>
-  );
-}
 
 export function SubAtivosTable({
   subAtivos,
@@ -91,13 +77,13 @@ export function SubAtivosTable({
         <table className="w-full min-w-[900px] border-collapse text-xs">
           <thead>
             <tr className="border-b border-border bg-subcard">
-              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">Código</th>
-              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">Tipo</th>
-              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">Ativo pai</th>
-              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">Marca / Modelo</th>
-              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">Classe</th>
-              <th className="whitespace-nowrap px-3 py-2.5 text-left text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">Disponível</th>
-              <th className="whitespace-nowrap px-3 py-2.5 text-right text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">Ações</th>
+              <Th>Código</Th>
+              <Th>Tipo</Th>
+              <Th>Ativo pai</Th>
+              <Th>Marca / Modelo</Th>
+              <Th>Classe</Th>
+              <Th>Disponível</Th>
+              <Th direita>Ações</Th>
             </tr>
           </thead>
           <tbody>
@@ -136,33 +122,30 @@ export function SubAtivosTable({
                 </td>
                 <td className="px-3 py-2.5">
                   <div className="flex items-center justify-end gap-1">
-                    <button
-                      type="button"
+                    <BotaoIcone
                       onClick={() => onVerDetalhes(s)}
                       title="Ver detalhes"
                       aria-label={`Ver detalhes de ${s.codigo}`}
-                      className="flex h-7 w-7 pointer-coarse:h-10 pointer-coarse:w-10 items-center justify-center rounded text-text-sec transition hover:bg-accent/10 hover:text-accent"
+                      tom="ver"
                     >
                       <Eye size={14} />
-                    </button>
-                    <button
-                      type="button"
+                    </BotaoIcone>
+                    <BotaoIcone
                       onClick={() => onEditar(s)}
                       title="Editar"
                       aria-label={`Editar ${s.codigo}`}
-                      className="flex h-7 w-7 pointer-coarse:h-10 pointer-coarse:w-10 items-center justify-center rounded text-text-sec transition hover:bg-accent-soft hover:text-accent"
+                      tom="editar"
                     >
                       <Pencil size={14} />
-                    </button>
-                    <button
-                      type="button"
+                    </BotaoIcone>
+                    <BotaoIcone
                       onClick={() => onExcluir(s)}
                       title="Excluir"
                       aria-label={`Excluir ${s.codigo}`}
-                      className="flex h-7 w-7 pointer-coarse:h-10 pointer-coarse:w-10 items-center justify-center rounded text-text-sec transition hover:bg-d/15 hover:text-d"
+                      tom="perigo"
                     >
                       <Trash2 size={14} />
-                    </button>
+                    </BotaoIcone>
                   </div>
                 </td>
               </tr>

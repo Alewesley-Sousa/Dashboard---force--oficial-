@@ -27,6 +27,7 @@ import { apiFetch } from '@/lib/api/client';
 import { CORES_CLASSE, LABELS_CLASSE, type Classe } from '@/lib/classes-config';
 import { AnimatedModal } from '@/components/ui/AnimatedModal';
 import { cn } from '@/lib/utils';
+import { Th } from '@/components/ui/Th';
 
 type SubAtivo = {
   id: number;
@@ -476,11 +477,11 @@ export function SubAtivosDoAtivoDrawer({ ativoCodigo, aberto, onFechar }: Props)
           <table className="w-full border-collapse text-xs">
             <thead className="sticky top-0 z-10 bg-subcard">
               <tr className="border-b border-border">
-                <th className="px-3 py-2 text-left text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">Código</th>
-                <th className="px-3 py-2 text-left text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">Tipo</th>
-                <th className="px-3 py-2 text-left text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">Marca/Modelo</th>
-                <th className="px-3 py-2 text-left text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">Classe</th>
-                <th className="px-3 py-2 text-left text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-text-sec">Disponibilidade</th>
+                <Th quebra className="py-2">Código</Th>
+                <Th quebra className="py-2">Tipo</Th>
+                <Th quebra className="py-2">Marca/Modelo</Th>
+                <Th quebra className="py-2">Classe</Th>
+                <Th quebra className="py-2">Disponibilidade</Th>
               </tr>
             </thead>
             <tbody>{filtrados.map((s) => (<LinhaSubAtivo key={s.id} sub={s} />))}</tbody>
