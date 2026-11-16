@@ -16,6 +16,19 @@ src/
 
 Regra: página monta, hook busca dados, função pura (em `shared` ou `lib/`) decide.
 
+## Peças compartilhadas (use antes de criar outra)
+
+| Peça | Onde | Para quê |
+|---|---|---|
+| `Th` | `components/ui/Th.tsx` | Cabeçalho de coluna (`compacto`, `direita`, `quebra`) |
+| `BotaoIcone` | `components/ui/BotaoIcone.tsx` | Botão só de ícone: `tom="ver" \| "editar" \| "perigo"` |
+| `ClassePill`, `StatusPill` | `components/ui/pills.tsx` | Selos de classe e disponibilidade |
+| `classeDias` | `lib/classes-config.ts` | Cor do selo de dias em aberto |
+| `BadgeClasse`, `StatCard`, `LinhaInfo`, `Bloco`, `ItemEvento` | `components/detalhes/` | Blocos dos modais de detalhes |
+| `SeletorLista`, `MenuAcoes`, `LinhaCompacta`, `CampoBusca` | `components/ui/` | Seletor, menu ⋮, lista compacta e busca com sugestões |
+
+Em arquivo de componente, exporte só componentes (regra `react-refresh`); funções e constantes vão para `lib/`.
+
 ## Responsividade — padrões e checklist
 
 Mobile-first com Tailwind 4: o estilo base é o do celular; `sm:`, `md:`, `lg:` só acrescentam.
