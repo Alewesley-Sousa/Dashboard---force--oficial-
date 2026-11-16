@@ -5,7 +5,6 @@ import {
   X,
   CheckCircle2,
   AlertTriangle,
-  File,
   Sparkles,
   Shield,
   Cloud,
