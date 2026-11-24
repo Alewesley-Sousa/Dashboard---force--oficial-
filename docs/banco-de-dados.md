@@ -17,6 +17,7 @@ pnpm db:generate   # gera a migração a partir do schema.ts
 pnpm db:migrate    # aplica no banco
 pnpm db:seed       # contratos iniciais
 pnpm db:studio     # inspecionar
+pnpm db:reset      # limpa os dados (pede confirmação; --tudo apaga também as configurações)
 ```
 
 Regras:

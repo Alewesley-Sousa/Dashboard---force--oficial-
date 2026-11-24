@@ -9,6 +9,9 @@ import { importarTudo } from './imports-tudo.service.js';
 import { lerPlanilha, type TipoPlanilha } from './leitor-planilha.js';
 import { badRequest } from '../../shared/errors.js';
 import { statusGoogle } from './google-sheets.js';
+import { extrairTodasAsAbas } from './leitor-planilha.js';
+import { contarAusentesPendentes, registrarAusentes } from '../sincronizacao/ausentes.js';
+import { contarMudancasPendentes } from '../sincronizacao/rigidez.js';
 import { sincronizarGoogle } from '../sincronizacao/sincronizacao.service.js';
 
 const imports = new Hono();
@@ -93,7 +96,15 @@ imports.post('/tudo', async (c) => {
   const f = file as File;
   const buffer = Buffer.from(await f.arrayBuffer());
 
-  return c.json(importarTudo(buffer, f.name));
+  const resultado = importarTudo(buffer, f.name);
+  // Mesma regra da sincronização: o que está no sistema e não veio na planilha vira pendência.
+  const ausentes = registrarAusentes(extrairTodasAsAbas(buffer, f.name));
+  return c.json({
+    ...resultado,
+    ausentes,
+    ausentes_pendentes: contarAusentesPendentes(),
+    mudancas_pendentes: contarMudancasPendentes(),
+  });
 });
 
 /* ---------- Sincronização com o Google Sheets ---------- */

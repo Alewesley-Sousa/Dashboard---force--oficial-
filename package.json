@@ -13,6 +13,7 @@
     "db:generate": "pnpm --filter @force/db generate",
     "db:migrate": "pnpm --filter @force/db migrate",
     "db:seed": "pnpm --filter @force/db seed",
+    "db:reset": "pnpm --filter @force/db reset",
     "db:studio": "pnpm --filter @force/db studio"
   },
   "devDependencies": {
