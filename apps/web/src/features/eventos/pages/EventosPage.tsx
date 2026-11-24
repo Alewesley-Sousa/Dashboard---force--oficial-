@@ -26,6 +26,7 @@ import { EventoForm } from '../components/EventoForm';
 import { EventosTable } from '../components/EventosTable';
 import { EventoDetalhesModal } from '../components/EventoDetalhesModal';
 import { cn } from '@/lib/utils';
+import { useBuscaInicial } from '@/hooks/useBuscaInicial';
 
 type FiltroStatus = 'todos' | 'aberto' | 'andamento' | 'resolvido' | 'cancelado';
 type FiltroTipo = 'todos' | 'ativos' | 'sub-ativos';
@@ -89,7 +90,7 @@ function StatCard({
    ============================================================ */
 
 export function EventosPage() {
-  const [busca, setBusca] = useState('');
+  const [busca, setBusca] = useBuscaInicial();
   const [filtroStatus, setFiltroStatus] = useState<FiltroStatus>('todos');
   const [filtroTipo, setFiltroTipo] = useState<FiltroTipo>('todos');
   const [page, setPage] = useState(1);

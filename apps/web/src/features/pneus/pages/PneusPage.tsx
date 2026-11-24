@@ -14,9 +14,10 @@ import { PneuForm } from '../components/PneuForm';
 import { PneusTable } from '../components/PneusTable';
 import { montarSugestoes } from '@/lib/sugestoes-busca';
 import { PneusFiltros } from '../components/PneusFiltros';
+import { useBuscaInicial } from '@/hooks/useBuscaInicial';
 
 export function PneusPage() {
-  const [busca, setBusca] = useState('');
+  const [busca, setBusca] = useBuscaInicial();
   const [filtros, setFiltros] = useState<FiltrosPneus>({});
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(20);

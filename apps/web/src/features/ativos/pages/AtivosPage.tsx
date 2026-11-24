@@ -16,9 +16,10 @@ import { useListarAtivos } from '../hooks/useAtivos';
 import { AtivoForm } from '../components/AtivoForm';
 import { AtivosTable } from '../components/AtivosTable';
 import { AtivoDetalhesModal } from '../components/AtivoDetalhesModal';
+import { useBuscaInicial } from '@/hooks/useBuscaInicial';
 
 export function AtivosPage() {
-  const [busca, setBusca] = useState('');
+  const [busca, setBusca] = useBuscaInicial();
   const [filtroContrato, setFiltroContrato] = useState('todos');
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(20);

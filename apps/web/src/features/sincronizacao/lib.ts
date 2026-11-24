@@ -30,8 +30,11 @@ export function mostrarValor(v: unknown): string {
   return String(v);
 }
 
-export function hrefDe(entidade: EntidadeSync): string | null {
-  return { ativo: '/ativos', sub_ativo: '/sub-ativos', pneu: '/pneus', evento: null }[entidade];
+const ROTA: Record<EntidadeSync, string> = { ativo: '/ativos', sub_ativo: '/sub-ativos', pneu: '/pneus', evento: '/eventos' };
+
+/** Abre a lista da entidade já filtrada pelo código. */
+export function hrefDe(entidade: EntidadeSync, codigo: string): string {
+  return `${ROTA[entidade]}?busca=${encodeURIComponent(codigo)}`;
 }
 
 export const BOTAO =

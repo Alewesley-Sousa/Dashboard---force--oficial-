@@ -5,14 +5,14 @@ import { cn } from '@/lib/utils';
 import { hrefDe } from '../lib';
 
 export function Codigo({ entidade, codigo }: { entidade: EntidadeSync; codigo: string }) {
-  const href = hrefDe(entidade);
-  const cls = 'font-mono text-[0.78125rem] font-semibold';
-  return href ? (
-    <Link to={href} className={cn(cls, 'text-accent hover:underline')} title={`Abrir ${ROTULO_ENTIDADE_SYNC[entidade]}s`}>
+  return (
+    <Link
+      to={hrefDe(entidade, codigo)}
+      className={cn('font-mono text-[0.78125rem] font-semibold text-accent hover:underline')}
+      title={`Procurar ${codigo} em ${ROTULO_ENTIDADE_SYNC[entidade]}s`}
+    >
       {codigo}
     </Link>
-  ) : (
-    <span className={cn(cls, 'text-text')}>{codigo}</span>
   );
 }
 

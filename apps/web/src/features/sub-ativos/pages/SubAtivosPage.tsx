@@ -15,9 +15,10 @@ import { useListarSubAtivos } from '../hooks/useSubAtivos';
 import { SubAtivoForm } from '../components/SubAtivoForm';
 import { SubAtivosTable } from '../components/SubAtivosTable';
 import { SubAtivoDetalhesModal } from '../components/SubAtivoDetalhesModal';
+import { useBuscaInicial } from '@/hooks/useBuscaInicial';
 
 export function SubAtivosPage() {
-  const [busca, setBusca] = useState('');
+  const [busca, setBusca] = useBuscaInicial();
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(20);
 
