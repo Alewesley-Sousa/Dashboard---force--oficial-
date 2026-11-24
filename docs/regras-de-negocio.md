@@ -27,6 +27,8 @@ Resumo. **Fonte da verdade: `packages/shared/src/domain/`**, com testes em `doma
 - **Linha só com o código/ID é ignorada** (e contada em `resumo.ignorados`).
 - A importação cria o que é novo e atualiza o que já existe (pelo código); não apaga o que sumiu da planilha.
 - **Google Sheets:** o botão "Sincronizar agora" baixa a planilha configurada e passa pela mesma importação (veja [operacao.md](operacao.md)).
+- **Campos rígidos:** campos marcados em Sincronização (padrão: placa, chassi e contrato do ativo; número de série do sub-ativo) não mudam sozinhos quando a planilha traz outro valor, no Google e no envio manual. A mudança fica pendente até o usuário aceitar ou rejeitar; uma rejeitada não volta enquanto a planilha repetir o mesmo valor.
+- **Itens ausentes:** na sincronização Google, itens do sistema que não estão mais na planilha são listados para o usuário manter ou enviar para a Lixeira. Nada é excluído automaticamente.
 
 ## Configurações → Regras
 

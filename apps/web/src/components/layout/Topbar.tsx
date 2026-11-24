@@ -15,6 +15,7 @@ import {
   Settings,
   ChevronRight,
   BellRing,
+  RefreshCw,
   Menu,
 } from 'lucide-react';
 import { useThemeStore } from '@/stores/theme-store';
@@ -105,6 +106,14 @@ function useComandos(): Comando[] {
       descricao: 'Itens que seus alertas estão pegando',
       icone: BellRing,
       rota: '/alertas',
+    },
+    {
+      id: 'ir-sincronizacao',
+      categoria: 'Ações',
+      titulo: 'Abrir Sincronização',
+      descricao: 'Itens ausentes e mudanças pendentes da planilha',
+      icone: RefreshCw,
+      rota: '/sincronizacao',
     },
     {
       id: 'ir-lixeira',

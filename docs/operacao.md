@@ -41,8 +41,11 @@ Requisitos: Node 20+ e pnpm (versão em `packageManager` do `package.json`).
 | `GOOGLE_SHEET_ID` | ID (ou URL) da planilha no Google Drive |
 | `GOOGLE_SERVICE_ACCOUNT_FILE` | Caminho do JSON da conta de serviço (fora do repositório) |
 | `GOOGLE_SERVICE_ACCOUNT_JSON` | Alternativa: o conteúdo do JSON, útil em servidores |
+| `GOOGLE_SYNC_INTERVALO_MINUTOS` | Sincronização automática a cada N minutos (mínimo 5). `0` ou vazio desliga |
 
 Passo a passo: no Google Cloud, crie um projeto, ative a **Google Drive API**, crie uma **conta de serviço** e baixe a chave JSON. Compartilhe a planilha, como *leitor*, com o e-mail da conta (`client_email` do JSON). A tela **Importar** passa a mostrar "Sincronizar agora", que baixa a planilha como `.xlsx` e roda a mesma importação do envio manual (que continua disponível). Nunca versione o JSON da conta.
+
+Com `GOOGLE_SYNC_INTERVALO_MINUTOS` definido, o servidor sincroniza sozinho (reinicie a API após mudar). O que sumiu da planilha e as mudanças em campos rígidos aparecem na tela **Sincronização** e nas notificações.
 
 A API lê o arquivo **`apps/api/.env`** ao iniciar (se existir). Copie `apps/api/.env.example` para `apps/api/.env` e preencha; ele não vai para o Git. Variáveis já definidas no terminal têm prioridade sobre o arquivo. O frontend usa `apps/web/.env.development` (só `VITE_API_URL`).
 

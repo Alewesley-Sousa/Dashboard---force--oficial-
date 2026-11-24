@@ -62,6 +62,7 @@ type NotificacoesResponse = {
     dotAtencao: number;
   };
   lixeira: { antigos: number };
+  sincronizacao?: { ausentes: number; mudancas: number };
   ativos: {
     bloqueados: number;
     comPendencias: number;
@@ -316,6 +317,31 @@ const q = useQuery({
         tempo: 'agora',
         lida: false,
         acao: { label: 'Ver lixeira', href: '/lixeira' },
+      });
+    }
+
+    /* ---------- 12b) SINCRONIZAÇÃO COM A PLANILHA ---------- */
+    const sync = d.sincronizacao;
+    if (sync && sync.mudancas > 0) {
+      lista.push({
+        id: `sync-mudancas:${sync.mudancas}`,
+        tipo: 'aviso',
+        titulo: `${sync.mudancas} mudança${sync.mudancas > 1 ? 's' : ''} da planilha aguardando decisão`,
+        descricao: 'Campos rígidos vieram diferentes. Aceite ou rejeite cada mudança.',
+        tempo: 'agora',
+        lida: false,
+        acao: { label: 'Revisar', href: '/sincronizacao' },
+      });
+    }
+    if (sync && sync.ausentes > 0) {
+      lista.push({
+        id: `sync-ausentes:${sync.ausentes}`,
+        tipo: 'aviso',
+        titulo: `${sync.ausentes} item${sync.ausentes > 1 ? 'ns' : ''} sumiu${sync.ausentes > 1 ? 'ram' : ''} da planilha`,
+        descricao: 'Estão no sistema, mas não aparecem mais na planilha. Decida manter ou enviar para a Lixeira.',
+        tempo: 'agora',
+        lida: false,
+        acao: { label: 'Revisar', href: '/sincronizacao' },
       });
     }
 

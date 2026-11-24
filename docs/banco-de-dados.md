@@ -4,7 +4,7 @@ SQLite (`better-sqlite3`) com Drizzle. Fonte da verdade: `packages/db/src/schema
 
 ## Tabelas
 
-`contratos` · `ativos` · `sub_ativos` · `pneus` · `eventos` · `configuracoes` · `alertas_regras` · `alertas_baixas` (única por `alerta_id` + `item`).
+`contratos` · `ativos` · `sub_ativos` · `pneus` · `eventos` · `configuracoes` · `alertas_regras` · `alertas_baixas` (única por `alerta_id` + `item`) · `sincronizacoes` (histórico) · `itens_ausentes` (única por entidade + código) · `mudancas_pendentes` (única por entidade + código + campo).
 
 Ativos, sub-ativos, pneus e eventos usam exclusão lógica (`excluido_em`).
 

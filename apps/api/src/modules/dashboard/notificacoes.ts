@@ -8,6 +8,8 @@ import { criarRelogio, paraISO } from '../../shared/relogio.js';
 import { obterConfig } from '../configuracoes/configuracoes.service.js';
 import { criarContexto, resumoParaNotificacoes } from '../alertas/alertas.service.js';
 import { listar as listarBackups } from '../backup/backup.service.js';
+import { contarAusentesPendentes } from '../sincronizacao/ausentes.js';
+import { contarMudancasPendentes } from '../sincronizacao/rigidez.js';
 
 /* Limites (sulco, DOT, prazos, lixeira) e fuso vêm das configurações
    (Configurações → Regras); os padrões ficam em @force/shared. */
@@ -171,6 +173,7 @@ notificacoesRouter.get('/', (c) => {
     ativos: { bloqueados, comPendencias, semChecklist },
     subAtivos: { semClasse: subSemClasse },
     personalizados,
+    sincronizacao: { ausentes: contarAusentesPendentes(), mudancas: contarMudancasPendentes() },
     backup: { ultimoEm: ultimoBackup, intervaloHoras: config.backup_intervalo_horas },
   });
 });
