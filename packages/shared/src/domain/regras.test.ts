@@ -13,6 +13,11 @@ import {
   variaveisDe,
   campoDe,
   linhaSoComCodigo,
+  valoresIguais,
+  normalizarCamposRigidos,
+  CAMPOS_RIGIDOS_PADRAO,
+  chaveCodigo,
+  rotuloDoCampo,
   type RegraAlerta,
 } from '../index.js';
 
@@ -163,4 +168,23 @@ test('importação: linha só com ID é detectada', () => {
   assert.equal(linhaSoComCodigo({ codigo: 'P-001' }), true);
   assert.equal(linhaSoComCodigo({ codigo: 'P-001', marca: 'Pirelli' }), false);
   assert.equal(linhaSoComCodigo({ codigo: '', marca: '' }), false);
+});
+
+test('sincronização: valores vazios, "-" e null são iguais; números comparam como texto', () => {
+  assert.ok(valoresIguais(null, ''));
+  assert.ok(valoresIguais('-', undefined));
+  assert.ok(valoresIguais(2024, '2024'));
+  assert.ok(valoresIguais(true, 'true'));
+  assert.ok(!valoresIguais('ABC1D23', 'ABC1D24'));
+  assert.ok(!valoresIguais(null, 'x'));
+});
+
+test('sincronização: campos rígidos ignoram desconhecidos e repetidos; inválido cai no padrão', () => {
+  assert.deepEqual(
+    normalizarCamposRigidos({ ativo: ['placa', 'placa', 'inexistente', 3], pneu: ['dot'] }),
+    { ativo: ['placa'], sub_ativo: [], pneu: ['dot'] },
+  );
+  assert.deepEqual(normalizarCamposRigidos(null), CAMPOS_RIGIDOS_PADRAO);
+  assert.equal(chaveCodigo(' vp0001 '), 'VP0001');
+  assert.equal(rotuloDoCampo('ativo', 'placa'), 'Placa');
 });

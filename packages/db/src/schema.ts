@@ -191,3 +191,54 @@ export const alertasBaixas = sqliteTable(
     unico: uniqueIndex('alertas_baixas_alerta_item_unico').on(t.alerta_id, t.item),
   }),
 );
+
+
+/* ---------- SINCRONIZAÇÃO COM PLANILHA EXTERNA ---------- */
+export const sincronizacoes = sqliteTable('sincronizacoes', {
+  id: integer('id').primaryKey({ autoIncrement: true }),
+  origem: text('origem', { enum: ['google', 'manual'] }).notNull(),
+  iniciado_em: text('iniciado_em').notNull(),
+  concluido_em: text('concluido_em'),
+  sucesso: integer('sucesso', { mode: 'boolean' }).notNull().default(false),
+  /** Resumo da importação (JSON). */
+  resumo: text('resumo'),
+  erro: text('erro'),
+});
+
+/** Itens que existem no sistema mas não aparecem mais na planilha. O usuário decide. */
+export const itensAusentes = sqliteTable(
+  'itens_ausentes',
+  {
+    id: integer('id').primaryKey({ autoIncrement: true }),
+    entidade: text('entidade', { enum: ['ativo', 'sub_ativo', 'pneu', 'evento'] }).notNull(),
+    codigo: text('codigo').notNull(),
+    /** 'pendente' aparece no alerta; 'mantido' = o usuário decidiu manter no sistema. */
+    estado: text('estado', { enum: ['pendente', 'mantido'] }).notNull().default('pendente'),
+    detectado_em: text('detectado_em').notNull().default(sql`(datetime('now'))`),
+  },
+  (t) => ({
+    unico: uniqueIndex('itens_ausentes_entidade_codigo_unico').on(t.entidade, t.codigo),
+  }),
+);
+
+/** Mudanças em campos "rígidos" que esperam a decisão do usuário (aceitar ou rejeitar). */
+export const mudancasPendentes = sqliteTable(
+  'mudancas_pendentes',
+  {
+    id: integer('id').primaryKey({ autoIncrement: true }),
+    entidade: text('entidade', { enum: ['ativo', 'sub_ativo', 'pneu', 'evento'] }).notNull(),
+    codigo: text('codigo').notNull(),
+    campo: text('campo').notNull(),
+    /** Valores em JSON (ex.: "ABC1D23", 2024, null). */
+    valor_atual: text('valor_atual').notNull(),
+    valor_novo: text('valor_novo').notNull(),
+    origem: text('origem', { enum: ['google', 'manual'] }).notNull(),
+    /** 'rejeitada' evita reabrir a mesma proposta enquanto a planilha repetir o mesmo valor. */
+    estado: text('estado', { enum: ['pendente', 'rejeitada'] }).notNull().default('pendente'),
+    criado_em: text('criado_em').notNull().default(sql`(datetime('now'))`),
+    atualizado_em: text('atualizado_em').notNull().default(sql`(datetime('now'))`),
+  },
+  (t) => ({
+    unico: uniqueIndex('mudancas_pendentes_entidade_codigo_campo_unico').on(t.entidade, t.codigo, t.campo),
+  }),
+);

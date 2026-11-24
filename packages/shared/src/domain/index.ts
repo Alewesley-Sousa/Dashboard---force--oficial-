@@ -14,6 +14,7 @@
  * - `configuracoes.ts` — regras ajustáveis pelo dono (padrões, validação)
  * - `alertas.ts` — alertas personalizados (campos, operadores, avaliação)
  * - `eventos.ts` — o que é um evento encerrado
+ * - `sincronizacao.ts` — campos rígidos e comparação de valores na sincronização
  */
 
 export * from './ativos.js';
@@ -23,6 +24,7 @@ export * from './datas.js';
 export * from './disponibilidade.js';
 export * from './pneu.js';
 export * from './pneu-limites.js';
+export * from './sincronizacao.js';
 export * from './configuracoes.js';
 export * from './alertas.js';
 export * from './eventos.js';
