@@ -7,6 +7,7 @@ import {
 } from './imports.service.js';
 import { db } from '@force/db/client';
 import { extrairTodasAsAbas } from './leitor-planilha.js';
+import type { OrigemSync } from '../sincronizacao/rigidez.js';
 
 export type ResumoImportTudo = {
   ativos: ResumoImport;
@@ -33,15 +34,16 @@ export type ResumoImportTudo = {
 export function importarTudo(
   buffer: Buffer,
   nomeArquivo: string,
+  origem: OrigemSync = 'manual',
 ): ResumoImportTudo {
   const abas = extrairTodasAsAbas(buffer, nomeArquivo);
 
   // Uma transação para as quatro abas: se algo inesperado falhar no meio,
   // nada fica pela metade.
   const { ativos, subAtivos, pneus, eventos } = db.transaction(() => ({
-    ativos: importarAtivosDeLinhas(abas.ativos),
-    subAtivos: importarSubAtivosDeLinhas(abas.sub_ativos),
-    pneus: importarPneusDeLinhas(abas.pneus),
+    ativos: importarAtivosDeLinhas(abas.ativos, origem),
+    subAtivos: importarSubAtivosDeLinhas(abas.sub_ativos, origem),
+    pneus: importarPneusDeLinhas(abas.pneus, origem),
     eventos: importarEventosDeLinhas(abas.eventos),
   }));
 

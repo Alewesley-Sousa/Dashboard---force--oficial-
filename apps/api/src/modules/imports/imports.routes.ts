@@ -7,8 +7,9 @@ import {
 } from './imports.service.js';
 import { importarTudo } from './imports-tudo.service.js';
 import { lerPlanilha, type TipoPlanilha } from './leitor-planilha.js';
-import { badRequest, conflito } from '../../shared/errors.js';
-import { baixarPlanilhaGoogle, statusGoogle } from './google-sheets.js';
+import { badRequest } from '../../shared/errors.js';
+import { statusGoogle } from './google-sheets.js';
+import { sincronizarGoogle } from '../sincronizacao/sincronizacao.service.js';
 
 const imports = new Hono();
 
@@ -97,25 +98,12 @@ imports.post('/tudo', async (c) => {
 
 /* ---------- Sincronização com o Google Sheets ---------- */
 
-let sincronizando = false;
-
 imports.get('/google/status', (c) => c.json(statusGoogle()));
 
-/** Baixa a planilha configurada no Google Drive e roda a mesma importação do envio manual. */
-imports.post('/google/sincronizar', async (c) => {
-  if (sincronizando) throw conflito('Já existe uma sincronização em andamento.');
-  sincronizando = true;
-  try {
-    const { buffer, nome } = await baixarPlanilhaGoogle();
-    return c.json({
-      origem: 'google',
-      arquivo: nome,
-      bytes: buffer.length,
-      resultado: importarTudo(buffer, nome),
-    });
-  } finally {
-    sincronizando = false;
-  }
-});
+/**
+ * Baixa a planilha configurada no Google Drive e roda a mesma importação do envio manual,
+ * respeitando os campos rígidos e registrando os itens que sumiram da planilha.
+ */
+imports.post('/google/sincronizar', async (c) => c.json(await sincronizarGoogle()));
 
 export default imports;

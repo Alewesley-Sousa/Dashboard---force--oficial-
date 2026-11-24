@@ -15,6 +15,7 @@ import {
 import { ZodError } from 'zod';
 import type { LinhaCrua } from './leitor-planilha.js';
 import { badRequest } from '../../shared/errors.js';
+import { aplicarRigidez, type OrigemSync } from '../sincronizacao/rigidez.js';
 
 export type ResumoImport = {
   criados: number;
@@ -68,7 +69,7 @@ function obterLinhas(conteudo: string): LinhaCrua[] {
    FUNÇÕES DE LINHAS (usadas pelos endpoints individuais e pelo /tudo)
    ============================================================ */
 
-export function importarAtivosDeLinhas(linhas: LinhaCrua[]): ResumoImport {
+export function importarAtivosDeLinhas(linhas: LinhaCrua[], origem: OrigemSync = 'manual'): ResumoImport {
   const resumo = novoResumo();
 
   for (let i = 0; i < linhas.length; i++) {
@@ -87,7 +88,7 @@ export function importarAtivosDeLinhas(linhas: LinhaCrua[]): ResumoImport {
       const dados = AtivoImportSchema.parse(norm);
 
       const existente = db
-        .select({ id: ativos.id })
+        .select()
         .from(ativos)
         .where(eq(ativos.codigo, dados.codigo))
         .get();
@@ -121,7 +122,7 @@ export function importarAtivosDeLinhas(linhas: LinhaCrua[]): ResumoImport {
       };
 
       if (existente) {
-        db.update(ativos).set(payload).where(eq(ativos.id, existente.id)).run();
+        db.update(ativos).set(aplicarRigidez('ativo', dados.codigo, existente, payload, origem)).where(eq(ativos.id, existente.id)).run();
         resumo.atualizados++;
       } else {
         db.insert(ativos).values(payload).run();
@@ -136,7 +137,7 @@ export function importarAtivosDeLinhas(linhas: LinhaCrua[]): ResumoImport {
   return resumo;
 }
 
-export function importarSubAtivosDeLinhas(linhas: LinhaCrua[]): ResumoImport {
+export function importarSubAtivosDeLinhas(linhas: LinhaCrua[], origem: OrigemSync = 'manual'): ResumoImport {
   const resumo = novoResumo();
 
   for (let i = 0; i < linhas.length; i++) {
@@ -167,7 +168,7 @@ export function importarSubAtivosDeLinhas(linhas: LinhaCrua[]): ResumoImport {
       }
 
       const existente = db
-        .select({ id: subAtivos.id })
+        .select()
         .from(subAtivos)
         .where(eq(subAtivos.codigo, dados.codigo))
         .get();
@@ -186,7 +187,7 @@ export function importarSubAtivosDeLinhas(linhas: LinhaCrua[]): ResumoImport {
       };
 
       if (existente) {
-        db.update(subAtivos).set(payload).where(eq(subAtivos.id, existente.id)).run();
+        db.update(subAtivos).set(aplicarRigidez('sub_ativo', dados.codigo, existente, payload, origem)).where(eq(subAtivos.id, existente.id)).run();
         resumo.atualizados++;
       } else {
         db.insert(subAtivos).values(payload).run();
@@ -201,7 +202,7 @@ export function importarSubAtivosDeLinhas(linhas: LinhaCrua[]): ResumoImport {
   return resumo;
 }
 
-export function importarPneusDeLinhas(linhas: LinhaCrua[]): ResumoImport {
+export function importarPneusDeLinhas(linhas: LinhaCrua[], origem: OrigemSync = 'manual'): ResumoImport {
   const resumo = novoResumo();
 
   for (let i = 0; i < linhas.length; i++) {
@@ -231,7 +232,7 @@ export function importarPneusDeLinhas(linhas: LinhaCrua[]): ResumoImport {
       }
 
       const existente = db
-        .select({ id: pneus.id })
+        .select()
         .from(pneus)
         .where(eq(pneus.codigo, dados.codigo))
         .get();
@@ -257,7 +258,7 @@ export function importarPneusDeLinhas(linhas: LinhaCrua[]): ResumoImport {
       };
 
       if (existente) {
-        db.update(pneus).set(payload).where(eq(pneus.id, existente.id)).run();
+        db.update(pneus).set(aplicarRigidez('pneu', dados.codigo, existente, payload, origem)).where(eq(pneus.id, existente.id)).run();
         resumo.atualizados++;
       } else {
         db.insert(pneus).values(payload).run();

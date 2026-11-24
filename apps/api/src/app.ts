@@ -10,6 +10,7 @@ import backupRoutes from './modules/backup/backup.routes.js';
 import configuracoesRoutes from './modules/configuracoes/configuracoes.routes.js';
 import alertasRoutes from './modules/alertas/alertas.routes.js';
 import contratosRoutes from './modules/contratos/contratos.routes.js';
+import sincronizacaoRoutes from './modules/sincronizacao/sincronizacao.routes.js';
 
 const app = new OpenAPIHono();
 
@@ -29,5 +30,6 @@ app.route('/contratos', contratosRoutes);
 app.route('/backup', backupRoutes);
 app.route('/configuracoes', configuracoesRoutes);
 app.route('/alertas', alertasRoutes);
+app.route('/sincronizacao', sincronizacaoRoutes);
 
 export default app;
