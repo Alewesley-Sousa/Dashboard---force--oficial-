@@ -9,3 +9,7 @@ data/*.sqlite-*
 *.tsbuildinfo
 
 data/backups/
+
+# credenciais (conta de serviço do Google)
+*service-account*.json
+credenciais/

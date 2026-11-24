@@ -25,6 +25,8 @@ Resumo. **Fonte da verdade: `packages/shared/src/domain/`**, com testes em `doma
 
 - Aceita `.xlsx` e `.csv`; colunas reconhecidas por apelidos (`imports/aliases.ts`).
 - **Linha só com o código/ID é ignorada** (e contada em `resumo.ignorados`).
+- A importação cria o que é novo e atualiza o que já existe (pelo código); não apaga o que sumiu da planilha.
+- **Google Sheets:** o botão "Sincronizar agora" baixa a planilha configurada e passa pela mesma importação (veja [operacao.md](operacao.md)).
 
 ## Configurações → Regras
 

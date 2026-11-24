@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { DropZone } from '../components/DropZone';
+import { SincronizarGoogle } from '../components/SincronizarGoogle';
 import { ResumoImport } from '../components/ResumoImport';
 import { HistoricoImports } from '../components/HistoricoImports';
 import { TemplatePreviewModal } from '../components/TemplatePreviewModal';
@@ -211,6 +212,15 @@ export function ImportarPage() {
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1fr_340px]">
                 {/* ============ COLUNA ESQUERDA: UPLOAD ============ */}
                 <div className="flex flex-col gap-4">
+                    {/* Sincronização automática (Google Sheets); o envio manual abaixo segue como alternativa */}
+                    <SincronizarGoogle
+                        desabilitado={importar.isPending}
+                        onResultado={(item) => {
+                            setMostrarResultado(item);
+                            setHistorico((h) => [item, ...h]);
+                        }}
+                    />
+
                     {/* Card de upload */}
                     <div className="rounded-xl border border-border bg-card p-4 shadow-sm">
                         <div className="mb-3 flex items-center justify-between">

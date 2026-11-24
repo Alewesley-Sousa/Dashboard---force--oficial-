@@ -34,6 +34,16 @@ Requisitos: Node 20+ e pnpm (versão em `packageManager` do `package.json`).
 | `BACKUP_MANTER` | `14` | Padrão inicial de backups automáticos mantidos |
 | `VITE_API_URL` | `http://localhost:3001` em dev | URL da API no frontend. **Obrigatória no build de produção** |
 
+### Sincronização com o Google Sheets (opcional)
+
+| Variável | Uso |
+|---|---|
+| `GOOGLE_SHEET_ID` | ID (ou URL) da planilha no Google Drive |
+| `GOOGLE_SERVICE_ACCOUNT_FILE` | Caminho do JSON da conta de serviço (fora do repositório) |
+| `GOOGLE_SERVICE_ACCOUNT_JSON` | Alternativa: o conteúdo do JSON, útil em servidores |
+
+Passo a passo: no Google Cloud, crie um projeto, ative a **Google Drive API**, crie uma **conta de serviço** e baixe a chave JSON. Compartilhe a planilha, como *leitor*, com o e-mail da conta (`client_email` do JSON). A tela **Importar** passa a mostrar "Sincronizar agora", que baixa a planilha como `.xlsx` e roda a mesma importação do envio manual (que continua disponível). Nunca versione o JSON da conta.
+
 O projeto não lê `.env` sozinho: defina no terminal ou use `node --env-file`.
 
 ## Backup e restauração

@@ -215,4 +215,6 @@ export const ENDPOINTS: Endpoint[] = [
   { modulo: 'Importação', metodo: 'POST', rota: '/imports/sub-ativos', resumo: 'Importar sub-ativos', multipart: true, body: [{ nome: 'file', tipo: 'arquivo', obrigatorio: true, desc: 'Ou JSON { "csv": "..." }' }] },
   { modulo: 'Importação', metodo: 'POST', rota: '/imports/pneus', resumo: 'Importar pneus', multipart: true, body: [{ nome: 'file', tipo: 'arquivo', obrigatorio: true, desc: 'Ou JSON { "csv": "..." }' }] },
   { modulo: 'Importação', metodo: 'POST', rota: '/imports/eventos', resumo: 'Importar eventos', multipart: true, body: [{ nome: 'file', tipo: 'arquivo', obrigatorio: true, desc: 'Ou JSON { "csv": "..." }' }] },
+  { modulo: 'Importação', metodo: 'GET', rota: '/imports/google/status', resumo: 'Status da integração com o Google', desc: 'Informa se a conta de serviço e a planilha estão configuradas e com qual e-mail compartilhar.' },
+  { modulo: 'Importação', metodo: 'POST', rota: '/imports/google/sincronizar', resumo: 'Sincronizar com o Google Sheets', desc: 'Baixa a planilha configurada no Google Drive (como .xlsx) e executa a mesma importação de /imports/tudo.' },
 ];
