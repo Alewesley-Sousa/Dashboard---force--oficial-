@@ -2,6 +2,7 @@ import { Hono } from 'hono';
 import { badRequest } from '../../shared/errors.js';
 import { CAMPOS_SINCRONIZAVEIS, ENTIDADES_SYNC } from '@force/shared';
 import {
+  aplicarAusentesEmLote,
   enviarAusenteParaLixeira,
   listarAusentes,
   manterAusente,
@@ -31,6 +32,15 @@ r.get('/status', (c) => c.json(statusSincronizacao()));
 /* ---------- itens ausentes da planilha ---------- */
 
 r.get('/ausentes', (c) => c.json(listarAusentes()));
+r.post('/ausentes/lote', async (c) => {
+  const corpo = (await c.req.json().catch(() => null)) as { ids?: unknown; acao?: unknown } | null;
+  const ids = Array.isArray(corpo?.ids) ? corpo.ids.filter((n): n is number => Number.isInteger(n) && n > 0) : [];
+  const acao = corpo?.acao;
+  if (ids.length === 0 || (acao !== 'manter' && acao !== 'reabrir' && acao !== 'lixeira')) {
+    throw badRequest('Envie { ids: number[], acao: "manter" | "reabrir" | "lixeira" }');
+  }
+  return c.json(aplicarAusentesEmLote(ids, acao));
+});
 r.post('/ausentes/:id/manter', (c) => {
   manterAusente(idDaRota(c.req.param('id')));
   return c.json({ ok: true });

@@ -189,3 +189,24 @@ export function enviarAusenteParaLixeira(id: number): void {
   db.delete(itensAusentes).where(eq(itensAusentes.id, id)).run();
 }
 
+
+export type AcaoLoteAusente = 'manter' | 'reabrir' | 'lixeira';
+
+/** Aplica a mesma decisão a vários itens; um que falhe não impede os outros. */
+export function aplicarAusentesEmLote(
+  ids: number[],
+  acao: AcaoLoteAusente,
+): { ok: number; falhas: Array<{ id: number; erro: string }> } {
+  const faz = { manter: manterAusente, reabrir: reabrirAusente, lixeira: enviarAusenteParaLixeira }[acao];
+  const falhas: Array<{ id: number; erro: string }> = [];
+  let ok = 0;
+  for (const id of new Set(ids)) {
+    try {
+      faz(id);
+      ok += 1;
+    } catch (e) {
+      falhas.push({ id, erro: e instanceof Error ? e.message : String(e) });
+    }
+  }
+  return { ok, falhas };
+}

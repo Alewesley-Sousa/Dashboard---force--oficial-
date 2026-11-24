@@ -107,3 +107,15 @@ export const useSalvarRigidos = () =>
     'PUT',
     (v) => v,
   );
+
+export type AcaoLote = 'manter' | 'reabrir' | 'lixeira';
+export type ResultadoLote = { ok: number; falhas: Array<{ id: number; erro: string }> };
+
+export function useAusentesEmLote() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (v: { ids: number[]; acao: AcaoLote }) =>
+      apiFetch<ResultadoLote>('/sincronizacao/ausentes/lote', { method: 'POST', body: v }),
+    onSuccess: () => void qc.invalidateQueries(),
+  });
+}
