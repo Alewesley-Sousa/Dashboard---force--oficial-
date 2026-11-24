@@ -1,3 +1,4 @@
+import './carregar-env.js';
 import { serve } from '@hono/node-server';
 import app from './app.js';
 import { iniciarAgendadorBackup } from './modules/backup/backup.service.js';

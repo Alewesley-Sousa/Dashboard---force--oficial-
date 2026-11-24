@@ -44,7 +44,7 @@ Requisitos: Node 20+ e pnpm (versão em `packageManager` do `package.json`).
 
 Passo a passo: no Google Cloud, crie um projeto, ative a **Google Drive API**, crie uma **conta de serviço** e baixe a chave JSON. Compartilhe a planilha, como *leitor*, com o e-mail da conta (`client_email` do JSON). A tela **Importar** passa a mostrar "Sincronizar agora", que baixa a planilha como `.xlsx` e roda a mesma importação do envio manual (que continua disponível). Nunca versione o JSON da conta.
 
-O projeto não lê `.env` sozinho: defina no terminal ou use `node --env-file`.
+A API lê o arquivo **`apps/api/.env`** ao iniciar (se existir). Copie `apps/api/.env.example` para `apps/api/.env` e preencha; ele não vai para o Git. Variáveis já definidas no terminal têm prioridade sobre o arquivo. O frontend usa `apps/web/.env.development` (só `VITE_API_URL`).
 
 ## Backup e restauração
 
