@@ -15,6 +15,10 @@ export type RespostaSincronizacao = {
   arquivo: string;
   bytes: number;
   resultado: ResumoImportTudo;
+  /** Itens do sistema que não estão mais na planilha, por tipo (null = aba sem códigos, ignorada). */
+  ausentes: Record<string, { pendentes: number; novos: number } | null>;
+  ausentes_pendentes: number;
+  mudancas_pendentes: number;
 };
 
 export function useStatusGoogle() {
