@@ -2,21 +2,10 @@ import { useState } from 'react';
 import {
     Upload,
     Loader2,
-    AlertCircle,
-    FileSpreadsheet,
-    Download,
-    Info,
     CheckCircle2,
     Sparkles,
-    Package,
-    Box,
-    CircleDot,
-    FileText,
-    Layers,
-    ChevronRight,
     Zap,
     Shield,
-    Clock,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { DropZone } from '../components/DropZone';
@@ -25,6 +14,8 @@ import { ResumoImport } from '../components/ResumoImport';
 import { HistoricoImports } from '../components/HistoricoImports';
 import { TemplatePreviewModal } from '../components/TemplatePreviewModal';
 import { SeletorTipoImportacao } from '../components/SeletorTipoImportacao';
+import { PainelTemplates } from '../components/PainelTemplates';
+import { TIPOS_CONFIG } from '../components/seletor-tipo/tipos-config';
 import {
     useImportar,
     ehImportTudo,
@@ -33,64 +24,7 @@ import {
     type ItemHistorico,
 } from '../hooks/useImportar';
 import { TEMPLATES, type TemplateImportacao } from '../lib/templates';
-import { baixarTemplateXlsx } from '../lib/exportarXlsx';
 import { cn } from '@/lib/utils';
-
-/* ============================================================
-   CONFIGURAÇÃO DE TIPOS DE IMPORTAÇÃO
-   ============================================================ */
-
-type OpcaoTipo = {
-    id: TipoImport;
-    label: string;
-    descricao: string;
-    icone: typeof Layers;
-    cor: string;
-    bg: string;
-};
-
-const TIPOS: OpcaoTipo[] = [
-    {
-        id: 'tudo',
-        label: 'Tudo',
-        descricao: 'Ativos, sub-ativos, pneus e eventos',
-        icone: Layers,
-        cor: 'text-accent',
-        bg: 'bg-accent/10',
-    },
-    {
-        id: 'ativos',
-        label: 'Ativos',
-        descricao: 'Aba "Ativos" da planilha',
-        icone: Package,
-        cor: 'text-accent',
-        bg: 'bg-accent/10',
-    },
-    {
-        id: 'sub-ativos',
-        label: 'Sub-ativos',
-        descricao: 'Aba "Sub-ativos"',
-        icone: Box,
-        cor: 'text-[#04B2D9]',
-        bg: 'bg-[#04B2D9]/10',
-    },
-    {
-        id: 'pneus',
-        label: 'Pneus',
-        descricao: 'Aba "Pneu"',
-        icone: CircleDot,
-        cor: 'text-[#B89040]',
-        bg: 'bg-c/10',
-    },
-    {
-        id: 'eventos',
-        label: 'Eventos',
-        descricao: 'Aba "Eventos"',
-        icone: FileText,
-        cor: 'text-[#8F6D2E]',
-        bg: 'bg-c/10',
-    },
-];
 
 /* ============================================================
    COMPONENTE PRINCIPAL
@@ -174,7 +108,7 @@ export function ImportarPage() {
         }
     }
 
-    const tipoSelecionado = TIPOS.find((t) => t.id === tipo);
+    const tipoSelecionado = TIPOS_CONFIG.find((t) => t.id === tipo);
 
     return (
         <div className="space-y-5">
@@ -312,138 +246,8 @@ export function ImportarPage() {
                     </div>
                 </div>
 
-                {/* ============ COLUNA DIREITA: TEMPLATES + INSTRUÇÕES ============ */}
-                <div className="flex flex-col gap-4">
-                    {/* Templates */}
-                    <div className="rounded-xl border border-border bg-card p-3 shadow-sm">
-                        <div className="mb-2 flex items-center justify-between">
-                            <div className="flex items-center gap-1.5">
-                                <FileSpreadsheet size={12} className="text-[#217346]" />
-                                <span className="text-[0.625rem] font-bold uppercase tracking-[0.06em] text-text-ter">
-                                    Templates prontos
-                                </span>
-                            </div>
-                            <span className="text-[0.5625rem] text-text-ter">
-                                {TEMPLATES.length} modelos
-                            </span>
-                        </div>
-
-                        <p className="mb-2 text-[0.65625rem] leading-snug text-text-ter">
-                            Baixe um modelo pronto, preencha com seus dados e importe.
-                            Formato <strong className="text-text-sec">.xlsx</strong> (Excel).
-                        </p>
-
-                        <div className="flex flex-col gap-1.5">
-                            {TEMPLATES.map((t) => (
-                                <div
-                                    key={t.id}
-                                    className="group flex items-center gap-2 rounded-lg border border-border-sub bg-subcard p-2 transition hover:border-[#217346]/40 hover:bg-[#217346]/[0.03]"
-                                >
-                                    <button
-                                        type="button"
-                                        onClick={() => setTemplateAberto(t)}
-                                        className="flex flex-1 items-center gap-2 text-left"
-                                    >
-                                        <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded bg-[#217346]/15 text-[#217346]">
-                                            <FileSpreadsheet size={12} />
-                                        </div>
-                                        <div className="min-w-0 flex-1">
-                                            <span className="block truncate text-[0.71875rem] font-semibold text-text">
-                                                {t.nome}
-                                            </span>
-                                            <span className="block truncate text-[0.59375rem] text-text-ter">
-                                                {t.colunas.length} colunas · {t.linhas.length} exemplos
-                                            </span>
-                                        </div>
-                                    </button>
-                                    <button
-                                        type="button"
-                                        onClick={() => setTemplateAberto(t)}
-                                        className="flex h-6 w-6 shrink-0 items-center justify-center rounded text-text-ter opacity-0 transition hover:bg-accent/10 hover:text-accent group-hover:opacity-100"
-                                        title="Ver detalhes do template"
-                                    >
-                                        <ChevronRight size={12} />
-                                    </button>
-                                    <button
-                                        type="button"
-                                        onClick={() => {
-                                            baixarTemplateXlsx(t);
-                                            toast.success(`${t.nomeArquivo} baixado`);
-                                        }}
-                                        className="flex h-6 w-6 shrink-0 items-center justify-center rounded text-text-ter transition hover:bg-[#217346]/15 hover:text-[#217346]"
-                                        title="Baixar .xlsx"
-                                    >
-                                        <Download size={11} />
-                                    </button>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-
-                    {/* Instruções */}
-                    <div className="rounded-xl border border-border bg-card p-3 shadow-sm">
-                        <div className="mb-2 flex items-center gap-1.5">
-                            <AlertCircle size={12} className="text-accent" />
-                            <span className="text-[0.625rem] font-bold uppercase tracking-[0.06em] text-text-ter">
-                                Antes de importar
-                            </span>
-                        </div>
-
-                        <ul className="flex flex-col gap-2 text-[0.65625rem] leading-relaxed text-text-sec">
-                            <li className="flex items-start gap-1.5">
-                                <span className="mt-1 h-1 w-1 shrink-0 rounded-full bg-accent" />
-                                <span>
-                                    A planilha precisa ter os cabeçalhos corretos. Use um
-                                    template como base.
-                                </span>
-                            </li>
-                            <li className="flex items-start gap-1.5">
-                                <span className="mt-1 h-1 w-1 shrink-0 rounded-full bg-accent" />
-                                <span>
-                                    Registros com{' '}
-                                    <strong className="text-text">código já existente</strong> são
-                                    atualizados (upsert).
-                                </span>
-                            </li>
-                            <li className="flex items-start gap-1.5">
-                                <span className="mt-1 h-1 w-1 shrink-0 rounded-full bg-accent" />
-                                <span>
-                                    Campos vazios viram{' '}
-                                    <code className="rounded bg-subcard px-1 font-mono text-[0.59375rem]">-</code>{' '}
-                                    ou{' '}
-                                    <code className="rounded bg-subcard px-1 font-mono text-[0.59375rem]">null</code>.
-                                </span>
-                            </li>
-                            <li className="flex items-start gap-1.5">
-                                <span className="mt-1 h-1 w-1 shrink-0 rounded-full bg-accent" />
-                                <span>
-                                    Linhas com erro aparecem no relatório. O resto é importado
-                                    normalmente.
-                                </span>
-                            </li>
-                        </ul>
-
-                        <div className="mt-3 flex items-center gap-1.5 rounded border border-a/25 bg-a/[0.04] px-2 py-1.5">
-                            <Clock size={10} className="shrink-0 text-[#376F51]" />
-                            <span className="text-[0.59375rem] text-[#376F51]">
-                                A importação roda em transação — nada é parcial
-                            </span>
-                        </div>
-                    </div>
-
-                    {/* Ajuda */}
-                    <div className="flex items-center gap-2 rounded-xl border border-border bg-subcard p-2.5">
-                        <Info size={12} className="shrink-0 text-text-ter" />
-                        <div className="flex flex-col">
-                            <span className="text-[0.625rem] font-semibold text-text">
-                                Precisa de ajuda?
-                            </span>
-                            <span className="text-[0.59375rem] text-text-ter">
-                                Abra o template para ver exemplos e regras
-                            </span>
-                        </div>
-                    </div>
-                </div>
+                {/* ============ COLUNA DIREITA ============ */}
+                <PainelTemplates onVerTemplate={(t) => setTemplateAberto(t)} />
             </div>
 
             {/* ============================================================
