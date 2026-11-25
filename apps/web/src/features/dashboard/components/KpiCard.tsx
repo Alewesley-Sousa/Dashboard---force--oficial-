@@ -1,5 +1,5 @@
 import { cn } from '@/lib/utils';
-import type { KpiCard as KpiCardData } from '@/lib/api/endpoints';
+import type { KpiCard as KpiCardData } from '@/features/dashboard/api';
 
 type Props = {
   titulo: string;

@@ -8,13 +8,18 @@
 src/
 ├── app/                 App, providers e rotas
 ├── components/layout/   AppShell, Sidebar, Topbar
-├── features/<recurso>/  pages/ · components/ · hooks/   (ativos, alertas, configuracoes, dashboard, eventos, imports, lixeira, pneus, sub-ativos)
+├── features/<recurso>/  pages/ · components/ · hooks/ · lib/   (alertas, api-docs, ativos, configuracoes, dashboard, eventos, imports, lixeira, pneus, sincronizacao, sub-ativos)
 ├── components/ui/       peças compartilhadas (SeletorLista, MenuAcoes, LinhaCompacta, CampoBusca, AnimatedModal…)
-├── lib/api/             client, endpoints, mutations
+├── hooks/               só hooks usados por mais de uma feature (useNotifications, useBuscaInicial)
+├── lib/api/             client e mutations genéricas
 └── stores/              estado local (zustand)
 ```
 
-Regra: página monta, hook busca dados, função pura (em `shared` ou `lib/`) decide.
+Regras:
+- Página monta, hook busca dados, função pura (em `shared` ou `lib/`) decide.
+- **Tipos e `apiFetch` do recurso ficam no hook da própria feature** (`features/<recurso>/hooks`); não há arquivo central de endpoints. O dashboard concentra as chamadas em `features/dashboard/api.ts`.
+- `lib/` de feature é **pasta** (`lib/index.ts` + arquivos por assunto); funções e constantes que não são componentes vão para lá.
+- Nomes: componentes em PascalCase, hooks `useX.ts`, demais arquivos e subpastas em kebab-case.
 
 ## Peças compartilhadas (use antes de criar outra)
 
@@ -26,6 +31,7 @@ Regra: página monta, hook busca dados, função pura (em `shared` ou `lib/`) de
 | `classeDias` | `lib/classes-config.ts` | Cor do selo de dias em aberto |
 | `BadgeClasse`, `StatCard`, `LinhaInfo`, `Bloco`, `ItemEvento` | `components/detalhes/` | Blocos dos modais de detalhes |
 | `SeletorLista`, `MenuAcoes`, `LinhaCompacta`, `CampoBusca` | `components/ui/` | Seletor, menu ⋮, lista compacta e busca com sugestões |
+| `useBuscaInicial` | `hooks/useBuscaInicial.ts` | Estado de busca já preenchido com `?busca=` da URL (as listas aceitam links como `/ativos?busca=ABC1234`) |
 
 Em arquivo de componente, exporte só componentes (regra `react-refresh`); funções e constantes vão para `lib/`.
 

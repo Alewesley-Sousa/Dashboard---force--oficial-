@@ -5,7 +5,7 @@ import {
 } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { ConfigCard } from './ConfigCard';
-import { ApiDocs } from './ApiDocs';
+import { ApiDocs } from '@/features/api-docs/components/ApiDocs';
 import { apiFetch } from '@/lib/api/client';
 import { cn } from '@/lib/utils';
 

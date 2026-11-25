@@ -1,10 +1,10 @@
 import { useMemo, useRef, useState } from 'react';
 import { ArrowLeft, Check, Copy, LayoutGrid, List, Search, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { ENDPOINTS, MODULOS, idDe, type Metodo } from './api-docs/catalogo';
-import { EndpointCard } from './api-docs/EndpointCard';
-import { COR_METODO } from './api-docs/estilos';
-import { useFlip } from './api-docs/use-flip';
+import { ENDPOINTS, MODULOS, idDe, type Metodo } from '../lib/catalogo';
+import { EndpointCard } from './EndpointCard';
+import { COR_METODO } from '../lib/estilos';
+import { useFlip } from '../lib/use-flip';
 
 const METODOS: Metodo[] = ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'];
 

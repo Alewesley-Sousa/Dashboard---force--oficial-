@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { getDisponibilidade } from '@/lib/api/endpoints';
+import { getDisponibilidade } from '@/features/dashboard/api';
 import { useFilterStore } from '@/stores/filter-store';
 
 export function useDisponibilidade() {

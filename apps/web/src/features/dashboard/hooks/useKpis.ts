@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { getKpis } from '@/lib/api/endpoints';
+import { getKpis } from '@/features/dashboard/api';
 import { useFilterStore } from '@/stores/filter-store';
 
 export function useKpis() {

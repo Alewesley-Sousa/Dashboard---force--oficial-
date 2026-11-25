@@ -17,6 +17,8 @@ pnpm dev          # web http://localhost:5173 · API http://localhost:3001
 
 Depois de um `git pull`, rode `pnpm db:migrate` de novo.
 
+Opcional: copie `apps/api/.env.example` para `apps/api/.env` para ligar a sincronização com o Google Sheets (veja [operacao.md](docs/operacao.md)). Para limpar os dados: `pnpm db:reset` (pede confirmação).
+
 ## Documentação
 
 | Arquivo | Assunto |
@@ -25,6 +27,7 @@ Depois de um `git pull`, rode `pnpm db:migrate` de novo.
 | [docs/api.md](docs/api.md) | Convenções e recursos da API |
 | [docs/regras-de-negocio.md](docs/regras-de-negocio.md) | Sulco, DOT, disponibilidade, alertas, lixeira, importação |
 | [docs/banco-de-dados.md](docs/banco-de-dados.md) | Tabelas e migrações |
+| [docs/sincronizacao.md](docs/sincronizacao.md) | Planilha do Google, campos rígidos, itens ausentes, agendador |
 | [docs/operacao.md](docs/operacao.md) | Comandos, variáveis de ambiente, backup |
 | [docs/frontend.md](docs/frontend.md) | Organização, componentes, responsividade |
 | [docs/contribuindo.md](docs/contribuindo.md) | Receitas, convenções, checklist |

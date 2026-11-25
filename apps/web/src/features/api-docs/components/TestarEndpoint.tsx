@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Check, Copy, Loader2, Play } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import type { Endpoint } from './catalogo';
+import type { Endpoint } from '../lib/catalogo';
 
 type Resultado = { status: number; ms: number; texto: string; truncado: boolean; ok: boolean };
 

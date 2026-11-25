@@ -18,9 +18,10 @@ Requisitos: Node 20+ e pnpm (versão em `packageManager` do `package.json`).
 | `pnpm dev` | API e web em desenvolvimento |
 | `pnpm build` | Build de todos os pacotes |
 | `pnpm typecheck` | Checagem de tipos |
-| `pnpm test` | Testes (regras de domínio e schemas do `shared`) |
+| `pnpm test` | Testes (domínio e schemas do `shared`; sincronização da `api`) |
 | `pnpm lint` | Lint (hoje só o `web` tem configuração) |
 | `pnpm db:*` | `generate`, `migrate`, `seed`, `studio` (veja [banco-de-dados.md](banco-de-dados.md)) |
+| `pnpm db:reset` | Apaga os dados após confirmação digitada (`--tudo` inclui Configurações); tabelas e migrações ficam |
 
 ## Variáveis de ambiente
 
@@ -42,6 +43,8 @@ Requisitos: Node 20+ e pnpm (versão em `packageManager` do `package.json`).
 | `GOOGLE_SERVICE_ACCOUNT_FILE` | Caminho do JSON da conta de serviço (fora do repositório) |
 | `GOOGLE_SERVICE_ACCOUNT_JSON` | Alternativa: o conteúdo do JSON, útil em servidores |
 | `GOOGLE_SYNC_INTERVALO_MINUTOS` | Sincronização automática a cada N minutos (mínimo 5). `0` ou vazio desliga |
+
+Funcionamento (campos rígidos, itens ausentes, agendador): [sincronizacao.md](sincronizacao.md).
 
 Passo a passo: no Google Cloud, crie um projeto, ative a **Google Drive API**, crie uma **conta de serviço** e baixe a chave JSON. Compartilhe a planilha, como *leitor*, com o e-mail da conta (`client_email` do JSON). A tela **Importar** passa a mostrar "Sincronizar agora", que baixa a planilha como `.xlsx` e roda a mesma importação do envio manual (que continua disponível). Nunca versione o JSON da conta.
 

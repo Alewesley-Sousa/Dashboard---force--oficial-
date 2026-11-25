@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { getTopSubativos } from '@/lib/api/endpoints';
+import { getTopSubativos } from '@/features/dashboard/api';
 import { useFilterStore } from '@/stores/filter-store';
 
 export function useTopSubativos() {

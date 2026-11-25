@@ -1,8 +1,8 @@
 import { useState, type ReactNode } from 'react';
 import { Check, ChevronDown, Copy, Terminal } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import type { Endpoint, Param } from './catalogo';
-import { COR_METODO, curlDe } from './estilos';
+import type { Endpoint, Param } from '../lib/catalogo';
+import { COR_METODO, curlDe } from '../lib/estilos';
 import { Secao } from './Secao';
 import { TestarEndpoint } from './TestarEndpoint';
 

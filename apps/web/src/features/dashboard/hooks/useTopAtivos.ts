@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { getTopAtivos } from '@/lib/api/endpoints';
+import { getTopAtivos } from '@/features/dashboard/api';
 import { useFilterStore } from '@/stores/filter-store';
 
 export function useTopAtivos() {

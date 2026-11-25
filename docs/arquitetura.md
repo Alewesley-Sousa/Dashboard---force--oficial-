@@ -18,8 +18,8 @@ SQLite (data/force.sqlite)
   → @force/db (schema + client)
     → apps/api/src/modules/<recurso>/  (routes → service)
       → HTTP
-        → apps/web/src/lib/api  (client, endpoints, mutations)
-          → features/<recurso>/hooks  (TanStack Query)
+        → apps/web/src/lib/api  (client, mutations genéricas)
+          → features/<recurso>/hooks  (TanStack Query; tipos e chamadas do recurso)
             → páginas e componentes
 ```
 
@@ -44,6 +44,7 @@ SQLite (data/force.sqlite)
 | Alertas (campos, avaliação, mensagem) | `packages/shared/src/domain/alertas.ts` |
 | Central de alertas, baixas | `apps/api/src/modules/alertas/` (`avaliacao.ts`; `alertas.service.ts` é a fachada) |
 | Importação de planilha | `packages/shared/src/imports/aliases.ts`, `apps/api/src/modules/imports/` |
+| Sincronização (campos rígidos, ausentes, agendador) | `apps/api/src/modules/sincronizacao/`, `modules/imports/google-sheets.ts` ([sincronizacao.md](sincronizacao.md)) |
 | Rotas montadas | `apps/api/src/app.ts` |
 | Telas | `apps/web/src/features/<recurso>/` |
 

@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { getContratos, getHeatmap } from '@/lib/api/endpoints';
+import { getContratos, getHeatmap } from '@/features/dashboard/api';
 import { useFilterStore } from '@/stores/filter-store';
 
 export function useContratosDashboard() {

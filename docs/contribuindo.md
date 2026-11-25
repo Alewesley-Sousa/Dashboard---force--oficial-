@@ -16,14 +16,14 @@ Mudou comportamento? **Atualize o `.md` correspondente em `docs/`** (e o catálo
 1. `packages/db/src/schema.ts` → `pnpm db:generate` → `pnpm db:migrate`.
 2. Schema Zod em `packages/shared/src/schemas/`.
 3. Service e rota em `apps/api/src/modules/<recurso>/`.
-4. Tipo/endpoint em `apps/web/src/lib/api/`, depois formulário e tabela.
+4. Tipo e hook em `apps/web/src/features/<recurso>/hooks/`, depois formulário e tabela.
 5. Se o campo deve valer em alertas, adicione em `ENTIDADES` (`shared/domain/alertas.ts`).
 
 **Novo endpoint**
 1. Função no `<recurso>.service.ts`; handler no `<recurso>.routes.ts` (só valida e chama o service).
 2. Rota nova de recurso? Monte em `apps/api/src/app.ts`.
-3. Registre no `features/configuracoes/components/api-docs/catalogo.ts`.
-4. Web: função em `lib/api/endpoints.ts` e hook em `features/<recurso>/hooks`.
+3. Registre no `features/api-docs/lib/catalogo.ts`.
+4. Web: tipo da resposta e `apiFetch` dentro do hook em `features/<recurso>/hooks` (sem arquivo central de endpoints).
 
 **Nova regra de negócio**
 1. Função pura em `packages/shared/src/domain/<área>.ts` (exporte pelo `index.ts`).

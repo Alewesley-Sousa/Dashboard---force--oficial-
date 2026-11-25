@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { getClasses } from '@/lib/api/endpoints';
+import { getClasses } from '@/features/dashboard/api';
 import { useFilterStore } from '@/stores/filter-store';
 
 export function useClassesChart() {
