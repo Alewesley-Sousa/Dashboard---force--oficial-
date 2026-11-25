@@ -6,7 +6,7 @@
 pnpm typecheck && pnpm test && pnpm lint
 ```
 
-O `lint` do `web` ainda tem pendências antigas (principalmente `setState` dentro de `useEffect` e `any`). Não deixe o número subir; ao mexer em um arquivo, corrija o que for dele.
+O CI (`.github/workflows/ci.yml`) roda `typecheck` e `test` a cada push e bloqueia se falharem; o `lint` roda mas não bloqueia por enquanto. O `lint` do `web` ainda tem pendências antigas (principalmente `setState` dentro de `useEffect` e `any`). Não deixe o número subir; ao mexer em um arquivo, corrija o que for dele.
 
 Mudou comportamento? **Atualize o `.md` correspondente em `docs/`** (e o catálogo de API, se mexeu em rota).
 
