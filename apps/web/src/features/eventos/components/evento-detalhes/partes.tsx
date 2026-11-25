@@ -40,9 +40,6 @@ export function BadgeStatus({ status }: { status: string | null }) {
   );
 }
 
-/* ============================================================
-   COMPONENTE: TIMELINE DE STATUS
-
 export function TimelineStatus({ status }: { status: string | null }) {
   const etapas = ['Aberto', 'Em andamento', 'Resolvido'];
   const s = (status ?? '').toLowerCase();
@@ -104,9 +101,6 @@ export function TimelineStatus({ status }: { status: string | null }) {
   );
 }
 
-/* ============================================================
-   COMPONENTE: BLOCO DE INFORMAÇÃO
-
 export function BlocoInfo({
   icone: Icone,
   label,
@@ -135,6 +129,3 @@ export function BlocoInfo({
     </div>
   );
 }
-
-/* ============================================================
-   COMPONENTE PRINCIPAL

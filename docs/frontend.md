@@ -19,6 +19,7 @@ Regras:
 - Página monta, hook busca dados, função pura (em `shared` ou `lib/`) decide.
 - **Tipos e `apiFetch` do recurso ficam no hook da própria feature** (`features/<recurso>/hooks`); não há arquivo central de endpoints. O dashboard concentra as chamadas em `features/dashboard/api.ts`.
 - `lib/` de feature é **pasta** (`lib/index.ts` + arquivos por assunto); funções e constantes que não são componentes vão para lá.
+- Arquivo passou de ~400 linhas? Divida em uma subpasta com o nome do componente em kebab-case (`partes.tsx` para subcomponentes, `lib.ts` para tipos e funções), como em `evento-detalhes/` e `sub-ativos-drawer/`.
 - Nomes: componentes em PascalCase, hooks `useX.ts`, demais arquivos e subpastas em kebab-case.
 
 ## Peças compartilhadas (use antes de criar outra)
