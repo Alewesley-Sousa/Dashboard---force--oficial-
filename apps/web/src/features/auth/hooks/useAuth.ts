@@ -1,5 +1,5 @@
 import { createContext, useContext } from 'react';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient, type QueryClient } from '@tanstack/react-query';
 import { apiFetch, ApiError } from '@/lib/api/client';
 
 export type Perfil = 'admin' | 'editor' | 'leitor';
@@ -19,6 +19,11 @@ export const ROTULO_PERFIL: Record<Perfil, string> = {
 };
 
 const CHAVE = ['auth', 'eu'] as const;
+
+/** Limpa os dados em cache de outro usuário, mantendo a consulta de sessão (que a tela observa). */
+function limparDados(qc: QueryClient) {
+  qc.removeQueries({ predicate: (q) => q.queryKey[0] !== 'auth' });
+}
 
 /** Quem está logado (null = ninguém). Um 401 não é erro: só significa "faça login". */
 export function useSessao() {
@@ -44,7 +49,7 @@ export function useLogin() {
     mutationFn: (v: { login: string; senha: string }) =>
       apiFetch<{ usuario: UsuarioSessao }>('/auth/login', { method: 'POST', body: v }),
     onSuccess: (r) => {
-      qc.clear();
+      limparDados(qc);
       qc.setQueryData(CHAVE, r.usuario);
     },
   });
@@ -55,7 +60,7 @@ export function useLogout() {
   return useMutation({
     mutationFn: () => apiFetch<{ ok: boolean }>('/auth/logout', { method: 'POST' }),
     onSettled: () => {
-      qc.clear();
+      limparDados(qc);
       qc.setQueryData(CHAVE, null);
     },
   });

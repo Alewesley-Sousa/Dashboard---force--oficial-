@@ -26,7 +26,7 @@ export function MenuUsuario() {
     };
   }, [aberto]);
 
-  const item = 'flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-text hover:bg-hover';
+  const item = 'flex w-full items-center gap-2 rounded-lg px-3 py-2.5 text-left text-sm text-text hover:bg-hover pointer-coarse:min-h-11';
 
   return (
     <div ref={raiz} className="relative">
@@ -42,7 +42,7 @@ export function MenuUsuario() {
       </button>
 
       {aberto && (
-        <div className="absolute right-0 top-10 z-[300] w-60 rounded-xl border border-border bg-card p-1.5 shadow-lg">
+        <div className="absolute right-0 top-10 z-[300] w-[min(15rem,calc(100vw-1.5rem))] rounded-xl border border-border bg-card p-1.5 shadow-lg">
           <div className="border-b border-border-sub px-3 py-2">
             <p className="truncate text-sm font-medium text-text">{usuario.nome}</p>
             <p className="text-xs text-text-sec">{usuario.login} · {ROTULO_PERFIL[usuario.perfil]}</p>

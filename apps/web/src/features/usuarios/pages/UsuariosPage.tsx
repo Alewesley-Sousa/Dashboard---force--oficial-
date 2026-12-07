@@ -21,12 +21,12 @@ export function UsuariosPage() {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-xl font-semibold text-text">Usuários</h1>
           <p className="text-sm text-text-sec">Quem pode entrar no sistema e com qual perfil.</p>
         </div>
-        <button type="button" onClick={() => abrir(null)} className="flex items-center gap-1.5 rounded-lg bg-accent px-3 py-2 text-sm font-medium text-white hover:opacity-90">
+        <button type="button" onClick={() => abrir(null)} className="flex min-h-10 items-center gap-1.5 rounded-lg bg-accent px-3 py-2 text-sm font-medium text-white hover:opacity-90">
           <Plus size={15} /> Novo usuário
         </button>
       </div>
@@ -35,7 +35,25 @@ export function UsuariosPage() {
       {isError && <p className="text-sm text-red-500">{error.message}</p>}
 
       {itens && (
-        <div className="overflow-x-auto rounded-xl border border-border bg-card">
+        <>
+        <ul className="flex flex-col gap-2 md:hidden">
+          {itens.map((u) => (
+            <li key={u.id} className="flex items-start justify-between gap-3 rounded-xl border border-border bg-card p-3">
+              <div className="min-w-0">
+                <p className="truncate font-medium text-text">{u.nome}</p>
+                <p className="font-mono text-xs text-text-sec">{u.login}</p>
+                <p className="mt-1 text-xs text-text-sec">
+                  {ROTULO_PERFIL[u.perfil]} · {!u.ativo ? 'Inativo' : u.trocar_senha ? 'Aguardando 1º acesso' : 'Ativo'}
+                </p>
+                <p className="text-xs text-text-ter">Último acesso: {data(u.ultimo_login_em)}</p>
+              </div>
+              <button type="button" onClick={() => abrir(u)} aria-label={`Editar ${u.login}`} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-text-sec hover:bg-hover">
+                <Pencil size={16} />
+              </button>
+            </li>
+          ))}
+        </ul>
+        <div className="hidden overflow-x-auto rounded-xl border border-border bg-card md:block">
           <table className="w-full text-sm">
             <thead className="border-b border-border text-left text-xs text-text-sec">
               <tr>
@@ -67,6 +85,7 @@ export function UsuariosPage() {
             </tbody>
           </table>
         </div>
+        </>
       )}
 
       <AnimatedModal aberto={aberto} onFechar={() => setAberto(false)} maxWidth="max-w-md">

@@ -55,7 +55,21 @@ export function AuditoriaPage() {
 
       {data && (
         <div className="overflow-hidden rounded-xl border border-border bg-card">
-          <div className="overflow-x-auto">
+          <ul className="divide-y divide-border-sub md:hidden">
+            {data.itens.length === 0 && <li className="px-3 py-6 text-center text-sm text-text-sec">Nada encontrado com esses filtros.</li>}
+            {data.itens.map((i) => (
+              <li key={i.id} className="flex flex-col gap-0.5 px-3 py-2.5 text-sm">
+                <span className="text-text">{i.resumo}</span>
+                <span className="flex flex-wrap items-center gap-x-2 text-xs text-text-sec">
+                  <span className="font-mono">{i.usuario_login ?? '—'}</span>
+                  <span>{quando(i.quando)}</span>
+                  <Resultado status={i.status} />
+                  {i.ip && <span className="font-mono">{i.ip}</span>}
+                </span>
+              </li>
+            ))}
+          </ul>
+          <div className="hidden overflow-x-auto md:block">
             <table className="w-full text-sm">
               <thead className="border-b border-border text-left text-xs text-text-sec">
                 <tr>
