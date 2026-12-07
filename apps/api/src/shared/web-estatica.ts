@@ -30,7 +30,13 @@ export function pastaDaWeb(): string | null {
  * Servidor único: a API fica em `/api/*` (o prefixo é removido antes de chegar às rotas, então
  * nada na API muda) e o resto entrega os arquivos da web, com `index.html` de volta para rotas do React.
  */
-export function comWeb(api: Hono, dir: string): Hono {
+// Tipo mínimo de propósito: OpenAPIHono e Hono têm assinaturas de `fetch` incompatíveis entre si.
+export interface AppComFetch {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  fetch: (request: Request, env?: any) => Response | Promise<Response>;
+}
+
+export function comWeb(api: AppComFetch, dir: string): Hono {
   const raiz = new Hono();
 
   raiz.all('/api/*', (c) => {
