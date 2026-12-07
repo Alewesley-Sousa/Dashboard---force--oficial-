@@ -3,7 +3,7 @@ import { toast } from 'sonner';
 import { CLASSE_BOTAO, CLASSE_CAMPO } from '@/features/auth/components/CartaoAcesso';
 import { ROTULO_PERFIL, type Perfil } from '@/features/auth/hooks/useAuth';
 import { SenhaProvisoria } from './SenhaProvisoria';
-import { useAtualizarUsuario, useCriarUsuario, useRedefinirSenha, type Usuario } from '../hooks/useUsuarios';
+import { useAtualizarUsuario, useCriarUsuario, useEncerrarSessoes, useRedefinirSenha, type Usuario } from '../hooks/useUsuarios';
 
 const PERFIS: Perfil[] = ['admin', 'editor', 'leitor'];
 
@@ -21,6 +21,7 @@ export function FormUsuario({ usuario, onConcluir }: Props) {
   const criar = useCriarUsuario();
   const atualizar = useAtualizarUsuario();
   const redefinir = useRedefinirSenha();
+  const encerrar = useEncerrarSessoes();
   const erro = criar.error ?? atualizar.error ?? redefinir.error;
   const ocupado = criar.isPending || atualizar.isPending || redefinir.isPending;
 
@@ -87,6 +88,18 @@ export function FormUsuario({ usuario, onConcluir }: Props) {
           className="w-full rounded-lg border border-border px-3 py-2.5 text-sm text-text hover:bg-hover disabled:opacity-50"
         >
           Esqueceu a senha? Gerar nova senha provisória
+        </button>
+      )}
+      {editando && (
+        <button
+          type="button"
+          onClick={() =>
+            encerrar.mutate(usuario.id, { onSuccess: () => toast.success(`Sessões de ${usuario.login} encerradas`) })
+          }
+          disabled={ocupado || encerrar.isPending || usuario.sessoes_ativas === 0}
+          className="w-full rounded-lg border border-border px-3 py-2.5 text-sm text-text hover:bg-hover disabled:opacity-50"
+        >
+          Encerrar sessões abertas ({usuario.sessoes_ativas})
         </button>
       )}
     </form>

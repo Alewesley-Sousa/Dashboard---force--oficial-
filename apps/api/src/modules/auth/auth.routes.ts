@@ -5,6 +5,7 @@ import { lerCorpo } from '../../shared/corpo.js';
 import { ipDoCliente, requisicaoSegura } from '../../shared/seguranca.js';
 import { registrarAuditoria } from '../auditoria/auditoria.service.js';
 import { alterarPropriaSenha, COOKIE_SESSAO, encerrarSessao, entrar, horasDeSessao } from './auth.service.js';
+import { opcoesDeSenha } from '../usuarios/usuarios.service.js';
 import { erroDeSenha, SENHA_MAX } from './senha.js';
 
 const r = new Hono();
@@ -40,11 +41,15 @@ r.post('/logout', (c) => {
   return c.json({ ok: true });
 });
 
+// Regras de senha para a tela mostrar (inclusive na troca obrigatória).
+r.get('/politica-senha', (c) => c.json({ minimo: opcoesDeSenha().minimo }));
+
 r.get('/eu', (c) => c.json({ usuario: c.get('usuario') }));
 
 r.post('/senha', async (c) => {
   const corpo = await lerCorpo(c, SenhaSchema);
-  const erro = erroDeSenha(corpo.senha_nova);
+  const usuarioAtual = c.get('usuario');
+  const erro = erroDeSenha(corpo.senha_nova, opcoesDeSenha({ login: usuarioAtual.login, nome: usuarioAtual.nome }));
   if (erro) return c.json({ error: { code: 'SENHA_FRACA', message: erro } }, 400);
   if (corpo.senha_nova === corpo.senha_atual) {
     return c.json({ error: { code: 'SENHA_FRACA', message: 'A nova senha precisa ser diferente da atual' } }, 400);

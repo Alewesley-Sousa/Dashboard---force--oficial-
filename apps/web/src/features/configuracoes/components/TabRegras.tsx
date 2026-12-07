@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Bell, Clock, CircleDot, HardDrive, RotateCcw, Save, ScrollText, Trash2, type LucideIcon } from 'lucide-react';
+import { Bell, Clock, CircleDot, HardDrive, RotateCcw, Save, ScrollText, ShieldCheck, Trash2, type LucideIcon } from 'lucide-react';
 import { toast } from 'sonner';
 import {
   CHAVES_COM_CONFIRMACAO,
@@ -79,6 +79,17 @@ const GRUPOS: Grupo[] = [
     ],
   },
   {
+    titulo: 'Acesso e senhas',
+    descricao: 'Regras de login para todos os usuários',
+    icone: ShieldCheck,
+    cor: 'verde',
+    campos: [
+      { chave: 'senha_tamanho_minimo', label: 'Tamanho mínimo da senha', unidade: 'caracteres', passo: 1, ajuda: 'Vale para novas senhas. Mais longo é mais seguro; 15 ou mais é o recomendado quando a senha é o único fator.' },
+      { chave: 'sessao_inativa_minutos', label: 'Sair após ficar parado por', unidade: 'minutos', passo: 5, ajuda: '0 desliga. Quem fica sem usar o sistema por esse tempo precisa entrar de novo.' },
+      { chave: 'senha_provisoria_horas', label: 'Senha provisória vale por', unidade: 'horas', passo: 1, ajuda: 'Passado esse prazo, o administrador precisa gerar outra.' },
+    ],
+  },
+  {
     titulo: 'Auditoria',
     descricao: 'Por quanto tempo guardar quem fez o quê',
     icone: ScrollText,
@@ -114,6 +125,9 @@ const NOME_DA_CHAVE: Record<ChaveConfig, string> = {
   backup_intervalo_horas: 'Intervalo do backup',
   backup_manter: 'Backups mantidos',
   auditoria_retencao_dias: 'Retenção da auditoria',
+  senha_tamanho_minimo: 'Tamanho mínimo da senha',
+  sessao_inativa_minutos: 'Limite de inatividade',
+  senha_provisoria_horas: 'Validade da senha provisória',
 };
 
 type Rascunho = Record<ChaveConfig, string>;

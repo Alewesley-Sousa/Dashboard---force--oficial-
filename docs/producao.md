@@ -6,7 +6,7 @@ Checklist para sair do computador de desenvolvimento. Detalhes de variáveis em 
 
 1. `pnpm db:migrate` (cria as tabelas de usuários, sessões e auditoria).
 2. `pnpm usuario:criar` (cria o primeiro administrador; pede a senha no terminal sem mostrá-la). Rodar de novo com um login existente redefine a senha dele.
-3. Entre pela tela de login. Em **Usuários** (só admin) você informa nome, login e perfil; o sistema gera uma senha provisória e mostra **uma única vez** (com botão de copiar). A pessoa entra com ela e é obrigada a criar uma senha própria: mínimo 8 caracteres, com maiúscula, minúscula, número e símbolo.
+3. Entre pela tela de login. Em **Usuários** (só admin) você informa nome, login e perfil; o sistema gera uma senha provisória e mostra **uma única vez** (com botão de copiar). A pessoa entra com ela (vale por 72 horas, ajustável) e é obrigada a criar uma senha própria.
 4. **Esqueceu a senha?** Em Usuários → editar → *Gerar nova senha provisória*. As sessões abertas da pessoa são encerradas. Se for o único admin, use `pnpm usuario:criar` com o mesmo login.
 
 ## Perfis
@@ -18,6 +18,18 @@ Checklist para sair do computador de desenvolvimento. Detalhes de variáveis em 
 | leitor | só consultar |
 
 Configurações são visíveis a todos, mas só o admin altera.
+
+## Senhas e sessões
+
+Seguem NIST SP 800-63B-4 e OWASP. Ajustáveis em Configurações → Regras → *Acesso e senhas*:
+
+- **Tamanho mínimo** (padrão 10; 15 ou mais é o recomendado quando a senha é o único fator). Não se exige maiúscula/símbolo: isso leva a "Senha@123". Em vez disso, o sistema recusa senhas previsíveis (lista de senhas e bases comuns, sequências, repetições, e senhas que contêm o login ou o nome) e orienta a usar frases longas.
+- **Sem troca periódica obrigatória:** NIST e OWASP desaconselham; troque quando houver suspeita de vazamento.
+- **Inatividade:** a sessão cai após 120 minutos parada (0 desliga). Há também um limite absoluto (`SESSAO_HORAS`, padrão 12).
+- **Senha provisória:** vale 72 horas; vencida, o admin gera outra.
+- **Admin:** em Usuários vê quantas sessões cada pessoa tem abertas e pode encerrá-las todas (celular perdido, desligamento). Trocar a própria senha encerra as outras sessões.
+- Limite de tentativas: 5 por login+IP e 30 por IP em 15 minutos (em memória).
+- Ainda não há segundo fator (MFA); é o próximo passo natural se o acesso sair da rede interna.
 
 ## Auditoria
 

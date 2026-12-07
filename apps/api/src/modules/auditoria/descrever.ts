@@ -90,6 +90,7 @@ export function descrever(metodo: string, caminho: string): Descricao {
   if (a === 'usuarios') {
     if (seg.length === 1 && m === 'POST') return { entidade: 'usuario', codigo: null, rota: '/usuarios', resumo: 'Criou usuário' };
     if (seg.length === 2 && b && m === 'PATCH') return { entidade: 'usuario', codigo: b, rota: '/usuarios/:id', resumo: `Alterou usuário #${b}` };
+    if (seg.length === 3 && b && c === 'encerrar-sessoes' && m === 'POST') return { entidade: 'usuario', codigo: b, rota: '/usuarios/:id/encerrar-sessoes', resumo: `Encerrou as sessões do usuário #${b}` };
     if (seg.length === 3 && b && c === 'senha' && m === 'POST') return { entidade: 'usuario', codigo: b, rota: '/usuarios/:id/senha', resumo: `Redefiniu a senha do usuário #${b}` };
   }
 

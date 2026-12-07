@@ -261,6 +261,8 @@ export const usuarios = sqliteTable('usuarios', {
   criado_em: text('criado_em').notNull().default(sql`(datetime('now'))`),
   atualizado_em: text('atualizado_em').notNull().default(sql`(datetime('now'))`),
   ultimo_login_em: text('ultimo_login_em'),
+  /** Quando a senha provisória deixa de valer (só enquanto `trocar_senha` for verdadeiro). */
+  provisoria_expira_em: text('provisoria_expira_em'),
 });
 
 /** Sessões de login. Só o hash (SHA-256) do token vai para o banco; o token fica no cookie. */
@@ -276,6 +278,8 @@ export const sessoes = sqliteTable(
     expira_em: text('expira_em').notNull(),
     ip: text('ip'),
     agente: text('agente'),
+    /** Última atividade (para o limite de inatividade). Vazio = igual a `criado_em`. */
+    ultimo_uso_em: text('ultimo_uso_em'),
   },
   (t) => ({
     porUsuario: index('idx_sessoes_usuario').on(t.usuario_id),

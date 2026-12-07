@@ -27,6 +27,12 @@ export type ConfigRegras = {
   backup_manter: number;
   /** Por quantos dias a trilha de auditoria é mantida. 0 = nunca apagar. */
   auditoria_retencao_dias: number;
+  /** Tamanho mínimo das senhas escolhidas pelas pessoas. */
+  senha_tamanho_minimo: number;
+  /** A sessão cai após tantos minutos sem uso. 0 = só expira no limite absoluto (SESSAO_HORAS). */
+  sessao_inativa_minutos: number;
+  /** Por quantas horas vale a senha provisória gerada pelo administrador. */
+  senha_provisoria_horas: number;
 };
 
 export type ChaveConfig = keyof ConfigRegras;
@@ -42,6 +48,9 @@ export const CONFIG_PADRAO: ConfigRegras = {
   backup_intervalo_horas: 24,
   backup_manter: 14,
   auditoria_retencao_dias: 365,
+  senha_tamanho_minimo: 10,
+  sessao_inativa_minutos: 120,
+  senha_provisoria_horas: 72,
 };
 
 export const CHAVES_CONFIG = Object.keys(CONFIG_PADRAO) as ChaveConfig[];
@@ -58,6 +67,9 @@ const LIMITES: Record<Exclude<ChaveConfig, 'fuso_horario'>, MetaNumerica> = {
   backup_intervalo_horas: { min: 0, max: 720, inteiro: true },
   backup_manter: { min: 1, max: 200, inteiro: true },
   auditoria_retencao_dias: { min: 0, max: 3650, inteiro: true },
+  senha_tamanho_minimo: { min: 8, max: 64, inteiro: true },
+  sessao_inativa_minutos: { min: 0, max: 1440, inteiro: true },
+  senha_provisoria_horas: { min: 1, max: 720, inteiro: true },
 };
 
 export function limitesDaConfig(chave: Exclude<ChaveConfig, 'fuso_horario'>): MetaNumerica {

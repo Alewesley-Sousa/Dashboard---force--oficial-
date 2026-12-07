@@ -1,7 +1,8 @@
-import { and, count, eq, ne } from 'drizzle-orm';
+import { and, count, eq, ne, sql } from 'drizzle-orm';
 import { db } from '@force/db/client';
 import { PERFIS, usuarios, type Perfil } from '@force/db/schema';
 import { agoraSql } from '../../shared/agora-sql.js';
+import { obterConfig } from '../configuracoes/configuracoes.service.js';
 import { badRequest, conflito, notFound } from '../../shared/errors.js';
 import { encerrarSessoesDoUsuario, normalizarLogin } from '../auth/auth.service.js';
 import { erroDeSenha, gerarSenhaProvisoria, hashSenha } from '../auth/senha.js';
@@ -17,19 +18,39 @@ const colunasPublicas = {
   trocar_senha: usuarios.trocar_senha,
   criado_em: usuarios.criado_em,
   ultimo_login_em: usuarios.ultimo_login_em,
+  provisoria_expira_em: usuarios.provisoria_expira_em,
 };
 
 export function listarUsuarios() {
-  return db.select(colunasPublicas).from(usuarios).orderBy(usuarios.nome).all();
+  return db
+    .select({
+      ...colunasPublicas,
+      sessoes_ativas: sql<number>`(select count(*) from sessoes s where s.usuario_id = ${usuarios.id} and s.expira_em > datetime('now'))`,
+    })
+    .from(usuarios)
+    .orderBy(usuarios.nome)
+    .all();
 }
 
 export function contarUsuariosAtivos(): number {
   return db.select({ n: count() }).from(usuarios).where(eq(usuarios.ativo, true)).get()?.n ?? 0;
 }
 
-function exigirSenhaValida(senha: string) {
-  const erro = erroDeSenha(senha);
+/** Regra vigente para senhas escolhidas pelas pessoas (o tamanho mínimo vem de Configurações). */
+export function opcoesDeSenha(quem?: { login?: string; nome?: string }) {
+  return { minimo: obterConfig().senha_tamanho_minimo, ...quem };
+}
+
+function exigirSenhaValida(senha: string, quem?: { login?: string; nome?: string }) {
+  const erro = erroDeSenha(senha, opcoesDeSenha(quem));
   if (erro) throw badRequest(erro);
+}
+
+const formatoSql = (d: Date) => d.toISOString().slice(0, 19).replace('T', ' ');
+
+/** Quando a senha provisória que está sendo gerada agora deixa de valer. */
+function expiracaoProvisoria(): string {
+  return formatoSql(new Date(Date.now() + obterConfig().senha_provisoria_horas * 3_600_000));
 }
 
 export async function criarUsuario(dados: { login: string; nome: string; perfil: Perfil; senha?: string; trocarSenha?: boolean }) {
@@ -37,8 +58,8 @@ export async function criarUsuario(dados: { login: string; nome: string; perfil:
   if (!LOGIN_RE.test(login)) throw badRequest('Login: use de 3 a 32 letras minúsculas, números, ponto, hífen ou sublinhado');
   if (!dados.nome.trim()) throw badRequest('Informe o nome');
   const gerada = dados.senha === undefined;
-  const senha = dados.senha ?? gerarSenhaProvisoria();
-  exigirSenhaValida(senha);
+  const senha = dados.senha ?? gerarSenhaProvisoria(obterConfig().senha_tamanho_minimo);
+  if (!gerada) exigirSenhaValida(senha, { login, nome: dados.nome });
   if (db.select({ id: usuarios.id }).from(usuarios).where(eq(usuarios.login, login)).get()) {
     throw conflito(`Já existe um usuário com o login "${login}"`);
   }
@@ -50,6 +71,7 @@ export async function criarUsuario(dados: { login: string; nome: string; perfil:
       perfil: dados.perfil,
       senha_hash: await hashSenha(senha),
       trocar_senha: dados.trocarSenha ?? true,
+      provisoria_expira_em: (dados.trocarSenha ?? true) ? expiracaoProvisoria() : null,
     })
     .returning(colunasPublicas)
     .get();
@@ -100,12 +122,17 @@ export function atualizarUsuario(
 
 /** Gera uma nova senha provisória (esqueceu a senha); o usuário troca no próximo acesso. Devolve a senha para o admin repassar. */
 export async function redefinirSenha(id: number, senhaEscolhida?: string): Promise<string> {
-  const senha = senhaEscolhida ?? gerarSenhaProvisoria();
-  exigirSenhaValida(senha);
-  const atual = db.select({ id: usuarios.id }).from(usuarios).where(eq(usuarios.id, id)).get();
+  const atual = db.select({ id: usuarios.id, login: usuarios.login, nome: usuarios.nome }).from(usuarios).where(eq(usuarios.id, id)).get();
   if (!atual) throw notFound('Usuário não encontrado');
+  const senha = senhaEscolhida ?? gerarSenhaProvisoria(obterConfig().senha_tamanho_minimo);
+  if (senhaEscolhida !== undefined) exigirSenhaValida(senha, atual);
   db.update(usuarios)
-    .set({ senha_hash: await hashSenha(senha), trocar_senha: true, atualizado_em: agoraSql() })
+    .set({
+      senha_hash: await hashSenha(senha),
+      trocar_senha: true,
+      provisoria_expira_em: expiracaoProvisoria(),
+      atualizado_em: agoraSql(),
+    })
     .where(eq(usuarios.id, id))
     .run();
   encerrarSessoesDoUsuario(id);

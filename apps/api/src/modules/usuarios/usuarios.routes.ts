@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { PERFIS } from '@force/db/schema';
 import { lerCorpo } from '../../shared/corpo.js';
 import { badRequest } from '../../shared/errors.js';
+import { encerrarSessoesDoUsuario } from '../auth/auth.service.js';
 import { atualizarUsuario, criarUsuario, listarUsuarios, redefinirSenha } from './usuarios.service.js';
 
 /** A senha inicial é sempre gerada pelo servidor. Só administradores (veja `auth/politica.ts`). */
@@ -33,5 +34,11 @@ r.patch('/:id', async (c) =>
 
 // Esqueceu a senha: gera outra provisória (mostrada uma única vez ao admin) e exige troca no próximo login.
 r.post('/:id/senha', async (c) => c.json({ senha_provisoria: await redefinirSenha(idDaRota(c.req.param('id'))) }));
+
+// Força a saída de todos os aparelhos da pessoa (celular perdido, desligamento, suspeita de uso indevido).
+r.post('/:id/encerrar-sessoes', (c) => {
+  encerrarSessoesDoUsuario(idDaRota(c.req.param('id')));
+  return c.json({ ok: true });
+});
 
 export default r;

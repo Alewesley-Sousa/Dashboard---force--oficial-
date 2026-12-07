@@ -31,13 +31,14 @@ after(() => {
   rmSync(pasta, { recursive: true, force: true });
 });
 
-const SENHA = 'Senha-segura-1';
+const SENHA = 'cavalo-azul-bateria-7';
 
 beforeEach(() => {
   limparBloqueios();
   db.delete(schema.auditoria).run();
   db.delete(schema.sessoes).run();
   db.delete(schema.usuarios).run();
+  db.delete(schema.configuracoes).run();
 });
 
 async function novoUsuario(login: string, perfil: 'admin' | 'editor' | 'leitor', trocarSenha = false) {
@@ -74,13 +75,21 @@ describe('senha', () => {
     assert.equal(await verificarSenha('x', 'lixo'), false);
   });
 
-  it('exige tamanho, maiúscula, minúscula, número e símbolo', () => {
-    assert.ok(erroDeSenha('Ab1-x'));
-    assert.match(erroDeSenha('senha-segura-1') ?? '', /maiúscula/);
-    assert.match(erroDeSenha('SENHA-SEGURA-1') ?? '', /minúscula/);
-    assert.match(erroDeSenha('Senha-segura-x') ?? '', /número/);
-    assert.match(erroDeSenha('Senhasegura12') ?? '', /símbolo/);
-    assert.equal(erroDeSenha('Senha-segura-1'), null);
+  it('exige tamanho e recusa senhas previsíveis, sem obrigar maiúscula nem símbolo', () => {
+    assert.match(erroDeSenha('curta') ?? '', /pelo menos 8/);
+    assert.match(erroDeSenha('cavalo-azul', { minimo: 20 }) ?? '', /pelo menos 20/);
+    for (const ruim of ['Senha@12345', '12345678', 'abcdefgh', 'aaaaaaaaaa', 'qwertyuiop', 'Admin#2024', 'Force123!']) {
+      assert.match(erroDeSenha(ruim) ?? '', /previsível/, ruim);
+    }
+    // frase longa só de minúsculas é aceita: o tamanho é o que importa
+    assert.equal(erroDeSenha('cavalo azul bateria grampo'), null);
+    assert.equal(erroDeSenha('cavalo-azul-bateria-7'), null);
+  });
+
+  it('recusa senha que contém o login ou o primeiro nome', () => {
+    assert.match(erroDeSenha('maria-gosta-de-cafe', { login: 'maria' }) ?? '', /login/);
+    assert.match(erroDeSenha('joaquim-gosta-de-cafe', { nome: 'Joaquim Silva' }) ?? '', /nome/);
+    assert.equal(erroDeSenha('gosta-de-cafe-forte', { login: 'maria', nome: 'Maria Silva' }), null);
   });
 
   it('gera senhas provisórias que cumprem a regra e não se repetem', () => {
@@ -187,10 +196,10 @@ describe('login e sessão', () => {
     const igual = await app.request('/auth/senha', comCookie(cookie, json({ senha_atual: SENHA, senha_nova: SENHA })));
     assert.equal(igual.status, 400);
 
-    const ok = await app.request('/auth/senha', comCookie(cookie, json({ senha_atual: SENHA, senha_nova: 'Nova-senha-123' })));
+    const ok = await app.request('/auth/senha', comCookie(cookie, json({ senha_atual: SENHA, senha_nova: 'luz-verde-janela-42' })));
     assert.equal(ok.status, 200);
     assert.equal((await app.request('/ativos', comCookie(cookie))).status, 200);
-    assert.equal((await app.request('/auth/login', json({ login: 'ana', senha: 'Nova-senha-123' }))).status, 200);
+    assert.equal((await app.request('/auth/login', json({ login: 'ana', senha: 'luz-verde-janela-42' }))).status, 200);
   });
 
   it('cria com senha gerada e redefine gerando outra (esqueci a senha)', async () => {
@@ -280,5 +289,76 @@ describe('administração de usuários', () => {
     await novoUsuario('ana', 'editor');
     await assert.rejects(() => novoUsuario('ANA', 'editor'), /já existe/i);
     await assert.rejects(() => novoUsuario('a b', 'editor'), /login/i);
+  });
+});
+
+describe('sessão e senha provisória', () => {
+  const definir = (chave: string, valor: number) =>
+    db.insert(schema.configuracoes).values({ chave, valor: String(valor) }).onConflictDoUpdate({
+      target: schema.configuracoes.chave,
+      set: { valor: String(valor) },
+    }).run();
+
+  it('derruba a sessão parada além do limite de inatividade e renova a que está em uso', async () => {
+    await novoUsuario('ana', 'editor');
+    definir('sessao_inativa_minutos', 30);
+    const cookie = await entrar('ana');
+
+    sqlite.prepare("UPDATE sessoes SET ultimo_uso_em = datetime('now', '-5 minutes')").run();
+    assert.equal((await app.request('/auth/eu', comCookie(cookie))).status, 200);
+    const renovada = sqlite.prepare('SELECT ultimo_uso_em AS u FROM sessoes').get() as { u: string };
+    assert.ok(Date.now() - new Date(renovada.u.replace(' ', 'T') + 'Z').getTime() < 60_000);
+
+    sqlite.prepare("UPDATE sessoes SET ultimo_uso_em = datetime('now', '-31 minutes')").run();
+    assert.equal((await app.request('/auth/eu', comCookie(cookie))).status, 401);
+  });
+
+  it('com inatividade 0 a sessão só expira no limite absoluto', async () => {
+    await novoUsuario('ana', 'editor');
+    definir('sessao_inativa_minutos', 0);
+    const cookie = await entrar('ana');
+    sqlite.prepare("UPDATE sessoes SET ultimo_uso_em = datetime('now', '-3 days'), criado_em = datetime('now', '-3 days')").run();
+    assert.equal((await app.request('/auth/eu', comCookie(cookie))).status, 200);
+  });
+
+  it('senha provisória vencida não entra; só avisa depois de acertar a senha', async () => {
+    const criado = (await criarUsuario({ login: 'gera', nome: 'Gera', perfil: 'leitor' })) as { id: number; senha_provisoria: string };
+    sqlite.prepare("UPDATE usuarios SET provisoria_expira_em = datetime('now', '-1 hour')").run();
+
+    const vencida = await app.request('/auth/login', json({ login: 'gera', senha: criado.senha_provisoria }));
+    assert.equal(vencida.status, 401);
+    assert.equal(((await vencida.json()) as { error: { code: string } }).error.code, 'SENHA_PROVISORIA_VENCIDA');
+
+    const errada = await app.request('/auth/login', json({ login: 'gera', senha: 'outra-coisa-qualquer' }));
+    assert.equal(((await errada.json()) as { error: { code: string } }).error.code, 'CREDENCIAIS_INVALIDAS');
+
+    const nova = await redefinirSenha(criado.id);
+    assert.equal((await app.request('/auth/login', json({ login: 'gera', senha: nova }))).status, 200);
+  });
+
+  it('admin encerra as sessões de outra pessoa', async () => {
+    await novoUsuario('adm', 'admin');
+    const ana = await novoUsuario('ana', 'editor');
+    const cookieAna = await entrar('ana');
+    const cookieAdm = await entrar('adm');
+
+    const lista = await app.request('/usuarios', comCookie(cookieAdm));
+    const itens = ((await lista.json()) as { itens: Array<{ login: string; sessoes_ativas: number }> }).itens;
+    assert.equal(itens.find((u) => u.login === 'ana')?.sessoes_ativas, 1);
+
+    const r = await app.request(`/usuarios/${ana.id}/encerrar-sessoes`, comCookie(cookieAdm, { method: 'POST' }));
+    assert.equal(r.status, 200);
+    assert.equal((await app.request('/auth/eu', comCookie(cookieAna))).status, 401);
+    assert.equal((await app.request('/auth/eu', comCookie(cookieAdm))).status, 200);
+  });
+
+  it('o tamanho mínimo vem de Configurações', async () => {
+    await novoUsuario('ana', 'editor');
+    definir('senha_tamanho_minimo', 30);
+    const cookie = await entrar('ana');
+    const r = await app.request('/auth/senha', comCookie(cookie, json({ senha_atual: SENHA, senha_nova: 'luz-verde-janela-42' })));
+    assert.equal(r.status, 400);
+    const politica = await app.request('/auth/politica-senha', comCookie(cookie));
+    assert.equal(((await politica.json()) as { minimo: number }).minimo, 30);
   });
 });

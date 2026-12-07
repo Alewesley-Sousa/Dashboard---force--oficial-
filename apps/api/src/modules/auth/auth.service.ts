@@ -5,6 +5,7 @@ import { sessoes, usuarios } from '@force/db/schema';
 import { AppError } from '../../shared/errors.js';
 import { agoraSql } from '../../shared/agora-sql.js';
 import { registrarAuditoria } from '../auditoria/auditoria.service.js';
+import { obterConfig } from '../configuracoes/configuracoes.service.js';
 import { hashFalso, hashSenha, verificarSenha } from './senha.js';
 import type { UsuarioSessao } from './tipos.js';
 
@@ -17,6 +18,7 @@ export function horasDeSessao(): number {
 }
 
 const formatoSql = (d: Date) => d.toISOString().slice(0, 19).replace('T', ' ');
+const deSql = (v: string) => new Date(`${v.replace(' ', 'T')}Z`).getTime();
 const hashDoToken = (token: string) => createHash('sha256').update(token).digest('hex');
 
 /* ---------- limite de tentativas (em memória: zera ao reiniciar a API) ---------- */
@@ -75,13 +77,28 @@ export function buscarUsuarioDaSessao(token: string): UsuarioSessao | null {
       perfil: usuarios.perfil,
       trocar_senha: usuarios.trocar_senha,
       ativo: usuarios.ativo,
+      sessao_id: sessoes.id,
+      criado_em: sessoes.criado_em,
+      ultimo_uso_em: sessoes.ultimo_uso_em,
     })
     .from(sessoes)
     .innerJoin(usuarios, eq(usuarios.id, sessoes.usuario_id))
     .where(and(eq(sessoes.token_hash, hashDoToken(token)), gt(sessoes.expira_em, formatoSql(new Date()))))
     .get();
   if (!linha || !linha.ativo) return null;
-  const { ativo: _ativo, ...usuario } = linha;
+
+  // Limite de inatividade: sem uso por tempo demais, a sessão cai (OWASP/NIST pedem timeout por inatividade).
+  const ultimoUso = deSql(linha.ultimo_uso_em ?? linha.criado_em);
+  const inativa = obterConfig().sessao_inativa_minutos;
+  if (inativa > 0 && Date.now() - ultimoUso > inativa * 60_000) {
+    db.delete(sessoes).where(eq(sessoes.id, linha.sessao_id)).run();
+    return null;
+  }
+  // Só grava a atividade a cada minuto: evita uma escrita por requisição.
+  if (Date.now() - ultimoUso > 60_000) {
+    db.update(sessoes).set({ ultimo_uso_em: formatoSql(new Date()) }).where(eq(sessoes.id, linha.sessao_id)).run();
+  }
+  const { ativo: _ativo, sessao_id: _s, criado_em: _c, ultimo_uso_em: _u, ...usuario } = linha;
   return usuario;
 }
 
@@ -120,6 +137,18 @@ export async function entrar(loginBruto: string, senha: string, ip: string, agen
     throw new AppError(401, 'CREDENCIAIS_INVALIDAS', 'Login ou senha incorretos');
   }
 
+  // Senha provisória vencida: só avisa depois de a senha estar certa, para não revelar quais logins existem.
+  if (usuario.trocar_senha && usuario.provisoria_expira_em && deSql(usuario.provisoria_expira_em) < Date.now()) {
+    registrarAuditoria({
+      evento: 'login_falhou',
+      usuario_id: usuario.id,
+      usuario_login: usuario.login,
+      ip,
+      detalhes: { resumo: `${usuario.nome} tentou entrar com a senha provisória vencida` },
+    });
+    throw new AppError(401, 'SENHA_PROVISORIA_VENCIDA', 'Sua senha provisória venceu. Peça uma nova ao administrador.');
+  }
+
   db.update(usuarios).set({ ultimo_login_em: agoraSql() }).where(eq(usuarios.id, usuario.id)).run();
   const token = criarSessao(usuario.id, ip, agente);
   registrarAuditoria({
@@ -152,7 +181,7 @@ export async function alterarPropriaSenha(
     throw new AppError(400, 'SENHA_ATUAL_INCORRETA', 'A senha atual está incorreta');
   }
   db.update(usuarios)
-    .set({ senha_hash: await hashSenha(senhaNova), trocar_senha: false, atualizado_em: agoraSql() })
+    .set({ senha_hash: await hashSenha(senhaNova), trocar_senha: false, provisoria_expira_em: null, atualizado_em: agoraSql() })
     .where(eq(usuarios.id, usuario.id))
     .run();
   encerrarSessoesDoUsuario(usuario.id, tokenAtual);

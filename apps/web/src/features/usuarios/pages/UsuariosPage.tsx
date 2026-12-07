@@ -5,6 +5,15 @@ import { ROTULO_PERFIL } from '@/features/auth/hooks/useAuth';
 import { FormUsuario } from '../components/FormUsuario';
 import { useUsuarios, type Usuario } from '../hooks/useUsuarios';
 
+function situacao(u: Usuario): string {
+  if (!u.ativo) return 'Inativo';
+  if (u.trocar_senha) {
+    const venceu = u.provisoria_expira_em && new Date(u.provisoria_expira_em.replace(' ', 'T') + 'Z').getTime() < Date.now();
+    return venceu ? 'Senha provisória vencida' : 'Aguardando 1º acesso';
+  }
+  return u.sessoes_ativas > 0 ? `Ativo · ${u.sessoes_ativas} sessão(ões)` : 'Ativo';
+}
+
 function data(v: string | null) {
   return v ? new Date(v.replace(' ', 'T') + 'Z').toLocaleString('pt-BR') : '—';
 }
@@ -43,7 +52,7 @@ export function UsuariosPage() {
                 <p className="truncate font-medium text-text">{u.nome}</p>
                 <p className="font-mono text-xs text-text-sec">{u.login}</p>
                 <p className="mt-1 text-xs text-text-sec">
-                  {ROTULO_PERFIL[u.perfil]} · {!u.ativo ? 'Inativo' : u.trocar_senha ? 'Aguardando 1º acesso' : 'Ativo'}
+                  {ROTULO_PERFIL[u.perfil]} · {situacao(u)}
                 </p>
                 <p className="text-xs text-text-ter">Último acesso: {data(u.ultimo_login_em)}</p>
               </div>
@@ -72,7 +81,7 @@ export function UsuariosPage() {
                   <td className="px-3 py-2">{u.nome}</td>
                   <td className="px-3 py-2">{ROTULO_PERFIL[u.perfil]}</td>
                   <td className="px-3 py-2">
-                    {!u.ativo ? 'Inativo' : u.trocar_senha ? 'Aguardando 1º acesso' : 'Ativo'}
+                    {situacao(u)}
                   </td>
                   <td className="px-3 py-2 text-text-sec">{data(u.ultimo_login_em)}</td>
                   <td className="px-3 py-2 text-right">

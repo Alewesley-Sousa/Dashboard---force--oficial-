@@ -7,7 +7,7 @@ import { buscarUsuarioDaSessao, COOKIE_SESSAO } from './auth.service.js';
 import { exigenciaDaRota, perfilPermite } from './politica.js';
 
 /** Rotas liberadas mesmo quando o usuário ainda precisa trocar a senha. */
-const LIVRES_NA_TROCA = new Set(['/auth/eu', '/auth/senha', '/auth/logout']);
+const LIVRES_NA_TROCA = new Set(['/auth/eu', '/auth/senha', '/auth/logout', '/auth/politica-senha']);
 
 /** Exige login e perfil adequado em tudo, menos nas rotas públicas. Coloque antes das rotas. */
 export const autenticarMw = (): MiddlewareHandler => async (c, next) => {

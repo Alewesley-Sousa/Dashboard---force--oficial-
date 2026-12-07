@@ -32,7 +32,7 @@ Resumo. **Fonte da verdade: `packages/shared/src/domain/`**, com testes em `doma
 
 ## Configurações → Regras
 
-Chaves ajustáveis (limites e padrões em `domain/configuracoes.ts`): `sulco_critico_mm`, `sulco_atencao_mm`, `dot_atencao_anos`, `dot_vencido_anos`, `evento_vencendo_dias`, `lixeira_antiga_dias`, `fuso_horario`, `backup_intervalo_horas`, `backup_manter`, `auditoria_retencao_dias`.
+Chaves ajustáveis (limites e padrões em `domain/configuracoes.ts`): `sulco_critico_mm`, `sulco_atencao_mm`, `dot_atencao_anos`, `dot_vencido_anos`, `evento_vencendo_dias`, `lixeira_antiga_dias`, `fuso_horario`, `backup_intervalo_horas`, `backup_manter`, `auditoria_retencao_dias`, `senha_tamanho_minimo`, `sessao_inativa_minutos`, `senha_provisoria_horas`.
 
 ## Alertas
 
@@ -47,5 +47,6 @@ Chaves ajustáveis (limites e padrões em `domain/configuracoes.ts`): `sulco_cri
 
 - Perfis: admin > editor > leitor. Leitor só consulta; editor altera dados; admin gerencia usuários, auditoria, backup e configurações.
 - Nunca fica sem administrador ativo: não é possível rebaixar ou desativar o último, nem a própria conta.
-- Senha: mínimo 8 caracteres, com maiúscula, minúscula, número e símbolo; a nova precisa ser diferente da atual. O admin não escolhe senha: o sistema gera uma provisória (mostrada uma vez) ao criar o usuário ou quando ele esquece, e a pessoa é obrigada a trocá-la no primeiro acesso.
+- Senha: tamanho mínimo configurável (padrão 10), sem exigir maiúscula/símbolo; recusa senhas previsíveis e as que contêm o login ou o nome; a nova precisa ser diferente da atual. O admin não escolhe senha: o sistema gera uma provisória (mostrada uma vez, válida por 72 h) ao criar o usuário ou quando ele esquece, e a pessoa é obrigada a trocá-la no primeiro acesso.
+- A sessão cai após o tempo de inatividade configurado. O admin pode encerrar todas as sessões de um usuário.
 - 5 falhas de login por usuário+IP (ou 30 por IP) em 15 minutos bloqueiam novas tentativas.

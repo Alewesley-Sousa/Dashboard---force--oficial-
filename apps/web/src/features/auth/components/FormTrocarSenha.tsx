@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { toast } from 'sonner';
 import { CLASSE_BOTAO, CLASSE_CAMPO } from './CartaoAcesso';
-import { useTrocarSenha } from '../hooks/useAuth';
+import { useMinimoSenha, useTrocarSenha } from '../hooks/useAuth';
 import { senhaValida } from '../lib/senha';
 import { RequisitosSenha } from './RequisitosSenha';
 
@@ -11,6 +11,7 @@ export function FormTrocarSenha({ onConcluir }: { onConcluir?: () => void }) {
   const [nova, setNova] = useState('');
   const [repetir, setRepetir] = useState('');
   const trocar = useTrocarSenha();
+  const minimo = useMinimoSenha().data ?? 10;
   const diferente = repetir !== '' && nova !== repetir;
 
   function enviar(e: FormEvent) {
@@ -37,14 +38,14 @@ export function FormTrocarSenha({ onConcluir }: { onConcluir?: () => void }) {
         Nova senha
         <input className={CLASSE_CAMPO} type="password" value={nova} onChange={(e) => setNova(e.target.value)} autoComplete="new-password" required />
       </label>
-      <RequisitosSenha senha={nova} />
+      <RequisitosSenha senha={nova} minimo={minimo} />
       <label className="flex flex-col gap-1 text-xs text-text-sec">
         Repita a nova senha
         <input className={CLASSE_CAMPO} type="password" value={repetir} onChange={(e) => setRepetir(e.target.value)} autoComplete="new-password" required />
       </label>
       {diferente && <p className="text-xs text-red-500">As senhas não são iguais.</p>}
       {trocar.isError && <p role="alert" className="text-xs text-red-500">{trocar.error.message}</p>}
-      <button type="submit" className={CLASSE_BOTAO} disabled={trocar.isPending || !atual || !senhaValida(nova) || nova !== repetir}>
+      <button type="submit" className={CLASSE_BOTAO} disabled={trocar.isPending || !atual || !senhaValida(nova, minimo) || nova !== repetir}>
         {trocar.isPending ? 'Salvando…' : 'Alterar senha'}
       </button>
     </form>

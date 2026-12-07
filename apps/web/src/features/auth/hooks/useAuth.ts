@@ -25,6 +25,15 @@ function limparDados(qc: QueryClient) {
   qc.removeQueries({ predicate: (q) => q.queryKey[0] !== 'auth' });
 }
 
+/** Tamanho mínimo de senha definido pelo administrador. */
+export function useMinimoSenha() {
+  return useQuery({
+    queryKey: ['auth', 'politica-senha'],
+    queryFn: async () => (await apiFetch<{ minimo: number }>('/auth/politica-senha')).minimo,
+    staleTime: 5 * 60_000,
+  });
+}
+
 /** Quem está logado (null = ninguém). Um 401 não é erro: só significa "faça login". */
 export function useSessao() {
   return useQuery({

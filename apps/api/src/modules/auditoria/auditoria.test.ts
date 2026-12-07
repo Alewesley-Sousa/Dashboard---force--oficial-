@@ -35,7 +35,7 @@ beforeEach(() => {
   db.delete(schema.usuarios).run();
 });
 
-const SENHA = 'Senha-segura-1';
+const SENHA = 'cavalo-azul-bateria-7';
 const lista = () => listarAuditoria({ pagina: 1, porPagina: 100 }).itens;
 
 async function entrar(login: string) {

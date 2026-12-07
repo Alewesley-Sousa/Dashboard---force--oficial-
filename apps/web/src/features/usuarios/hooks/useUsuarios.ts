@@ -11,6 +11,8 @@ export type Usuario = {
   trocar_senha: boolean;
   criado_em: string;
   ultimo_login_em: string | null;
+  provisoria_expira_em: string | null;
+  sessoes_ativas: number;
 };
 
 const CHAVE = ['usuarios'] as const;
@@ -45,6 +47,14 @@ export function useRedefinirSenha() {
   return useMutation({
     mutationFn: (id: number) =>
       apiFetch<{ senha_provisoria: string }>(`/usuarios/${id}/senha`, { method: 'POST' }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: CHAVE }),
+  });
+}
+
+export function useEncerrarSessoes() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: number) => apiFetch<{ ok: boolean }>(`/usuarios/${id}/encerrar-sessoes`, { method: 'POST' }),
     onSuccess: () => qc.invalidateQueries({ queryKey: CHAVE }),
   });
 }
