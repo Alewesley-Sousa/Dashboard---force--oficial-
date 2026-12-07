@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Bell, Clock, CircleDot, HardDrive, RotateCcw, Save, Trash2, type LucideIcon } from 'lucide-react';
+import { Bell, Clock, CircleDot, HardDrive, RotateCcw, Save, ScrollText, Trash2, type LucideIcon } from 'lucide-react';
 import { toast } from 'sonner';
 import {
   CHAVES_COM_CONFIRMACAO,
@@ -78,6 +78,15 @@ const GRUPOS: Grupo[] = [
       { chave: 'backup_manter', label: 'Manter os últimos', unidade: 'backups', passo: 1, ajuda: 'Os automáticos mais antigos são apagados. Os manuais nunca.' },
     ],
   },
+  {
+    titulo: 'Auditoria',
+    descricao: 'Por quanto tempo guardar quem fez o quê',
+    icone: ScrollText,
+    cor: 'verde',
+    campos: [
+      { chave: 'auditoria_retencao_dias', label: 'Guardar registros por', unidade: 'dias', passo: 1, ajuda: '0 = nunca apagar. Os mais antigos são removidos automaticamente (a limpeza também fica registrada). Para investigações, 365 dias ou mais é o usual; exporte em CSV antes de reduzir.' },
+    ],
+  },
 ];
 
 const FUSOS = [
@@ -104,6 +113,7 @@ const NOME_DA_CHAVE: Record<ChaveConfig, string> = {
   fuso_horario: 'Fuso horário',
   backup_intervalo_horas: 'Intervalo do backup',
   backup_manter: 'Backups mantidos',
+  auditoria_retencao_dias: 'Retenção da auditoria',
 };
 
 type Rascunho = Record<ChaveConfig, string>;

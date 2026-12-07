@@ -32,7 +32,7 @@ Resumo. **Fonte da verdade: `packages/shared/src/domain/`**, com testes em `doma
 
 ## Configurações → Regras
 
-Chaves ajustáveis (limites e padrões em `domain/configuracoes.ts`): `sulco_critico_mm`, `sulco_atencao_mm`, `dot_atencao_anos`, `dot_vencido_anos`, `evento_vencendo_dias`, `lixeira_antiga_dias`, `fuso_horario`, `backup_intervalo_horas`, `backup_manter`.
+Chaves ajustáveis (limites e padrões em `domain/configuracoes.ts`): `sulco_critico_mm`, `sulco_atencao_mm`, `dot_atencao_anos`, `dot_vencido_anos`, `evento_vencendo_dias`, `lixeira_antiga_dias`, `fuso_horario`, `backup_intervalo_horas`, `backup_manter`, `auditoria_retencao_dias`.
 
 ## Alertas
 

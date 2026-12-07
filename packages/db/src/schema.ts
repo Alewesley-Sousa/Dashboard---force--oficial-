@@ -293,7 +293,7 @@ export const auditoria = sqliteTable(
     quando: text('quando').notNull().default(sql`(datetime('now'))`),
     usuario_id: integer('usuario_id'),
     usuario_login: text('usuario_login'),
-    /** 'requisicao' (alteração feita na API), 'login', 'login_falhou', 'logout', 'senha_alterada'. */
+    /** 'requisicao' (alteração na API), 'login', 'login_falhou', 'logout', 'senha_alterada', 'acesso_negado', 'exportacao', 'limpeza'. */
     evento: text('evento').notNull(),
     metodo: text('metodo'),
     /** Rota com parâmetros (ex.: /ativos/:codigo) e o caminho real acessado. */
@@ -304,6 +304,9 @@ export const auditoria = sqliteTable(
     codigo: text('codigo'),
     ip: text('ip'),
     detalhes: text('detalhes'),
+    /** Corrente de integridade: hash do registro anterior e hash deste (veja auditoria.service.ts). */
+    hash_anterior: text('hash_anterior'),
+    hash: text('hash'),
   },
   (t) => ({
     porQuando: index('idx_auditoria_quando').on(t.quando),

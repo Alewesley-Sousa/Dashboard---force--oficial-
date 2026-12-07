@@ -3,6 +3,7 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { eq } from 'drizzle-orm';
 import { after, beforeEach, describe, it } from 'node:test';
 
 const pasta = mkdtempSync(path.join(tmpdir(), 'force-audit-'));
@@ -16,7 +17,8 @@ const { default: app } = await import('../../app.js');
 const { criarUsuario } = await import('../usuarios/usuarios.service.js');
 const { limparBloqueios } = await import('../auth/auth.service.js');
 const { descrever } = await import('./descrever.js');
-const { listarAuditoria } = await import('./auditoria.service.js');
+const { listarAuditoria, registrarAuditoria, verificarIntegridade, aplicarRetencaoAuditoria, exportarAuditoriaCsv } =
+  await import('./auditoria.service.js');
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../../..');
 migrate(db, { migrationsFolder: path.join(RAIZ, 'packages/db/migrations') });
@@ -109,5 +111,93 @@ describe('registro automático', () => {
     assert.equal(listarAuditoria({ pagina: 1, porPagina: 50, usuario: 'EDU' }).total, 2);
     assert.equal(listarAuditoria({ pagina: 1, porPagina: 50, busca: 'ZZ9' }).total, 1);
     assert.equal(listarAuditoria({ pagina: 1, porPagina: 50, usuario: 'outro' }).total, 0);
+  });
+});
+
+describe('rastreabilidade', () => {
+  const grava = (resumo: string) => registrarAuditoria({ evento: 'requisicao', usuario_login: 'edu', detalhes: { resumo } });
+
+  it('encadeia os registros e confere a integridade', () => {
+    grava('um'); grava('dois'); grava('três');
+    const r = verificarIntegridade();
+    assert.equal(r.ok, true);
+    assert.equal(r.verificados, 3);
+  });
+
+  it('detecta registro alterado', () => {
+    grava('um'); grava('dois'); grava('três');
+    const meio = lista()[1]!;
+    sqlite.prepare('UPDATE auditoria SET ip = ? WHERE id = ?').run('1.2.3.4', meio.id);
+    const r = verificarIntegridade();
+    assert.equal(r.ok, false);
+    assert.equal(r.quebra_em, meio.id);
+  });
+
+  it('detecta registro removido do meio', () => {
+    grava('um'); grava('dois'); grava('três');
+    const [terceiro, segundo] = lista();
+    sqlite.prepare('DELETE FROM auditoria WHERE id = ?').run(segundo!.id);
+    const r = verificarIntegridade();
+    assert.equal(r.ok, false);
+    assert.equal(r.quebra_em, terceiro!.id);
+  });
+
+  it('retenção apaga o antigo, registra a limpeza e mantém a corrente válida', () => {
+    db.insert(schema.configuracoes).values({ chave: 'auditoria_retencao_dias', valor: '30' }).onConflictDoUpdate({
+      target: schema.configuracoes.chave,
+      set: { valor: '30' },
+    }).run();
+    try {
+      grava('velho'); grava('novo-1'); grava('novo-2');
+      const velho = lista()[2]!;
+      sqlite.prepare("UPDATE auditoria SET quando = datetime('now', '-90 days') WHERE id = ?").run(velho.id);
+      assert.equal(aplicarRetencaoAuditoria(), 1);
+      const eventos = lista().map((l) => l.evento);
+      assert.ok(eventos.includes('limpeza'));
+      assert.equal(lista().some((l) => l.resumo === 'velho'), false);
+      assert.equal(verificarIntegridade().ok, true);
+    } finally {
+      db.delete(schema.configuracoes).where(eq(schema.configuracoes.chave, 'auditoria_retencao_dias')).run();
+    }
+  });
+
+  it('com retenção 0 nada é apagado', () => {
+    db.insert(schema.configuracoes).values({ chave: 'auditoria_retencao_dias', valor: '0' }).onConflictDoUpdate({
+      target: schema.configuracoes.chave,
+      set: { valor: '0' },
+    }).run();
+    try {
+      grava('velho');
+      sqlite.prepare("UPDATE auditoria SET quando = datetime('now', '-2000 days')").run();
+      assert.equal(aplicarRetencaoAuditoria(), 0);
+      assert.equal(lista().length, 1);
+    } finally {
+      db.delete(schema.configuracoes).where(eq(schema.configuracoes.chave, 'auditoria_retencao_dias')).run();
+    }
+  });
+
+  it('registra acesso negado por falta de permissão', async () => {
+    await criarUsuario({ login: 'leo', nome: 'Leo', perfil: 'leitor', senha: SENHA, trocarSenha: false });
+    const cookie = await entrar('leo');
+    const r = await app.request('/usuarios', { headers: { cookie } });
+    assert.equal(r.status, 403);
+    const negado = lista().find((l) => l.evento === 'acesso_negado');
+    assert.equal(negado?.usuario_login, 'leo');
+    assert.equal(negado?.status, 403);
+  });
+
+  it('não deixa quebra de linha forjar registro', () => {
+    registrarAuditoria({ evento: 'login_falhou', usuario_login: 'x\n2026-01-01 admin login', detalhes: { resumo: 'a\nb' } });
+    const [l] = lista();
+    assert.ok(!/[\r\n]/.test(l!.usuario_login ?? ''));
+    assert.ok(!/[\r\n]/.test(l!.resumo));
+  });
+
+  it('exporta CSV neutralizando fórmulas', () => {
+    grava('=1+1');
+    const { csv, linhas } = exportarAuditoriaCsv({});
+    assert.equal(linhas, 1);
+    assert.ok(csv.includes("\"'=1+1\""));
+    assert.ok(csv.startsWith('\uFEFFid;quando_utc'));
   });
 });

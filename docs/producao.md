@@ -21,7 +21,12 @@ Configurações são visíveis a todos, mas só o admin altera.
 
 ## Auditoria
 
-Toda alteração (POST/PUT/PATCH/DELETE), login, falha de login, saída e troca de senha é gravada com usuário, horário, IP, resultado e um resumo em português. O corpo das requisições e as senhas nunca são gravados. Consulta em **Auditoria** (só admin).
+Registra toda alteração (POST/PUT/PATCH/DELETE), login, falha de login, saída, troca de senha, **acesso negado** por falta de permissão e **exportação** da própria trilha, sempre com usuário, horário (UTC), IP, resultado e um resumo em português. Corpo das requisições e senhas nunca são gravados, e quebras de linha são removidas dos textos para ninguém forjar registros.
+
+- **Retenção:** Configurações → Regras → Auditoria (padrão 365 dias; 0 = nunca apagar). A limpeza roda sozinha a cada 6 horas e também é registrada. Antes de reduzir o prazo, exporte em CSV. O prazo certo depende da sua necessidade; para investigar incidentes, um ano ou mais costuma ser o usual. Se a empresa tiver obrigação legal ou contratual específica, siga-a.
+- **Integridade:** cada registro guarda o hash do anterior. Em **Auditoria → Verificar integridade** o sistema aponta o primeiro registro alterado ou removido do meio da sequência. Limite: quem apagar só os registros mais recentes não é detectado sem uma cópia externa; por isso exporte o CSV periodicamente e guarde fora da máquina.
+- **Exportar CSV:** respeita os filtros da tela (até 50 mil linhas).
+- Consulta em **Auditoria** (só admin).
 
 ## Rede
 

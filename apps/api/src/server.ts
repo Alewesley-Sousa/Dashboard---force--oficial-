@@ -3,6 +3,7 @@ import { serve } from '@hono/node-server';
 import app from './app.js';
 import { contarUsuariosAtivos } from './modules/usuarios/usuarios.service.js';
 import { iniciarAgendadorBackup } from './modules/backup/backup.service.js';
+import { iniciarAgendadorAuditoria } from './modules/auditoria/auditoria.service.js';
 import { iniciarAgendadorSincronizacao } from './modules/sincronizacao/sincronizacao.service.js';
 import { validarAmbiente } from './shared/ambiente.js';
 import { log } from './shared/log.js';
@@ -28,3 +29,4 @@ if (contarUsuariosAtivos() === 0) {
 
 iniciarAgendadorBackup();
 iniciarAgendadorSincronizacao();
+iniciarAgendadorAuditoria();

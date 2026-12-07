@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Pagination } from '@/components/ui/Pagination';
 import { CLASSE_CAMPO } from '@/features/auth/components/CartaoAcesso';
-import { useAuditoria, type EventoAuditoria, type FiltrosAuditoria } from '../hooks/useAuditoria';
+import { Download, ShieldCheck } from 'lucide-react';
+import { useAuditoria, urlExportacao, useVerificarIntegridade, type EventoAuditoria, type FiltrosAuditoria } from '../hooks/useAuditoria';
 
 const EVENTOS: Array<{ id: '' | EventoAuditoria; label: string }> = [
   { id: '', label: 'Todos os eventos' },
@@ -10,6 +11,9 @@ const EVENTOS: Array<{ id: '' | EventoAuditoria; label: string }> = [
   { id: 'login_falhou', label: 'Falhas de login' },
   { id: 'logout', label: 'Saídas' },
   { id: 'senha_alterada', label: 'Trocas de senha' },
+  { id: 'acesso_negado', label: 'Acessos negados' },
+  { id: 'exportacao', label: 'Exportações' },
+  { id: 'limpeza', label: 'Limpezas automáticas' },
 ];
 
 function quando(v: string) {
@@ -27,6 +31,7 @@ const INICIAL: FiltrosAuditoria = { usuario: '', evento: '', busca: '', de: '', 
 export function AuditoriaPage() {
   const [filtros, setFiltros] = useState<FiltrosAuditoria>(INICIAL);
   const { data, isPending, isError, error } = useAuditoria(filtros);
+  const integridade = useVerificarIntegridade();
 
   // Qualquer mudança de filtro volta para a primeira página.
   function mudar(p: Partial<FiltrosAuditoria>) {
@@ -35,10 +40,53 @@ export function AuditoriaPage() {
 
   return (
     <div className="flex flex-col gap-4">
-      <div>
-        <h1 className="text-xl font-semibold text-text">Auditoria</h1>
-        <p className="text-sm text-text-sec">Quem fez o quê, quando, de onde e se deu certo.</p>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h1 className="text-xl font-semibold text-text">Auditoria</h1>
+          <p className="text-sm text-text-sec">Quem fez o quê, quando, de onde e se deu certo.</p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={() => integridade.mutate()}
+            disabled={integridade.isPending}
+            className="flex min-h-10 items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-2 text-sm text-text hover:bg-hover disabled:opacity-50"
+          >
+            <ShieldCheck size={15} /> {integridade.isPending ? 'Verificando…' : 'Verificar integridade'}
+          </button>
+          <a
+            href={urlExportacao(filtros)}
+            className="flex min-h-10 items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-2 text-sm text-text hover:bg-hover"
+          >
+            <Download size={15} /> Exportar CSV
+          </a>
+        </div>
       </div>
+
+      {integridade.isError && <p className="text-sm text-red-500">{integridade.error.message}</p>}
+      {integridade.data && (
+        <div
+          role="status"
+          className={`rounded-xl border px-4 py-3 text-sm ${integridade.data.ok ? 'border-green-500/40 bg-green-500/10 text-text' : 'border-red-500/40 bg-red-500/10 text-text'}`}
+        >
+          {integridade.data.ok ? (
+            <>
+              <strong>Registros íntegros.</strong> {integridade.data.verificados} verificados; nenhum foi alterado ou removido do meio da sequência.
+            </>
+          ) : (
+            <>
+              <strong>Atenção: a sequência foi quebrada no registro #{integridade.data.quebra_em}.</strong> {integridade.data.motivo}. Alguém pode ter mexido direto no banco.
+            </>
+          )}
+          <span className="mt-1 block text-xs text-text-sec">
+            {integridade.data.total} registros guardados
+            {integridade.data.mais_antigo ? `, o mais antigo de ${quando(integridade.data.mais_antigo)}` : ''}.{' '}
+            {integridade.data.retencao_dias > 0
+              ? `Mantidos por ${integridade.data.retencao_dias} dias (Configurações → Regras).`
+              : 'Retenção ilimitada.'}
+          </span>
+        </div>
+      )}
 
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-5">
         <input className={CLASSE_CAMPO} placeholder="Usuário" value={filtros.usuario} onChange={(e) => mudar({ usuario: e.target.value })} />

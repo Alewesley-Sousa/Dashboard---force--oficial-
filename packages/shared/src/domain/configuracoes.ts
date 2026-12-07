@@ -25,6 +25,8 @@ export type ConfigRegras = {
   /** 0 desliga o backup automático. */
   backup_intervalo_horas: number;
   backup_manter: number;
+  /** Por quantos dias a trilha de auditoria é mantida. 0 = nunca apagar. */
+  auditoria_retencao_dias: number;
 };
 
 export type ChaveConfig = keyof ConfigRegras;
@@ -39,6 +41,7 @@ export const CONFIG_PADRAO: ConfigRegras = {
   fuso_horario: 'America/Sao_Paulo',
   backup_intervalo_horas: 24,
   backup_manter: 14,
+  auditoria_retencao_dias: 365,
 };
 
 export const CHAVES_CONFIG = Object.keys(CONFIG_PADRAO) as ChaveConfig[];
@@ -54,6 +57,7 @@ const LIMITES: Record<Exclude<ChaveConfig, 'fuso_horario'>, MetaNumerica> = {
   lixeira_antiga_dias: { min: 1, max: 365, inteiro: true },
   backup_intervalo_horas: { min: 0, max: 720, inteiro: true },
   backup_manter: { min: 1, max: 200, inteiro: true },
+  auditoria_retencao_dias: { min: 0, max: 3650, inteiro: true },
 };
 
 export function limitesDaConfig(chave: Exclude<ChaveConfig, 'fuso_horario'>): MetaNumerica {

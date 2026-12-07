@@ -181,7 +181,7 @@ export const ENDPOINTS: Endpoint[] = [
   /* ---------------- Configurações ---------------- */
   { modulo: 'Configurações', metodo: 'GET', rota: '/configuracoes', resumo: 'Regras em vigor', desc: 'Devolve os valores atuais, os padrões e a frase de confirmação.' },
   { modulo: 'Configurações', metodo: 'PUT', rota: '/configuracoes', resumo: 'Salvar regras', desc: 'Alterar lixeira_antiga_dias exige a frase de confirmação.', body: [
-    { nome: 'valores', tipo: 'objeto', obrigatorio: true, desc: 'Chaves: sulco_critico_mm, sulco_atencao_mm, dot_atencao_anos, dot_vencido_anos, evento_vencendo_dias, lixeira_antiga_dias, fuso_horario, backup_intervalo_horas, backup_manter' },
+    { nome: 'valores', tipo: 'objeto', obrigatorio: true, desc: 'Chaves: sulco_critico_mm, sulco_atencao_mm, dot_atencao_anos, dot_vencido_anos, evento_vencendo_dias, lixeira_antiga_dias, fuso_horario, backup_intervalo_horas, backup_manter, auditoria_retencao_dias' },
     { nome: 'confirmacao', tipo: 'texto', desc: 'Frase de confirmação, quando exigida' },
   ], corpoExemplo: { valores: { sulco_critico_mm: 3, sulco_atencao_mm: 5 } } },
   { modulo: 'Configurações', metodo: 'DELETE', rota: '/configuracoes', resumo: 'Restaurar padrões', body: [
@@ -233,4 +233,6 @@ export const ENDPOINTS: Endpoint[] = [
   { modulo: 'Acesso', metodo: 'PATCH', rota: '/usuarios/:id', resumo: 'Editar nome, perfil ou situação', corpoExemplo: { nome: 'Maria', perfil: 'editor', ativo: true } },
   { modulo: 'Acesso', metodo: 'POST', rota: '/usuarios/:id/senha', resumo: 'Gerar nova senha provisória', desc: 'Para quem esqueceu a senha. Devolve `senha_provisoria` uma única vez e encerra as sessões do usuário.' },
   { modulo: 'Acesso', metodo: 'GET', rota: '/auditoria', resumo: 'Trilha de auditoria', desc: 'Só administrador. Filtros: usuario, evento, busca, de, ate, pagina, porPagina.' },
+  { modulo: 'Acesso', metodo: 'GET', rota: '/auditoria/integridade', resumo: 'Verificar a integridade da trilha', desc: 'Confere a corrente de hashes e aponta o primeiro registro alterado ou removido.' },
+  { modulo: 'Acesso', metodo: 'GET', rota: '/auditoria/exportar.csv', resumo: 'Exportar a trilha em CSV', desc: 'Mesmos filtros da listagem (até 50 mil linhas). A exportação fica registrada.', semTeste: true, nota: 'Resposta é um arquivo; abra a URL no navegador.' },
 ];

@@ -33,4 +33,4 @@ Padrão `<repo>/data/force.sqlite`, alterável por `DATABASE_PATH`. Não é vers
 
 - `usuarios`: login único, `senha_hash` (scrypt), `perfil`, `ativo`, `trocar_senha`, `ultimo_login_em`.
 - `sessoes`: guarda só o hash do token; expira em `SESSAO_HORAS`; apagada com o usuário.
-- `auditoria`: uma linha por evento (quando, usuário, evento, rota, status, IP, resumo). Sem corpo de requisição.
+- `auditoria`: uma linha por evento (quando, usuário, evento, rota, status, IP, resumo). Sem corpo de requisição. `hash_anterior`/`hash` formam uma corrente (SHA-256) para detectar adulteração.
