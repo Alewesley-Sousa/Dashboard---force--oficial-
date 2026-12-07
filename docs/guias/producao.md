@@ -17,6 +17,8 @@ Checklist para sair do computador de desenvolvimento. Por que cada item existe: 
 
 ## 3. Operação
 
+- Build da web: `pnpm --filter @force/web build` (gera `apps/web/dist`). Suba a API com `pnpm start` (executa o TypeScript via `tsx`; os pacotes do workspace exportam `.ts`, então `node dist/server.js` não funciona).
+- A API não serve a web: o proxy entrega `apps/web/dist` e encaminha a API. Se a API ficar atrás de um prefixo (ex.: `/api`), use `VITE_API_URL=/api` no build e remova o prefixo no proxy.
 - Rode a API como serviço (reinício automático) e mantenha **uma única instância**.
 - Atualização: [operacao.md](operacao.md#atualizar-uma-instalação).
 - Copie backups e a exportação da auditoria (CSV) periodicamente para **fora da máquina**.

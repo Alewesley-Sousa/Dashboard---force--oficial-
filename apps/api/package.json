@@ -4,8 +4,8 @@
   "type": "module",
   "scripts": {
     "dev": "tsx watch src/server.ts",
-    "build": "tsc",
-    "start": "node dist/server.js",
+    "build": "tsc --noEmit",
+    "start": "tsx src/server.ts",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test src/modules/sincronizacao/sincronizacao.test.ts src/modules/auth/auth.test.ts src/modules/auditoria/auditoria.test.ts",
     "usuario:criar": "tsx src/scripts/criar-usuario.ts"
@@ -18,12 +18,12 @@
     "csv-parse": "^7.0.3",
     "drizzle-orm": "^0.45.4",
     "hono": "^4.4.0",
+    "tsx": "^4.16.2",
     "xlsx": "^0.18.5",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^20.14.0",
-    "tsx": "^4.16.2",
     "typescript": "^5.5.0"
   }
 }
