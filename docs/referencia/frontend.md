@@ -6,9 +6,9 @@
 
 ```
 src/
-├── app/                 App, providers e rotas
-├── components/layout/   AppShell, Sidebar, Topbar
-├── features/<recurso>/  pages/ · components/ · hooks/ · lib/   (alertas, api-docs, ativos, configuracoes, dashboard, eventos, imports, lixeira, pneus, sincronizacao, sub-ativos)
+├── app/                 App (envolvida por RequerLogin), providers e rotas
+├── components/layout/   AppShell, Sidebar, Topbar, MenuUsuario
+├── features/<recurso>/  pages/ · components/ · hooks/ · lib/   (alertas, api-docs, ativos, auditoria, auth, configuracoes, dashboard, eventos, imports, lixeira, pneus, sincronizacao, sub-ativos, usuarios)
 ├── components/ui/       peças compartilhadas (SeletorLista, MenuAcoes, LinhaCompacta, CampoBusca, AnimatedModal…)
 ├── hooks/               só hooks usados por mais de uma feature (useNotifications, useBuscaInicial)
 ├── lib/api/             client e mutations genéricas
@@ -20,6 +20,8 @@ Regras:
 - **Tipos e `apiFetch` do recurso ficam no hook da própria feature** (`features/<recurso>/hooks`); não há arquivo central de endpoints. O dashboard concentra as chamadas em `features/dashboard/api.ts`.
 - `lib/` de feature é **pasta** (`lib/index.ts` + arquivos por assunto); funções e constantes que não são componentes vão para lá.
 - Arquivo passou de ~400 linhas? Divida em uma subpasta com o nome do componente em kebab-case (`partes.tsx` para subcomponentes, `lib.ts` para tipos e funções), como em `evento-detalhes/` e `sub-ativos-drawer/`.
+- **Login:** `features/auth/components/RequerLogin` envolve o app inteiro: sem sessão mostra o login; com senha provisória, a troca obrigatória. Dentro dele, `useUsuario()`/`useEhAdmin()` dão o usuário; telas só de admin usam `SoAdmin` (a API barra de qualquer forma).
+- `apiFetch` envia `credentials: 'include'` e, num `401` fora de `/auth`, derruba a sessão no cache (volta para o login). Qualquer `fetch` direto precisa do mesmo `credentials`.
 - Nomes: componentes em PascalCase, hooks `useX.ts`, demais arquivos e subpastas em kebab-case.
 
 ## Peças compartilhadas (use antes de criar outra)

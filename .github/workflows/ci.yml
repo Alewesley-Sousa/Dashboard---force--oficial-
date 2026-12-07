@@ -26,7 +26,7 @@ jobs:
       - name: Testes
         run: pnpm test
 
-      # O lint do web ainda tem pendências antigas (veja docs/contribuindo.md):
+      # O lint do web ainda tem pendências antigas (veja docs/guias/contribuindo.md):
       # roda e aparece no log, mas não bloqueia. Remova o continue-on-error ao zerar.
       - name: Lint
         run: pnpm lint

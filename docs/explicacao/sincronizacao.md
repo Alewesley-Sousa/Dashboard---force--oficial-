@@ -1,6 +1,6 @@
 # Sincronização com a planilha
 
-Como o sistema recebe a planilha (Google ou envio manual) e como as divergências chegam ao usuário. Configuração do Google: [operacao.md](operacao.md).
+Como o sistema recebe a planilha (Google ou envio manual) e como as divergências chegam ao usuário. Configuração do Google: [guias/google-sheets.md](../guias/google-sheets.md). Por que o sistema não decide sozinho: [ADR 0004](../decisoes/0004-sincronizacao-nunca-decide-sozinha.md).
 
 ## Fluxo
 
