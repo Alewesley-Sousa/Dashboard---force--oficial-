@@ -32,3 +32,43 @@ Checklist para sair do computador de desenvolvimento. Por que cada item existe: 
 
 - `xlsx` 0.18.5 tem vulnerabilidades sem correção no npm: importe só planilhas de fontes confiáveis até migrar.
 - Sem segundo fator (MFA) e com o bloqueio de tentativas só em memória.
+
+## Receita: VM Linux (systemd + Caddy)
+
+Ajuste caminhos e usuário. Build da web com `VITE_API_URL=/api pnpm --filter @force/web build`. No `apps/api/.env`: `HOST=127.0.0.1`, `CONFIAR_PROXY=true`.
+
+`/etc/systemd/system/force-api.service`:
+
+```ini
+[Unit]
+Description=Force API
+After=network.target
+
+[Service]
+User=force
+WorkingDirectory=/opt/force
+ExecStart=/usr/bin/env pnpm start
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
+```
+
+`/etc/caddy/Caddyfile` (`tls internal` gera certificado próprio; os navegadores precisam confiar na CA do Caddy):
+
+```
+force.local {
+    tls internal
+    handle_path /api/* {
+        reverse_proxy 127.0.0.1:3001
+    }
+    handle {
+        root * /opt/force/apps/web/dist
+        try_files {path} /index.html
+        file_server
+    }
+}
+```
+
+Depois: `sudo systemctl enable --now force-api caddy`. Teste: `curl -k https://force.local/api/health`.
