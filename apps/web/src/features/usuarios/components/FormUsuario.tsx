@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { toast } from 'sonner';
 import { CLASSE_BOTAO, CLASSE_CAMPO } from '@/features/auth/components/CartaoAcesso';
 import { ROTULO_PERFIL, type Perfil } from '@/features/auth/hooks/useAuth';
+import { SenhaProvisoria } from './SenhaProvisoria';
 import { useAtualizarUsuario, useCriarUsuario, useRedefinirSenha, type Usuario } from '../hooks/useUsuarios';
 
 const PERFIS: Perfil[] = ['admin', 'editor', 'leitor'];
@@ -15,7 +16,7 @@ export function FormUsuario({ usuario, onConcluir }: Props) {
   const [nome, setNome] = useState(usuario?.nome ?? '');
   const [perfil, setPerfil] = useState<Perfil>(usuario?.perfil ?? 'leitor');
   const [ativo, setAtivo] = useState(usuario?.ativo ?? true);
-  const [senha, setSenha] = useState('');
+  const [gerada, setGerada] = useState<{ login: string; senha: string } | null>(null);
 
   const criar = useCriarUsuario();
   const atualizar = useAtualizarUsuario();
@@ -27,24 +28,25 @@ export function FormUsuario({ usuario, onConcluir }: Props) {
     e.preventDefault();
     if (!editando) {
       criar.mutate(
-        { login: login.trim().toLowerCase(), nome: nome.trim(), perfil, senha },
-        { onSuccess: () => { toast.success('Usuário criado'); onConcluir(); } },
+        { login: login.trim().toLowerCase(), nome: nome.trim(), perfil },
+        { onSuccess: (r) => { toast.success('Usuário criado'); setGerada({ login: r.login, senha: r.senha_provisoria }); } },
       );
       return;
     }
     atualizar.mutate(
       { id: usuario.id, nome: nome.trim(), perfil, ativo },
-      {
-        onSuccess: () => {
-          if (!senha) { toast.success('Usuário atualizado'); onConcluir(); return; }
-          redefinir.mutate(
-            { id: usuario.id, senha },
-            { onSuccess: () => { toast.success('Usuário atualizado e senha redefinida'); onConcluir(); } },
-          );
-        },
-      },
+      { onSuccess: () => { toast.success('Usuário atualizado'); onConcluir(); } },
     );
   }
+
+  function gerarNova() {
+    if (!usuario) return;
+    redefinir.mutate(usuario.id, {
+      onSuccess: (r) => setGerada({ login: usuario.login, senha: r.senha_provisoria }),
+    });
+  }
+
+  if (gerada) return <SenhaProvisoria login={gerada.login} senha={gerada.senha} onFechar={onConcluir} />;
 
   return (
     <form onSubmit={enviar} className="flex flex-col gap-3">
@@ -70,12 +72,23 @@ export function FormUsuario({ usuario, onConcluir }: Props) {
           <input type="checkbox" checked={ativo} onChange={(e) => setAtivo(e.target.checked)} /> Ativo
         </label>
       )}
-      <label className="flex flex-col gap-1 text-xs text-text-sec">
-        {editando ? 'Nova senha provisória (deixe vazio para manter)' : 'Senha provisória (mínimo 8 caracteres)'}
-        <input className={CLASSE_CAMPO} type="password" value={senha} onChange={(e) => setSenha(e.target.value)} autoComplete="new-password" required={!editando} />
-      </label>
+      {!editando && (
+        <p className="text-xs text-text-sec">
+          O sistema gera uma senha provisória e mostra para você na próxima etapa. A pessoa cria a senha dela no primeiro acesso.
+        </p>
+      )}
       {erro && <p role="alert" className="text-xs text-red-500">{erro.message}</p>}
-      <button type="submit" className={CLASSE_BOTAO} disabled={ocupado}>{ocupado ? 'Salvando…' : 'Salvar'}</button>
+      <button type="submit" className={CLASSE_BOTAO} disabled={ocupado}>{ocupado ? 'Salvando…' : editando ? 'Salvar' : 'Criar usuário'}</button>
+      {editando && (
+        <button
+          type="button"
+          onClick={gerarNova}
+          disabled={ocupado}
+          className="w-full rounded-lg border border-border px-3 py-2.5 text-sm text-text hover:bg-hover disabled:opacity-50"
+        >
+          Esqueceu a senha? Gerar nova senha provisória
+        </button>
+      )}
     </form>
   );
 }

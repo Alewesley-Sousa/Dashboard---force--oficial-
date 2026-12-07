@@ -6,7 +6,8 @@ Checklist para sair do computador de desenvolvimento. Detalhes de variáveis em 
 
 1. `pnpm db:migrate` (cria as tabelas de usuários, sessões e auditoria).
 2. `pnpm usuario:criar` (cria o primeiro administrador; pede a senha no terminal sem mostrá-la). Rodar de novo com um login existente redefine a senha dele.
-3. Entre pela tela de login. Novos usuários são criados em **Usuários** (só admin) com senha provisória; a pessoa troca no primeiro acesso.
+3. Entre pela tela de login. Em **Usuários** (só admin) você informa nome, login e perfil; o sistema gera uma senha provisória e mostra **uma única vez** (com botão de copiar). A pessoa entra com ela e é obrigada a criar uma senha própria: mínimo 8 caracteres, com maiúscula, minúscula, número e símbolo.
+4. **Esqueceu a senha?** Em Usuários → editar → *Gerar nova senha provisória*. As sessões abertas da pessoa são encerradas. Se for o único admin, use `pnpm usuario:criar` com o mesmo login.
 
 ## Perfis
 

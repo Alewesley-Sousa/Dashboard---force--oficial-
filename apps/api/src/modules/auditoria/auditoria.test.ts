@@ -33,7 +33,7 @@ beforeEach(() => {
   db.delete(schema.usuarios).run();
 });
 
-const SENHA = 'senha-segura-1';
+const SENHA = 'Senha-segura-1';
 const lista = () => listarAuditoria({ pagina: 1, porPagina: 100 }).itens;
 
 async function entrar(login: string) {

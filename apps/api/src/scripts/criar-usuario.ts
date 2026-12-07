@@ -34,7 +34,7 @@ function perguntar(texto: string, secreto = false): Promise<string> {
 
 async function pedirSenha(): Promise<string> {
   for (;;) {
-    const senha = await perguntar('Senha (mín. 8 caracteres): ', true);
+    const senha = await perguntar('Senha (mín. 8, com maiúscula, minúscula, número e símbolo): ', true);
     const erro = erroDeSenha(senha);
     if (erro) {
       console.log(erro);

@@ -1,4 +1,4 @@
-import { randomBytes, scrypt, timingSafeEqual } from 'node:crypto';
+import { randomBytes, randomInt, scrypt, timingSafeEqual } from 'node:crypto';
 import { promisify } from 'node:util';
 
 const scryptAsync = promisify(scrypt) as (senha: string, sal: Buffer, tamanho: number, opcoes: object) => Promise<Buffer>;
@@ -38,9 +38,34 @@ export function hashFalso(): Promise<string> {
 export const SENHA_MIN = 8;
 export const SENHA_MAX = 128;
 
-/** Regra de senha deliberadamente simples: tamanho mínimo. Devolve a mensagem de erro, ou null se válida. */
+/** Regra das senhas escolhidas pelas pessoas. Devolve a mensagem de erro, ou null se válida. */
 export function erroDeSenha(senha: string): string | null {
   if (senha.length < SENHA_MIN) return `A senha precisa ter pelo menos ${SENHA_MIN} caracteres`;
   if (senha.length > SENHA_MAX) return `A senha pode ter no máximo ${SENHA_MAX} caracteres`;
+  if (!/[a-z]/.test(senha)) return 'A senha precisa ter uma letra minúscula';
+  if (!/[A-Z]/.test(senha)) return 'A senha precisa ter uma letra maiúscula';
+  if (!/[0-9]/.test(senha)) return 'A senha precisa ter um número';
+  if (!/[^A-Za-z0-9]/.test(senha)) return 'A senha precisa ter um símbolo (ex.: ! @ # -)';
   return null;
+}
+
+const MINUSCULAS = 'abcdefghijkmnopqrstuvwxyz';
+const MAIUSCULAS = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+const NUMEROS = '23456789';
+const SIMBOLOS = '!@#$%&*-_+=?';
+
+function sorteio(alfabeto: string): string {
+  return alfabeto[randomInt(alfabeto.length)]!;
+}
+
+/** Senha provisória aleatória (12 caracteres, sem letras parecidas como 0/O e l/1), que já cumpre a regra. */
+export function gerarSenhaProvisoria(): string {
+  const todos = MINUSCULAS + MAIUSCULAS + NUMEROS + SIMBOLOS;
+  const chars = [sorteio(MINUSCULAS), sorteio(MAIUSCULAS), sorteio(NUMEROS), sorteio(SIMBOLOS)];
+  while (chars.length < 12) chars.push(sorteio(todos));
+  for (let i = chars.length - 1; i > 0; i--) {
+    const j = randomInt(i + 1);
+    [chars[i], chars[j]] = [chars[j]!, chars[i]!];
+  }
+  return chars.join('');
 }

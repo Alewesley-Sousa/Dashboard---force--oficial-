@@ -6,7 +6,7 @@ import { useLogout } from '../hooks/useAuth';
 export function TrocarSenhaPage() {
   const sair = useLogout();
   return (
-    <CartaoAcesso titulo="Defina sua senha" subtitulo="Sua senha foi definida por um administrador. Crie uma nova para continuar.">
+    <CartaoAcesso titulo="Crie sua senha" subtitulo="Você entrou com uma senha provisória. Digite-a como senha atual e escolha uma senha só sua para continuar.">
       <FormTrocarSenha />
       <button type="button" onClick={() => sair.mutate()} className="mt-3 w-full text-center text-xs text-text-sec hover:text-text">
         Sair

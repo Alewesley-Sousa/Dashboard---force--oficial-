@@ -47,5 +47,5 @@ Chaves ajustáveis (limites e padrões em `domain/configuracoes.ts`): `sulco_cri
 
 - Perfis: admin > editor > leitor. Leitor só consulta; editor altera dados; admin gerencia usuários, auditoria, backup e configurações.
 - Nunca fica sem administrador ativo: não é possível rebaixar ou desativar o último, nem a própria conta.
-- Senha mínima de 8 caracteres. Senha criada ou redefinida por admin é provisória e deve ser trocada no primeiro acesso.
+- Senha: mínimo 8 caracteres, com maiúscula, minúscula, número e símbolo; a nova precisa ser diferente da atual. O admin não escolhe senha: o sistema gera uma provisória (mostrada uma vez) ao criar o usuário ou quando ele esquece, e a pessoa é obrigada a trocá-la no primeiro acesso.
 - 5 falhas de login por usuário+IP (ou 30 por IP) em 15 minutos bloqueiam novas tentativas.

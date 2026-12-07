@@ -18,10 +18,10 @@ const { db, sqlite } = await import('@force/db/client');
 const schema = await import('@force/db/schema');
 const { migrate } = await import('drizzle-orm/better-sqlite3/migrator');
 const { default: app } = await import('../../app.js');
-const { criarUsuario, atualizarUsuario } = await import('../usuarios/usuarios.service.js');
+const { criarUsuario, atualizarUsuario, redefinirSenha } = await import('../usuarios/usuarios.service.js');
 const { limparBloqueios } = await import('./auth.service.js');
 const { exigenciaDaRota, perfilPermite } = await import('./politica.js');
-const { hashSenha, verificarSenha, erroDeSenha } = await import('./senha.js');
+const { hashSenha, verificarSenha, erroDeSenha, gerarSenhaProvisoria } = await import('./senha.js');
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../../..');
 migrate(db, { migrationsFolder: path.join(RAIZ, 'packages/db/migrations') });
@@ -31,7 +31,7 @@ after(() => {
   rmSync(pasta, { recursive: true, force: true });
 });
 
-const SENHA = 'senha-segura-1';
+const SENHA = 'Senha-segura-1';
 
 beforeEach(() => {
   limparBloqueios();
@@ -74,9 +74,24 @@ describe('senha', () => {
     assert.equal(await verificarSenha('x', 'lixo'), false);
   });
 
-  it('exige tamanho mínimo', () => {
-    assert.ok(erroDeSenha('curta'));
-    assert.equal(erroDeSenha('oito-chars'), null);
+  it('exige tamanho, maiúscula, minúscula, número e símbolo', () => {
+    assert.ok(erroDeSenha('Ab1-x'));
+    assert.match(erroDeSenha('senha-segura-1') ?? '', /maiúscula/);
+    assert.match(erroDeSenha('SENHA-SEGURA-1') ?? '', /minúscula/);
+    assert.match(erroDeSenha('Senha-segura-x') ?? '', /número/);
+    assert.match(erroDeSenha('Senhasegura12') ?? '', /símbolo/);
+    assert.equal(erroDeSenha('Senha-segura-1'), null);
+  });
+
+  it('gera senhas provisórias que cumprem a regra e não se repetem', () => {
+    const vistas = new Set<string>();
+    for (let i = 0; i < 50; i++) {
+      const s = gerarSenhaProvisoria();
+      assert.equal(s.length, 12);
+      assert.equal(erroDeSenha(s), null);
+      vistas.add(s);
+    }
+    assert.equal(vistas.size, 50);
   });
 });
 
@@ -169,10 +184,26 @@ describe('login e sessão', () => {
     const fraca = await app.request('/auth/senha', comCookie(cookie, json({ senha_atual: SENHA, senha_nova: 'curta' })));
     assert.equal(fraca.status, 400);
 
-    const ok = await app.request('/auth/senha', comCookie(cookie, json({ senha_atual: SENHA, senha_nova: 'nova-senha-123' })));
+    const igual = await app.request('/auth/senha', comCookie(cookie, json({ senha_atual: SENHA, senha_nova: SENHA })));
+    assert.equal(igual.status, 400);
+
+    const ok = await app.request('/auth/senha', comCookie(cookie, json({ senha_atual: SENHA, senha_nova: 'Nova-senha-123' })));
     assert.equal(ok.status, 200);
     assert.equal((await app.request('/ativos', comCookie(cookie))).status, 200);
-    assert.equal((await app.request('/auth/login', json({ login: 'ana', senha: 'nova-senha-123' }))).status, 200);
+    assert.equal((await app.request('/auth/login', json({ login: 'ana', senha: 'Nova-senha-123' }))).status, 200);
+  });
+
+  it('cria com senha gerada e redefine gerando outra (esqueci a senha)', async () => {
+    const criado = await criarUsuario({ login: 'gera', nome: 'Gera', perfil: 'leitor' });
+    assert.ok('senha_provisoria' in criado);
+    const provisoria = (criado as { senha_provisoria: string }).senha_provisoria;
+    assert.equal(criado.trocar_senha, true);
+    assert.equal((await app.request('/auth/login', json({ login: 'gera', senha: provisoria }))).status, 200);
+
+    const nova = await redefinirSenha(criado.id);
+    assert.notEqual(nova, provisoria);
+    assert.equal((await app.request('/auth/login', json({ login: 'gera', senha: provisoria }))).status, 401);
+    assert.equal((await app.request('/auth/login', json({ login: 'gera', senha: nova }))).status, 200);
   });
 });
 

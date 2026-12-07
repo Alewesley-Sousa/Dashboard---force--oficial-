@@ -46,6 +46,9 @@ r.post('/senha', async (c) => {
   const corpo = await lerCorpo(c, SenhaSchema);
   const erro = erroDeSenha(corpo.senha_nova);
   if (erro) return c.json({ error: { code: 'SENHA_FRACA', message: erro } }, 400);
+  if (corpo.senha_nova === corpo.senha_atual) {
+    return c.json({ error: { code: 'SENHA_FRACA', message: 'A nova senha precisa ser diferente da atual' } }, 400);
+  }
   await alterarPropriaSenha(c.get('usuario'), corpo.senha_atual, corpo.senha_nova, getCookie(c, COOKIE_SESSAO), ipDoCliente(c));
   return c.json({ ok: true });
 });

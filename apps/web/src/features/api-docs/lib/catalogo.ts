@@ -229,8 +229,8 @@ export const ENDPOINTS: Endpoint[] = [
   { modulo: 'Acesso', metodo: 'GET', rota: '/auth/eu', resumo: 'Usuário logado' },
   { modulo: 'Acesso', metodo: 'POST', rota: '/auth/senha', resumo: 'Alterar a própria senha', corpoExemplo: { senha_atual: '', senha_nova: '' } },
   { modulo: 'Acesso', metodo: 'GET', rota: '/usuarios', resumo: 'Listar usuários', desc: 'Só administrador.' },
-  { modulo: 'Acesso', metodo: 'POST', rota: '/usuarios', resumo: 'Criar usuário', desc: 'Só administrador. A senha é provisória: a pessoa troca no primeiro acesso.', corpoExemplo: { login: 'maria', nome: 'Maria', perfil: 'editor', senha: '' } },
+  { modulo: 'Acesso', metodo: 'POST', rota: '/usuarios', resumo: 'Criar usuário', desc: 'Só administrador. O servidor gera a senha provisória e a devolve uma única vez em `senha_provisoria`; a pessoa troca no primeiro acesso.', corpoExemplo: { login: 'maria', nome: 'Maria', perfil: 'editor' } },
   { modulo: 'Acesso', metodo: 'PATCH', rota: '/usuarios/:id', resumo: 'Editar nome, perfil ou situação', corpoExemplo: { nome: 'Maria', perfil: 'editor', ativo: true } },
-  { modulo: 'Acesso', metodo: 'POST', rota: '/usuarios/:id/senha', resumo: 'Redefinir senha', corpoExemplo: { senha: '' } },
+  { modulo: 'Acesso', metodo: 'POST', rota: '/usuarios/:id/senha', resumo: 'Gerar nova senha provisória', desc: 'Para quem esqueceu a senha. Devolve `senha_provisoria` uma única vez e encerra as sessões do usuário.' },
   { modulo: 'Acesso', metodo: 'GET', rota: '/auditoria', resumo: 'Trilha de auditoria', desc: 'Só administrador. Filtros: usuario, evento, busca, de, ate, pagina, porPagina.' },
 ];

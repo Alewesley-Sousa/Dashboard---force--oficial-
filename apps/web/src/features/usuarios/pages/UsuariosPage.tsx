@@ -88,7 +88,7 @@ export function UsuariosPage() {
         </>
       )}
 
-      <AnimatedModal aberto={aberto} onFechar={() => setAberto(false)} maxWidth="max-w-md">
+      <AnimatedModal aberto={aberto} onFechar={() => setAberto(false)} fecharNoBackdrop={false} maxWidth="max-w-md">
         <div className="p-5">
           <FormUsuario key={editando?.id ?? 'novo'} usuario={editando} onConcluir={() => setAberto(false)} />
         </div>

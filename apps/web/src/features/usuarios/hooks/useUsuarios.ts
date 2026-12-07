@@ -25,8 +25,8 @@ export function useUsuarios() {
 export function useCriarUsuario() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (v: { login: string; nome: string; perfil: Perfil; senha: string }) =>
-      apiFetch<Usuario>('/usuarios', { method: 'POST', body: v }),
+    mutationFn: (v: { login: string; nome: string; perfil: Perfil }) =>
+      apiFetch<Usuario & { senha_provisoria: string }>('/usuarios', { method: 'POST', body: v }),
     onSuccess: () => qc.invalidateQueries({ queryKey: CHAVE }),
   });
 }
@@ -43,8 +43,8 @@ export function useAtualizarUsuario() {
 export function useRedefinirSenha() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: ({ id, senha }: { id: number; senha: string }) =>
-      apiFetch<{ ok: boolean }>(`/usuarios/${id}/senha`, { method: 'POST', body: { senha } }),
+    mutationFn: (id: number) =>
+      apiFetch<{ senha_provisoria: string }>(`/usuarios/${id}/senha`, { method: 'POST' }),
     onSuccess: () => qc.invalidateQueries({ queryKey: CHAVE }),
   });
 }

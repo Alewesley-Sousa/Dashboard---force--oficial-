@@ -2,6 +2,8 @@ import { useState, type FormEvent } from 'react';
 import { toast } from 'sonner';
 import { CLASSE_BOTAO, CLASSE_CAMPO } from './CartaoAcesso';
 import { useTrocarSenha } from '../hooks/useAuth';
+import { senhaValida } from '../lib/senha';
+import { RequisitosSenha } from './RequisitosSenha';
 
 /** Formulário de troca da própria senha (usado na tela obrigatória e no modal do menu). */
 export function FormTrocarSenha({ onConcluir }: { onConcluir?: () => void }) {
@@ -28,20 +30,21 @@ export function FormTrocarSenha({ onConcluir }: { onConcluir?: () => void }) {
   return (
     <form onSubmit={enviar} className="flex flex-col gap-3">
       <label className="flex flex-col gap-1 text-xs text-text-sec">
-        Senha atual
+        Senha atual (ou a provisória que você recebeu)
         <input className={CLASSE_CAMPO} type="password" value={atual} onChange={(e) => setAtual(e.target.value)} autoComplete="current-password" required />
       </label>
       <label className="flex flex-col gap-1 text-xs text-text-sec">
-        Nova senha (mínimo 8 caracteres)
+        Nova senha
         <input className={CLASSE_CAMPO} type="password" value={nova} onChange={(e) => setNova(e.target.value)} autoComplete="new-password" required />
       </label>
+      <RequisitosSenha senha={nova} />
       <label className="flex flex-col gap-1 text-xs text-text-sec">
         Repita a nova senha
         <input className={CLASSE_CAMPO} type="password" value={repetir} onChange={(e) => setRepetir(e.target.value)} autoComplete="new-password" required />
       </label>
       {diferente && <p className="text-xs text-red-500">As senhas não são iguais.</p>}
       {trocar.isError && <p role="alert" className="text-xs text-red-500">{trocar.error.message}</p>}
-      <button type="submit" className={CLASSE_BOTAO} disabled={trocar.isPending || !atual || !nova || nova !== repetir}>
+      <button type="submit" className={CLASSE_BOTAO} disabled={trocar.isPending || !atual || !senhaValida(nova) || nova !== repetir}>
         {trocar.isPending ? 'Salvando…' : 'Alterar senha'}
       </button>
     </form>

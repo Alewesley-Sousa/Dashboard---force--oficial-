@@ -4,7 +4,7 @@ import { PERFIS, usuarios, type Perfil } from '@force/db/schema';
 import { agoraSql } from '../../shared/agora-sql.js';
 import { badRequest, conflito, notFound } from '../../shared/errors.js';
 import { encerrarSessoesDoUsuario, normalizarLogin } from '../auth/auth.service.js';
-import { erroDeSenha, hashSenha } from '../auth/senha.js';
+import { erroDeSenha, gerarSenhaProvisoria, hashSenha } from '../auth/senha.js';
 
 export const LOGIN_RE = /^[a-z0-9._-]{3,32}$/;
 
@@ -32,25 +32,29 @@ function exigirSenhaValida(senha: string) {
   if (erro) throw badRequest(erro);
 }
 
-export async function criarUsuario(dados: { login: string; nome: string; perfil: Perfil; senha: string; trocarSenha?: boolean }) {
+export async function criarUsuario(dados: { login: string; nome: string; perfil: Perfil; senha?: string; trocarSenha?: boolean }) {
   const login = normalizarLogin(dados.login);
   if (!LOGIN_RE.test(login)) throw badRequest('Login: use de 3 a 32 letras minúsculas, números, ponto, hífen ou sublinhado');
   if (!dados.nome.trim()) throw badRequest('Informe o nome');
-  exigirSenhaValida(dados.senha);
+  const gerada = dados.senha === undefined;
+  const senha = dados.senha ?? gerarSenhaProvisoria();
+  exigirSenhaValida(senha);
   if (db.select({ id: usuarios.id }).from(usuarios).where(eq(usuarios.login, login)).get()) {
     throw conflito(`Já existe um usuário com o login "${login}"`);
   }
-  return db
+  const criado = db
     .insert(usuarios)
     .values({
       login,
       nome: dados.nome.trim(),
       perfil: dados.perfil,
-      senha_hash: await hashSenha(dados.senha),
+      senha_hash: await hashSenha(senha),
       trocar_senha: dados.trocarSenha ?? true,
     })
     .returning(colunasPublicas)
     .get();
+  // A senha gerada só existe aqui: é mostrada uma vez ao administrador e nunca fica guardada em claro.
+  return gerada ? { ...criado, senha_provisoria: senha } : criado;
 }
 
 function outrosAdminsAtivos(idIgnorado: number): number {
@@ -94,8 +98,9 @@ export function atualizarUsuario(
   return novo;
 }
 
-/** O administrador define uma senha provisória; o usuário troca no próximo acesso. */
-export async function redefinirSenha(id: number, senha: string) {
+/** Gera uma nova senha provisória (esqueceu a senha); o usuário troca no próximo acesso. Devolve a senha para o admin repassar. */
+export async function redefinirSenha(id: number, senhaEscolhida?: string): Promise<string> {
+  const senha = senhaEscolhida ?? gerarSenhaProvisoria();
   exigirSenhaValida(senha);
   const atual = db.select({ id: usuarios.id }).from(usuarios).where(eq(usuarios.id, id)).get();
   if (!atual) throw notFound('Usuário não encontrado');
@@ -104,4 +109,5 @@ export async function redefinirSenha(id: number, senha: string) {
     .where(eq(usuarios.id, id))
     .run();
   encerrarSessoesDoUsuario(id);
+  return senha;
 }
