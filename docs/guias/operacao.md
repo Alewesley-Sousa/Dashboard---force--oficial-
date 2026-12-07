@@ -47,5 +47,5 @@ Pela tela **Usuários** (só admin): criar, mudar perfil, desativar, gerar nova 
 | "Muitas tentativas de login" (429) | Bloqueio temporário de 15 min | Aguardar, ou reiniciar a API |
 | "Senha provisória venceu" | Passou o prazo da senha provisória | Admin gera outra em Usuários |
 | Erro de CORS ou escrita recusada (403) | Origem do frontend não autorizada | Ajustar `CORS_ORIGINS` |
-| Web não alcança a API em produção | `VITE_API_URL` ausente no build | Definir e refazer o build |
+| Web não alcança a API em produção | Build feito com `VITE_API_URL` errada | Refazer `pnpm build` (padrão `/api`) |
 | `Cannot find module '@force/x'` | Dependência interna não declarada | `"@force/x": "workspace:*"` no `package.json` + `pnpm install` |

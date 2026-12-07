@@ -8,17 +8,21 @@ Checklist para sair do computador de desenvolvimento. Por que cada item existe: 
 2. `pnpm usuario:criar` (primeiro administrador).
 3. Entre pela tela de login e crie os demais usuários em **Usuários**: o sistema gera a senha provisória (mostrada uma vez); a pessoa troca no primeiro acesso.
 
-## 2. Rede
+## 2. Subir (um único processo)
 
-- **Mesma origem:** sirva o `apps/web/dist` e a API pelo mesmo endereço (proxy reverso). O cookie de sessão e a checagem anti-CSRF funcionam sem ajustes. Se a web ficar em outro endereço, liste-o em `CORS_ORIGINS` e defina `VITE_API_URL` no build.
-- **HTTPS:** termine o TLS no proxy (HSTS também fica lá). Sem HTTPS, a senha trafega em texto puro.
-- **`HOST=127.0.0.1`** com o proxy na mesma máquina, para a API não ficar exposta direto. Proxy próprio: `CONFIAR_PROXY=true`.
-- Libere no firewall só as portas do proxy.
+```bash
+pnpm install --frozen-lockfile
+pnpm build   # gera apps/web/dist e confere os tipos da API
+pnpm start   # API + web: http://servidor:3001  (API em /api)
+```
 
-## 3. Operação
+Com `apps/web/dist` presente, `pnpm start` entrega a web em `/` e a API em `/api`, na mesma origem (cookie e anti-CSRF funcionam sem ajustes). Sem o build, sobe só a API. Os pacotes do workspace exportam `.ts`, por isso a API roda via `tsx` (não use `node dist/server.js`). `WEB_DIST` aponta para outra pasta de build.
 
-- Build da web: `pnpm --filter @force/web build` (gera `apps/web/dist`). Suba a API com `pnpm start` (executa o TypeScript via `tsx`; os pacotes do workspace exportam `.ts`, então `node dist/server.js` não funciona).
-- A API não serve a web: o proxy entrega `apps/web/dist` e encaminha a API. Se a API ficar atrás de um prefixo (ex.: `/api`), use `VITE_API_URL=/api` no build e remova o prefixo no proxy.
+## 3. Rede e operação
+
+- **HTTPS:** termine o TLS num proxy na frente (receita abaixo; HSTS também fica lá). Sem HTTPS, a senha trafega em texto puro.
+- **Com proxy:** `HOST=127.0.0.1` e `CONFIAR_PROXY=true`; libere no firewall só as portas do proxy.
+- **Web em outro endereço:** liste-o em `CORS_ORIGINS` e gere o build com `VITE_API_URL=http://servidor:3001`.
 - Rode a API como serviço (reinício automático) e mantenha **uma única instância**.
 - Atualização: [operacao.md](operacao.md#atualizar-uma-instalação).
 - Copie backups e a exportação da auditoria (CSV) periodicamente para **fora da máquina**.
@@ -35,7 +39,7 @@ Checklist para sair do computador de desenvolvimento. Por que cada item existe: 
 
 ## Receita: VM Linux (systemd + Caddy)
 
-Ajuste caminhos e usuário. Build da web com `VITE_API_URL=/api pnpm --filter @force/web build`. No `apps/api/.env`: `HOST=127.0.0.1`, `CONFIAR_PROXY=true`.
+Ajuste caminhos e usuário. Rode `pnpm build` antes. No `apps/api/.env`: `HOST=127.0.0.1`, `CONFIAR_PROXY=true`.
 
 `/etc/systemd/system/force-api.service`:
 
@@ -60,14 +64,7 @@ WantedBy=multi-user.target
 ```
 force.local {
     tls internal
-    handle_path /api/* {
-        reverse_proxy 127.0.0.1:3001
-    }
-    handle {
-        root * /opt/force/apps/web/dist
-        try_files {path} /index.html
-        file_server
-    }
+    reverse_proxy 127.0.0.1:3001
 }
 ```
 

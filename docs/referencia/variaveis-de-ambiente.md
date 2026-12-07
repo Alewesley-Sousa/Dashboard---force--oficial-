@@ -42,7 +42,8 @@ Passo a passo: [guias/google-sheets.md](../guias/google-sheets.md).
 
 | Variável | Onde | Uso |
 |---|---|---|
-| `VITE_API_URL` | `apps/web/.env.development` | URL da API. Em dev vale `http://localhost:3001`. **Obrigatória no build de produção**, a menos que a web e a API compartilhem o endereço (vazia = mesma origem) |
+| `VITE_API_URL` | `apps/web/.env.development` / `.env.production` | URL da API usada no build. Dev: `http://localhost:3001`. Produção: `/api` (servidor único); defina outra só se a API ficar em outro endereço |
+| `WEB_DIST` | `apps/api/.env` | Pasta do build da web que a API serve (padrão `apps/web/dist`) |
 
 ## O que vira configuração na tela
 
