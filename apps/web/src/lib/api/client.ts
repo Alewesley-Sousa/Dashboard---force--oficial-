@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { queryClient } from '@/lib/query-client';
 
 const BASE_URL = (import.meta.env.VITE_API_URL as string | undefined) ?? '';
 
@@ -48,9 +49,13 @@ export async function apiFetch<T>(path: string, opts: Opcoes = {}): Promise<T> {
     }
   }
 
-  const res = await fetch(url, { method, headers, body: payload });
+  const res = await fetch(url, { method, headers, body: payload, credentials: 'include' });
 
   if (!res.ok) {
+    // Sessão expirada: derruba o estado de login e o app volta para a tela de entrada.
+    if (res.status === 401 && !path.startsWith('/auth/')) {
+      queryClient.setQueryData(['auth', 'eu'], null);
+    }
     let erroBody: any = null;
     try {
       erroBody = await res.json();

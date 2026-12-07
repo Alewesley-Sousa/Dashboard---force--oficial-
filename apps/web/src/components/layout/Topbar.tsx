@@ -3,6 +3,8 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import {
   Search,
   Moon,
+  ScrollText,
+  Users,
   Sun,
   HelpCircle,
   Home,
@@ -21,6 +23,8 @@ import {
 import { useThemeStore } from '@/stores/theme-store';
 import { useMenuStore } from '@/stores/menu-store';
 import { NotificationPanel } from './NotificationPanel';
+import { MenuUsuario } from './MenuUsuario';
+import { useEhAdmin } from '@/features/auth/hooks/useAuth';
 import { cn } from '@/lib/utils';
 
 /* ============================================================
@@ -44,6 +48,14 @@ type Comando = {
 
 function useComandos(): Comando[] {
   const { alternar: alternarTema } = useThemeStore();
+  const ehAdmin = useEhAdmin();
+
+  const admin: Comando[] = ehAdmin
+    ? [
+        { id: 'ir-usuarios', categoria: 'Configurações', titulo: 'Ir para Usuários', descricao: 'Contas e perfis de acesso', icone: Users, rota: '/usuarios' },
+        { id: 'ir-auditoria', categoria: 'Configurações', titulo: 'Ir para Auditoria', descricao: 'Quem fez o quê, quando e de onde', icone: ScrollText, rota: '/auditoria' },
+      ]
+    : [];
 
   return [
     {
@@ -140,6 +152,7 @@ function useComandos(): Comando[] {
       executar: alternarTema,
       atalho: ['T'],
     },
+    ...admin,
   ];
 }
 
@@ -445,6 +458,9 @@ export function Topbar() {
         >
           <HelpCircle size={15} />
         </button>
+
+        {/* Usuário */}
+        <MenuUsuario />
       </div>
     </header>
   );

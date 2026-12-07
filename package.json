@@ -14,6 +14,7 @@
     "db:migrate": "pnpm --filter @force/db migrate",
     "db:seed": "pnpm --filter @force/db seed",
     "db:reset": "pnpm --filter @force/db reset",
+    "usuario:criar": "pnpm --filter @force/api usuario:criar",
     "db:studio": "pnpm --filter @force/db studio"
   },
   "devDependencies": {

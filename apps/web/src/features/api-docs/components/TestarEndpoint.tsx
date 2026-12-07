@@ -38,7 +38,7 @@ export function TestarEndpoint({ ep, base }: { ep: Endpoint; base: string }) {
     setRes(null);
     const inicio = performance.now();
     try {
-      const r = await fetch(montarUrl());
+      const r = await fetch(montarUrl(), { credentials: 'include' });
       const bruto = await r.text();
       let texto = bruto;
       try {

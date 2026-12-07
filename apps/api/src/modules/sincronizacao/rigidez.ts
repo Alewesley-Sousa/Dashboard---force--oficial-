@@ -16,6 +16,7 @@ import {
   type CamposRigidos,
 } from '@force/shared';
 import { notFound } from '../../shared/errors.js';
+import { agoraSql } from '../../shared/agora-sql.js';
 
 export type EntidadeRigida = keyof CamposRigidos;
 export type OrigemSync = 'google' | 'manual';
@@ -42,7 +43,7 @@ export function salvarCamposRigidos(entrada: unknown): CamposRigidos {
     .values({ chave: CHAVE_CONFIG, valor })
     .onConflictDoUpdate({
       target: configuracoes.chave,
-      set: { valor, atualizado_em: sql`(datetime('now'))` },
+      set: { valor, atualizado_em: agoraSql() },
     })
     .run();
   return obterCamposRigidos();
@@ -98,7 +99,7 @@ export function aplicarRigidez<T extends Record<string, unknown>>(
           valor_novo: valorNovo,
           origem,
           estado: 'pendente',
-          atualizado_em: sql`(datetime('now'))`,
+          atualizado_em: agoraSql(),
         })
         .where(chave)
         .run();
@@ -180,7 +181,7 @@ export function aceitarMudanca(id: number): void {
       if (registro) {
         const valor = ler(m.valor_novo);
         const set: Record<string, unknown> = { [m.campo]: valor };
-        if (m.entidade !== 'pneu') set.atualizado_em = sql`(datetime('now'))`;
+        if (m.entidade !== 'pneu') set.atualizado_em = agoraSql();
         db.update(tabela).set(set).where(eq(tabela.id, registro.id)).run();
         if (m.entidade === 'ativo' && m.campo === 'contrato' && typeof valor === 'string' && valor !== '-') {
           db.insert(contratos).values({ sigla: valor, nome: valor }).onConflictDoNothing({ target: contratos.sigla }).run();
@@ -195,7 +196,7 @@ export function aceitarMudanca(id: number): void {
 export function rejeitarMudanca(id: number): void {
   buscarPendente(id);
   db.update(mudancasPendentes)
-    .set({ estado: 'rejeitada', atualizado_em: sql`(datetime('now'))` })
+    .set({ estado: 'rejeitada', atualizado_em: agoraSql() })
     .where(eq(mudancasPendentes.id, id))
     .run();
 }

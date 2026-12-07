@@ -224,4 +224,13 @@ export const ENDPOINTS: Endpoint[] = [
   { modulo: 'Sincronização', metodo: 'POST', rota: '/sincronizacao/mudancas/rejeitar-todas', resumo: 'Rejeitar todas as mudanças pendentes' },
   { modulo: 'Sincronização', metodo: 'GET', rota: '/sincronizacao/campos-rigidos', resumo: 'Campos rígidos configurados e opções' },
   { modulo: 'Sincronização', metodo: 'PUT', rota: '/sincronizacao/campos-rigidos', resumo: 'Salvar campos rígidos', corpoExemplo: { ativo: ['placa', 'chassi', 'contrato'], sub_ativo: ['numero_serie'], pneu: [] } },
+  { modulo: 'Acesso', metodo: 'POST', rota: '/auth/login', resumo: 'Entrar', desc: 'Cria a sessão (cookie HttpOnly). Limita tentativas erradas.', corpoExemplo: { login: 'admin', senha: '' } },
+  { modulo: 'Acesso', metodo: 'POST', rota: '/auth/logout', resumo: 'Sair' },
+  { modulo: 'Acesso', metodo: 'GET', rota: '/auth/eu', resumo: 'Usuário logado' },
+  { modulo: 'Acesso', metodo: 'POST', rota: '/auth/senha', resumo: 'Alterar a própria senha', corpoExemplo: { senha_atual: '', senha_nova: '' } },
+  { modulo: 'Acesso', metodo: 'GET', rota: '/usuarios', resumo: 'Listar usuários', desc: 'Só administrador.' },
+  { modulo: 'Acesso', metodo: 'POST', rota: '/usuarios', resumo: 'Criar usuário', desc: 'Só administrador. A senha é provisória: a pessoa troca no primeiro acesso.', corpoExemplo: { login: 'maria', nome: 'Maria', perfil: 'editor', senha: '' } },
+  { modulo: 'Acesso', metodo: 'PATCH', rota: '/usuarios/:id', resumo: 'Editar nome, perfil ou situação', corpoExemplo: { nome: 'Maria', perfil: 'editor', ativo: true } },
+  { modulo: 'Acesso', metodo: 'POST', rota: '/usuarios/:id/senha', resumo: 'Redefinir senha', corpoExemplo: { senha: '' } },
+  { modulo: 'Acesso', metodo: 'GET', rota: '/auditoria', resumo: 'Trilha de auditoria', desc: 'Só administrador. Filtros: usuario, evento, busca, de, ate, pagina, porPagina.' },
 ];

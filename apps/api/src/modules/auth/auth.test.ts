@@ -1,0 +1,253 @@
+/**
+ * Login, perfis, proteção contra CSRF e trava de tentativas, de ponta a ponta
+ * (app real, SQLite temporário com as migrações aplicadas).
+ */
+import assert from 'node:assert/strict';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { after, beforeEach, describe, it } from 'node:test';
+
+const pasta = mkdtempSync(path.join(tmpdir(), 'force-auth-'));
+process.env.DATABASE_PATH = path.join(pasta, 'teste.sqlite');
+delete process.env.CORS_ORIGINS;
+delete process.env.CONFIAR_PROXY;
+
+const { db, sqlite } = await import('@force/db/client');
+const schema = await import('@force/db/schema');
+const { migrate } = await import('drizzle-orm/better-sqlite3/migrator');
+const { default: app } = await import('../../app.js');
+const { criarUsuario, atualizarUsuario } = await import('../usuarios/usuarios.service.js');
+const { limparBloqueios } = await import('./auth.service.js');
+const { exigenciaDaRota, perfilPermite } = await import('./politica.js');
+const { hashSenha, verificarSenha, erroDeSenha } = await import('./senha.js');
+
+const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../../..');
+migrate(db, { migrationsFolder: path.join(RAIZ, 'packages/db/migrations') });
+
+after(() => {
+  sqlite.close();
+  rmSync(pasta, { recursive: true, force: true });
+});
+
+const SENHA = 'senha-segura-1';
+
+beforeEach(() => {
+  limparBloqueios();
+  db.delete(schema.auditoria).run();
+  db.delete(schema.sessoes).run();
+  db.delete(schema.usuarios).run();
+});
+
+async function novoUsuario(login: string, perfil: 'admin' | 'editor' | 'leitor', trocarSenha = false) {
+  return criarUsuario({ login, nome: `Usuário ${login}`, perfil, senha: SENHA, trocarSenha });
+}
+
+const json = (corpo: unknown, extra: Record<string, string> = {}) => ({
+  method: 'POST',
+  headers: { 'content-type': 'application/json', ...extra },
+  body: JSON.stringify(corpo),
+});
+
+async function entrar(login: string, senha = SENHA): Promise<string> {
+  const r = await app.request('/auth/login', json({ login, senha }));
+  assert.equal(r.status, 200);
+  const cookie = r.headers.get('set-cookie') ?? '';
+  const par = cookie.split(';')[0];
+  assert.ok(par?.startsWith('force_sessao='), 'cookie de sessão esperado');
+  return par;
+}
+
+const comCookie = (cookie: string, init: RequestInit = {}): RequestInit => ({
+  ...init,
+  headers: { ...(init.headers as Record<string, string>), cookie },
+});
+
+describe('senha', () => {
+  it('guarda hash (não a senha) e confere corretamente', async () => {
+    const h = await hashSenha('abc12345');
+    assert.ok(h.startsWith('scrypt$'));
+    assert.ok(!h.includes('abc12345'));
+    assert.equal(await verificarSenha('abc12345', h), true);
+    assert.equal(await verificarSenha('outra-senha', h), false);
+    assert.equal(await verificarSenha('x', 'lixo'), false);
+  });
+
+  it('exige tamanho mínimo', () => {
+    assert.ok(erroDeSenha('curta'));
+    assert.equal(erroDeSenha('oito-chars'), null);
+  });
+});
+
+describe('política de acesso', () => {
+  it('classifica as rotas', () => {
+    assert.equal(exigenciaDaRota('GET', '/health'), 'publica');
+    assert.equal(exigenciaDaRota('POST', '/auth/login'), 'publica');
+    assert.equal(exigenciaDaRota('GET', '/auth/eu'), 'qualquer');
+    assert.equal(exigenciaDaRota('GET', '/ativos'), 'qualquer');
+    assert.equal(exigenciaDaRota('POST', '/ativos'), 'editor');
+    assert.equal(exigenciaDaRota('POST', '/alertas/testar'), 'qualquer');
+    assert.equal(exigenciaDaRota('GET', '/configuracoes'), 'qualquer');
+    assert.equal(exigenciaDaRota('PUT', '/configuracoes'), 'admin');
+    assert.equal(exigenciaDaRota('GET', '/backup'), 'admin');
+    assert.equal(exigenciaDaRota('GET', '/backup/x/download'), 'admin');
+    assert.equal(exigenciaDaRota('GET', '/usuarios'), 'admin');
+    assert.equal(exigenciaDaRota('GET', '/auditoria'), 'admin');
+  });
+
+  it('hierarquia de perfis', () => {
+    assert.equal(perfilPermite('leitor', 'qualquer'), true);
+    assert.equal(perfilPermite('leitor', 'editor'), false);
+    assert.equal(perfilPermite('editor', 'editor'), true);
+    assert.equal(perfilPermite('editor', 'admin'), false);
+    assert.equal(perfilPermite('admin', 'admin'), true);
+  });
+});
+
+describe('login e sessão', () => {
+  it('sem login nada passa, exceto /health', async () => {
+    assert.equal((await app.request('/ativos')).status, 401);
+    assert.equal((await app.request('/backup')).status, 401);
+    const saude = await app.request('/health');
+    assert.equal(saude.status, 200);
+  });
+
+  it('entra, consulta /auth/eu e sai (a sessão deixa de valer)', async () => {
+    await novoUsuario('ana', 'editor');
+    const cookie = await entrar('ana');
+
+    const eu = await app.request('/auth/eu', comCookie(cookie));
+    assert.equal(eu.status, 200);
+    assert.equal(((await eu.json()) as { usuario: { login: string } }).usuario.login, 'ana');
+
+    assert.equal((await app.request('/auth/logout', comCookie(cookie, { method: 'POST' }))).status, 200);
+    assert.equal((await app.request('/auth/eu', comCookie(cookie))).status, 401);
+  });
+
+  it('cookie é HttpOnly e SameSite=Lax; a resposta não traz hash de senha', async () => {
+    await novoUsuario('ana', 'editor');
+    const r = await app.request('/auth/login', json({ login: 'ANA ', senha: SENHA }));
+    const c = r.headers.get('set-cookie') ?? '';
+    assert.match(c, /HttpOnly/i);
+    assert.match(c, /SameSite=Lax/i);
+    assert.ok(!JSON.stringify(await r.json()).includes('scrypt'));
+  });
+
+  it('senha errada e usuário inexistente dão a mesma resposta', async () => {
+    await novoUsuario('ana', 'editor');
+    const a = await app.request('/auth/login', json({ login: 'ana', senha: 'errada-errada' }));
+    const b = await app.request('/auth/login', json({ login: 'ninguem', senha: 'errada-errada' }));
+    assert.equal(a.status, 401);
+    assert.equal(b.status, 401);
+    assert.deepEqual(await a.json(), await b.json());
+  });
+
+  it('bloqueia depois de 5 tentativas erradas', async () => {
+    await novoUsuario('ana', 'editor');
+    for (let i = 0; i < 5; i++) {
+      assert.equal((await app.request('/auth/login', json({ login: 'ana', senha: 'errada-errada' }))).status, 401);
+    }
+    const bloqueada = await app.request('/auth/login', json({ login: 'ana', senha: SENHA }));
+    assert.equal(bloqueada.status, 429);
+  });
+
+  it('usuário desativado não entra', async () => {
+    const admin = await novoUsuario('chefe', 'admin');
+    const u = await novoUsuario('ana', 'editor');
+    atualizarUsuario(u.id, admin.id, { ativo: false });
+    assert.equal((await app.request('/auth/login', json({ login: 'ana', senha: SENHA }))).status, 401);
+  });
+
+  it('senha provisória: só libera o sistema depois de trocar', async () => {
+    await novoUsuario('ana', 'editor', true);
+    const cookie = await entrar('ana');
+    const bloqueado = await app.request('/ativos', comCookie(cookie));
+    assert.equal(bloqueado.status, 403);
+    assert.equal(((await bloqueado.json()) as { error: { code: string } }).error.code, 'TROCAR_SENHA');
+
+    const fraca = await app.request('/auth/senha', comCookie(cookie, json({ senha_atual: SENHA, senha_nova: 'curta' })));
+    assert.equal(fraca.status, 400);
+
+    const ok = await app.request('/auth/senha', comCookie(cookie, json({ senha_atual: SENHA, senha_nova: 'nova-senha-123' })));
+    assert.equal(ok.status, 200);
+    assert.equal((await app.request('/ativos', comCookie(cookie))).status, 200);
+    assert.equal((await app.request('/auth/login', json({ login: 'ana', senha: 'nova-senha-123' }))).status, 200);
+  });
+});
+
+describe('perfis nas rotas', () => {
+  it('leitor lê, mas não altera', async () => {
+    await novoUsuario('leo', 'leitor');
+    const cookie = await entrar('leo');
+    assert.equal((await app.request('/ativos', comCookie(cookie))).status, 200);
+    assert.equal((await app.request('/ativos', comCookie(cookie, json({ codigo: 'X1' })))).status, 403);
+  });
+
+  it('editor altera dados, mas não administra', async () => {
+    await novoUsuario('edu', 'editor');
+    const cookie = await entrar('edu');
+    const criar = await app.request('/ativos', comCookie(cookie, json({})));
+    assert.notEqual(criar.status, 401);
+    assert.notEqual(criar.status, 403);
+    assert.equal((await app.request('/usuarios', comCookie(cookie))).status, 403);
+    assert.equal((await app.request('/auditoria', comCookie(cookie))).status, 403);
+    assert.equal((await app.request('/backup', comCookie(cookie))).status, 403);
+  });
+
+  it('administrador acessa usuários e auditoria', async () => {
+    await novoUsuario('chefe', 'admin');
+    const cookie = await entrar('chefe');
+    assert.equal((await app.request('/usuarios', comCookie(cookie))).status, 200);
+    assert.equal((await app.request('/auditoria', comCookie(cookie))).status, 200);
+  });
+});
+
+describe('proteção contra CSRF', () => {
+  it('escrita vinda de outra origem é recusada, mesmo com sessão válida', async () => {
+    await novoUsuario('edu', 'editor');
+    const cookie = await entrar('edu');
+    const r = await app.request('/ativos', comCookie(cookie, json({}, { origin: 'https://site-malicioso.example' })));
+    assert.equal(r.status, 403);
+    assert.equal(((await r.json()) as { error: { code: string } }).error.code, 'ORIGEM_NEGADA');
+  });
+
+  it('origem conhecida passa', async () => {
+    await novoUsuario('edu', 'editor');
+    const cookie = await entrar('edu');
+    const r = await app.request('/ativos', comCookie(cookie, json({}, { origin: 'http://localhost:5173' })));
+    assert.notEqual(r.status, 403);
+  });
+
+  it('mesma origem do servidor (proxy reverso) passa', async () => {
+    await novoUsuario('edu', 'editor');
+    const cookie = await entrar('edu');
+    const r = await app.request(
+      'http://intranet.local/ativos',
+      comCookie(cookie, json({}, { origin: 'http://intranet.local', host: 'intranet.local' })),
+    );
+    assert.notEqual(r.status, 403);
+  });
+});
+
+describe('administração de usuários', () => {
+  it('não deixa o sistema sem administrador nem o admin mexer na própria conta', async () => {
+    const admin = await novoUsuario('chefe', 'admin');
+    // único administrador: não pode se rebaixar
+    assert.throws(() => atualizarUsuario(admin.id, admin.id, { perfil: 'editor' }), /administrador/i);
+
+    const outro = await novoUsuario('outro', 'admin');
+    // com dois, ainda não pode alterar a própria conta
+    assert.throws(() => atualizarUsuario(admin.id, admin.id, { perfil: 'editor' }), /própria/i);
+
+    // um rebaixa o outro; o que sobrou não pode ser desativado
+    atualizarUsuario(outro.id, admin.id, { perfil: 'editor' });
+    assert.throws(() => atualizarUsuario(admin.id, outro.id, { ativo: false }), /administrador/i);
+  });
+
+  it('login duplicado e inválido são recusados', async () => {
+    await novoUsuario('ana', 'editor');
+    await assert.rejects(() => novoUsuario('ANA', 'editor'), /já existe/i);
+    await assert.rejects(() => novoUsuario('a b', 'editor'), /login/i);
+  });
+});

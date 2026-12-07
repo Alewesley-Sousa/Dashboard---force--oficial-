@@ -242,3 +242,71 @@ export const mudancasPendentes = sqliteTable(
     unico: uniqueIndex('mudancas_pendentes_entidade_codigo_campo_unico').on(t.entidade, t.codigo, t.campo),
   }),
 );
+
+/* ---------- Acesso: usuários, sessões e auditoria ---------- */
+
+export const PERFIS = ['admin', 'editor', 'leitor'] as const;
+export type Perfil = (typeof PERFIS)[number];
+
+/** Quem usa o sistema. `login` é sempre minúsculo; a senha é guardada só como hash (scrypt). */
+export const usuarios = sqliteTable('usuarios', {
+  id: integer('id').primaryKey({ autoIncrement: true }),
+  login: text('login').notNull().unique(),
+  nome: text('nome').notNull(),
+  senha_hash: text('senha_hash').notNull(),
+  perfil: text('perfil', { enum: PERFIS }).notNull().default('leitor'),
+  ativo: integer('ativo', { mode: 'boolean' }).notNull().default(true),
+  /** Verdadeiro após o administrador definir uma senha: o usuário troca no próximo acesso. */
+  trocar_senha: integer('trocar_senha', { mode: 'boolean' }).notNull().default(false),
+  criado_em: text('criado_em').notNull().default(sql`(datetime('now'))`),
+  atualizado_em: text('atualizado_em').notNull().default(sql`(datetime('now'))`),
+  ultimo_login_em: text('ultimo_login_em'),
+});
+
+/** Sessões de login. Só o hash (SHA-256) do token vai para o banco; o token fica no cookie. */
+export const sessoes = sqliteTable(
+  'sessoes',
+  {
+    id: integer('id').primaryKey({ autoIncrement: true }),
+    token_hash: text('token_hash').notNull().unique(),
+    usuario_id: integer('usuario_id')
+      .notNull()
+      .references(() => usuarios.id, { onDelete: 'cascade' }),
+    criado_em: text('criado_em').notNull().default(sql`(datetime('now'))`),
+    expira_em: text('expira_em').notNull(),
+    ip: text('ip'),
+    agente: text('agente'),
+  },
+  (t) => ({
+    porUsuario: index('idx_sessoes_usuario').on(t.usuario_id),
+  }),
+);
+
+/**
+ * Trilha de auditoria: quem fez o quê, quando e de onde. `usuario_login` é copiado
+ * (sem chave estrangeira) para o registro sobreviver à exclusão ou desativação do usuário.
+ */
+export const auditoria = sqliteTable(
+  'auditoria',
+  {
+    id: integer('id').primaryKey({ autoIncrement: true }),
+    quando: text('quando').notNull().default(sql`(datetime('now'))`),
+    usuario_id: integer('usuario_id'),
+    usuario_login: text('usuario_login'),
+    /** 'requisicao' (alteração feita na API), 'login', 'login_falhou', 'logout', 'senha_alterada'. */
+    evento: text('evento').notNull(),
+    metodo: text('metodo'),
+    /** Rota com parâmetros (ex.: /ativos/:codigo) e o caminho real acessado. */
+    rota: text('rota'),
+    caminho: text('caminho'),
+    status: integer('status'),
+    entidade: text('entidade'),
+    codigo: text('codigo'),
+    ip: text('ip'),
+    detalhes: text('detalhes'),
+  },
+  (t) => ({
+    porQuando: index('idx_auditoria_quando').on(t.quando),
+    porUsuario: index('idx_auditoria_usuario').on(t.usuario_login),
+  }),
+);

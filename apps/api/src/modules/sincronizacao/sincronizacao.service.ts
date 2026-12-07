@@ -12,6 +12,7 @@ import { importarTudo, type ResumoImportTudo } from '../imports/imports-tudo.ser
 import { extrairTodasAsAbas } from '../imports/leitor-planilha.js';
 import { contarAusentesPendentes, registrarAusentes, type ResultadoAusentes } from './ausentes.js';
 import { contarMudancasPendentes } from './rigidez.js';
+import { log } from '../../shared/log.js';
 
 export type RespostaSincronizacao = {
   origem: 'google';
@@ -141,11 +142,11 @@ export function statusSincronizacao(): StatusSincronizacao {
 export function iniciarAgendadorSincronizacao() {
   const intervalo = intervaloSyncMinutos();
   if (intervalo <= 0) {
-    console.log('Sincronização automática desligada (defina GOOGLE_SYNC_INTERVALO_MINUTOS em apps/api/.env)');
+    log.info('Sincronização automática desligada (defina GOOGLE_SYNC_INTERVALO_MINUTOS em apps/api/.env)');
     return;
   }
   if (!statusGoogle().configurado) {
-    console.log('Sincronização automática não iniciada: integração com o Google não configurada');
+    log.aviso('Sincronização automática não iniciada: integração com o Google não configurada');
     return;
   }
 
@@ -156,16 +157,16 @@ export function iniciarAgendadorSincronizacao() {
     if (!vencida) return;
     sincronizarGoogle()
       .then((r) =>
-        console.log(
+        log.info(
           `Sincronização automática concluída: ${r.resultado.resumo_geral.total_criados} criados, ` +
             `${r.resultado.resumo_geral.total_atualizados} atualizados, ` +
             `${r.ausentes_pendentes} ausentes, ${r.mudancas_pendentes} mudanças pendentes`,
         ),
       )
-      .catch((err) => console.error('Falha na sincronização automática:', err instanceof Error ? err.message : err));
+      .catch((err) => log.erro('Falha na sincronização automática', err instanceof Error ? err.message : err));
   };
 
   setTimeout(verificar, 15_000).unref();
   setInterval(verificar, 60_000).unref();
-  console.log(`Sincronização automática com o Google a cada ${intervalo} min`);
+  log.info(`Sincronização automática com o Google a cada ${intervalo} min`);
 }

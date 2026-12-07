@@ -1,0 +1,96 @@
+import { useState } from 'react';
+import { Pagination } from '@/components/ui/Pagination';
+import { CLASSE_CAMPO } from '@/features/auth/components/CartaoAcesso';
+import { useAuditoria, type EventoAuditoria, type FiltrosAuditoria } from '../hooks/useAuditoria';
+
+const EVENTOS: Array<{ id: '' | EventoAuditoria; label: string }> = [
+  { id: '', label: 'Todos os eventos' },
+  { id: 'requisicao', label: 'Alterações' },
+  { id: 'login', label: 'Entradas' },
+  { id: 'login_falhou', label: 'Falhas de login' },
+  { id: 'logout', label: 'Saídas' },
+  { id: 'senha_alterada', label: 'Trocas de senha' },
+];
+
+function quando(v: string) {
+  return new Date(v.replace(' ', 'T') + 'Z').toLocaleString('pt-BR');
+}
+
+function Resultado({ status }: { status: number | null }) {
+  if (status === null) return <span className="text-text-sec">—</span>;
+  const ok = status < 400;
+  return <span className={ok ? 'text-green-600' : 'text-red-500'}>{ok ? 'Sucesso' : `Falhou (${status})`}</span>;
+}
+
+const INICIAL: FiltrosAuditoria = { usuario: '', evento: '', busca: '', de: '', ate: '', pagina: 1, porPagina: 50 };
+
+export function AuditoriaPage() {
+  const [filtros, setFiltros] = useState<FiltrosAuditoria>(INICIAL);
+  const { data, isPending, isError, error } = useAuditoria(filtros);
+
+  // Qualquer mudança de filtro volta para a primeira página.
+  function mudar(p: Partial<FiltrosAuditoria>) {
+    setFiltros((f) => ({ ...f, pagina: 1, ...p }));
+  }
+
+  return (
+    <div className="flex flex-col gap-4">
+      <div>
+        <h1 className="text-xl font-semibold text-text">Auditoria</h1>
+        <p className="text-sm text-text-sec">Quem fez o quê, quando, de onde e se deu certo.</p>
+      </div>
+
+      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-5">
+        <input className={CLASSE_CAMPO} placeholder="Usuário" value={filtros.usuario} onChange={(e) => mudar({ usuario: e.target.value })} />
+        <select className={CLASSE_CAMPO} value={filtros.evento} onChange={(e) => mudar({ evento: e.target.value as FiltrosAuditoria['evento'] })}>
+          {EVENTOS.map((e) => <option key={e.id} value={e.id}>{e.label}</option>)}
+        </select>
+        <input className={CLASSE_CAMPO} placeholder="Buscar no resumo" value={filtros.busca} onChange={(e) => mudar({ busca: e.target.value })} />
+        <input className={CLASSE_CAMPO} type="date" aria-label="De" value={filtros.de} onChange={(e) => mudar({ de: e.target.value })} />
+        <input className={CLASSE_CAMPO} type="date" aria-label="Até" value={filtros.ate} onChange={(e) => mudar({ ate: e.target.value })} />
+      </div>
+
+      {isPending && <p className="text-sm text-text-sec">Carregando…</p>}
+      {isError && <p className="text-sm text-red-500">{error.message}</p>}
+
+      {data && (
+        <div className="overflow-hidden rounded-xl border border-border bg-card">
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead className="border-b border-border text-left text-xs text-text-sec">
+                <tr>
+                  <th className="px-3 py-2">Quando</th>
+                  <th className="px-3 py-2">Usuário</th>
+                  <th className="px-3 py-2">O que aconteceu</th>
+                  <th className="px-3 py-2">Resultado</th>
+                  <th className="px-3 py-2">IP</th>
+                </tr>
+              </thead>
+              <tbody>
+                {data.itens.length === 0 && (
+                  <tr><td colSpan={5} className="px-3 py-6 text-center text-text-sec">Nada encontrado com esses filtros.</td></tr>
+                )}
+                {data.itens.map((i) => (
+                  <tr key={i.id} className="border-b border-border-sub last:border-0">
+                    <td className="whitespace-nowrap px-3 py-2 text-text-sec">{quando(i.quando)}</td>
+                    <td className="px-3 py-2 font-mono text-xs">{i.usuario_login ?? '—'}</td>
+                    <td className="px-3 py-2">{i.resumo}</td>
+                    <td className="whitespace-nowrap px-3 py-2"><Resultado status={i.status} /></td>
+                    <td className="px-3 py-2 font-mono text-xs text-text-sec">{i.ip ?? '—'}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <Pagination
+            page={data.pagina}
+            pageSize={data.porPagina}
+            total={data.total}
+            onPageChange={(pagina) => setFiltros((f) => ({ ...f, pagina }))}
+            onPageSizeChange={(porPagina) => mudar({ porPagina })}
+          />
+        </div>
+      )}
+    </div>
+  );
+}

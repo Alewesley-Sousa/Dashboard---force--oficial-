@@ -52,6 +52,10 @@ Com `GOOGLE_SYNC_INTERVALO_MINUTOS` definido, o servidor sincroniza sozinho (rei
 
 A API lê o arquivo **`apps/api/.env`** ao iniciar (se existir). Copie `apps/api/.env.example` para `apps/api/.env` e preencha; ele não vai para o Git. Variáveis já definidas no terminal têm prioridade sobre o arquivo. O frontend usa `apps/web/.env.development` (só `VITE_API_URL`).
 
+## Login e usuários
+
+Todas as rotas (exceto `/health` e `/auth/login`) exigem login. Primeiro administrador: `pnpm usuario:criar`. Detalhes de perfis, auditoria e rede em [producao.md](producao.md). Variáveis novas: `HOST`, `SESSAO_HORAS`, `CONFIAR_PROXY`.
+
 ## Backup e restauração
 
 - **Automático:** a API copia o banco no intervalo configurado (a primeira logo após iniciar), sem parar nada. Em Configurações → Backup: listar, baixar, criar na hora. Backups manuais nunca são apagados sozinhos.

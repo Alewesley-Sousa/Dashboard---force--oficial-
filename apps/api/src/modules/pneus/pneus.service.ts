@@ -4,6 +4,7 @@ import { pneus, ativos } from '@force/db/schema';
 import { juntarPosicao, proximoCodigoDe } from '@force/shared';
 import type { PneuCreate, PneuUpdate } from '@force/shared';
 import { conflito, notFound, badRequest } from '../../shared/errors.js';
+import { agoraSql } from '../../shared/agora-sql.js';
 
 /* ============================================================
    GERAÇÃO DE CÓDIGO
@@ -324,7 +325,7 @@ export function excluirSoft(codigo: string) {
 
   return db
     .update(pneus)
-    .set({ excluido_em: sql`(datetime('now'))` as any })
+    .set({ excluido_em: agoraSql() })
     .where(eq(pneus.id, existente.id))
     .returning()
     .get();

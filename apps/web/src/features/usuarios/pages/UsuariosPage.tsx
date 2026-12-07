@@ -1,0 +1,79 @@
+import { useState } from 'react';
+import { Pencil, Plus } from 'lucide-react';
+import { AnimatedModal } from '@/components/ui/AnimatedModal';
+import { ROTULO_PERFIL } from '@/features/auth/hooks/useAuth';
+import { FormUsuario } from '../components/FormUsuario';
+import { useUsuarios, type Usuario } from '../hooks/useUsuarios';
+
+function data(v: string | null) {
+  return v ? new Date(v.replace(' ', 'T') + 'Z').toLocaleString('pt-BR') : '—';
+}
+
+export function UsuariosPage() {
+  const { data: itens, isPending, isError, error } = useUsuarios();
+  const [aberto, setAberto] = useState(false);
+  const [editando, setEditando] = useState<Usuario | null>(null);
+
+  function abrir(u: Usuario | null) {
+    setEditando(u);
+    setAberto(true);
+  }
+
+  return (
+    <div className="flex flex-col gap-4">
+      <div className="flex items-center justify-between">
+        <div>
+          <h1 className="text-xl font-semibold text-text">Usuários</h1>
+          <p className="text-sm text-text-sec">Quem pode entrar no sistema e com qual perfil.</p>
+        </div>
+        <button type="button" onClick={() => abrir(null)} className="flex items-center gap-1.5 rounded-lg bg-accent px-3 py-2 text-sm font-medium text-white hover:opacity-90">
+          <Plus size={15} /> Novo usuário
+        </button>
+      </div>
+
+      {isPending && <p className="text-sm text-text-sec">Carregando…</p>}
+      {isError && <p className="text-sm text-red-500">{error.message}</p>}
+
+      {itens && (
+        <div className="overflow-x-auto rounded-xl border border-border bg-card">
+          <table className="w-full text-sm">
+            <thead className="border-b border-border text-left text-xs text-text-sec">
+              <tr>
+                <th className="px-3 py-2">Usuário</th>
+                <th className="px-3 py-2">Nome</th>
+                <th className="px-3 py-2">Perfil</th>
+                <th className="px-3 py-2">Situação</th>
+                <th className="px-3 py-2">Último acesso</th>
+                <th className="px-3 py-2" />
+              </tr>
+            </thead>
+            <tbody>
+              {itens.map((u) => (
+                <tr key={u.id} className="border-b border-border-sub last:border-0">
+                  <td className="px-3 py-2 font-mono text-xs">{u.login}</td>
+                  <td className="px-3 py-2">{u.nome}</td>
+                  <td className="px-3 py-2">{ROTULO_PERFIL[u.perfil]}</td>
+                  <td className="px-3 py-2">
+                    {!u.ativo ? 'Inativo' : u.trocar_senha ? 'Aguardando 1º acesso' : 'Ativo'}
+                  </td>
+                  <td className="px-3 py-2 text-text-sec">{data(u.ultimo_login_em)}</td>
+                  <td className="px-3 py-2 text-right">
+                    <button type="button" onClick={() => abrir(u)} aria-label={`Editar ${u.login}`} className="rounded p-1.5 text-text-sec hover:bg-hover hover:text-text">
+                      <Pencil size={14} />
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      <AnimatedModal aberto={aberto} onFechar={() => setAberto(false)} maxWidth="max-w-md">
+        <div className="p-5">
+          <FormUsuario key={editando?.id ?? 'novo'} usuario={editando} onConcluir={() => setAberto(false)} />
+        </div>
+      </AnimatedModal>
+    </div>
+  );
+}

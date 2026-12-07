@@ -2,6 +2,7 @@ import type { MiddlewareHandler, ErrorHandler } from 'hono';
 import { cors } from 'hono/cors';
 import { bodyLimit } from 'hono/body-limit';
 import { AppError } from './errors.js';
+import { log } from './log.js';
 
 /**
  * Origens autorizadas pelo CORS: `CORS_ORIGINS` (lista separada por vírgula)
@@ -10,7 +11,7 @@ import { AppError } from './errors.js';
  */
 const ORIGENS_PADRAO = ['http://localhost:5173', 'http://127.0.0.1:5173'];
 
-function origensPermitidas(): string[] {
+export function origensPermitidas(): string[] {
   const env = process.env.CORS_ORIGINS;
   if (!env) return ORIGENS_PADRAO;
   return env
@@ -23,6 +24,7 @@ export const corsMw = (): MiddlewareHandler => {
   const permitidas = origensPermitidas();
   return cors({
     origin: (origin) => (permitidas.includes(origin) ? origin : null),
+    credentials: true,
   });
 };
 
@@ -85,7 +87,7 @@ export const errorHandler: ErrorHandler = (err, c) => {
       err.status as 400,
     );
   }
-  console.error('[unhandled]', err);
+  log.erro('Erro não tratado', err);
   return c.json(
     { error: { code: 'INTERNAL', message: 'Erro interno' } },
     500,

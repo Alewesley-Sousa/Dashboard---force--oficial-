@@ -2,6 +2,7 @@ import { mkdirSync, readdirSync, renameSync, statSync, unlinkSync } from 'node:f
 import path from 'node:path';
 import { DATABASE_PATH, sqlite } from '@force/db/client';
 import { obterConfig } from '../configuracoes/configuracoes.service.js';
+import { log } from '../../shared/log.js';
 
 /**
  * Backups do banco SQLite.
@@ -141,14 +142,14 @@ export function iniciarAgendadorBackup() {
       !ultimo || Date.now() - new Date(ultimo.criado_em).getTime() >= intervaloHoras * 3_600_000;
     if (!vencido) return;
     criarBackup('auto')
-      .then((b) => console.log(`Backup automático criado: ${b.nome}`))
-      .catch((err) => console.error('Falha no backup automático:', err));
+      .then((b) => log.info(`Backup automático criado: ${b.nome}`))
+      .catch((err) => log.erro('Falha no backup automático', err));
   };
 
   setTimeout(verificar, 5_000).unref();
   setInterval(verificar, 600_000).unref();
   const { intervaloHoras, manter } = configBackup();
-  console.log(
+  log.info(
     intervaloHoras > 0
       ? `Backup automático a cada ${intervaloHoras}h em ${BACKUP_DIR} (mantém ${manter})`
       : 'Backup automático desligado (ligue em Configurações → Regras)',

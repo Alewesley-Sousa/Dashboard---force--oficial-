@@ -42,3 +42,10 @@ Chaves ajustáveis (limites e padrões em `domain/configuracoes.ts`): `sulco_cri
   - *adiado* por 1, 7 ou 30 dias (volta ao vencer);
   - *tratado* (limpa sozinho quando o item deixa de bater na regra).
   Adiados e tratados saem do sino de notificações.
+
+## Acesso
+
+- Perfis: admin > editor > leitor. Leitor só consulta; editor altera dados; admin gerencia usuários, auditoria, backup e configurações.
+- Nunca fica sem administrador ativo: não é possível rebaixar ou desativar o último, nem a própria conta.
+- Senha mínima de 8 caracteres. Senha criada ou redefinida por admin é provisória e deve ser trocada no primeiro acesso.
+- 5 falhas de login por usuário+IP (ou 30 por IP) em 15 minutos bloqueiam novas tentativas.

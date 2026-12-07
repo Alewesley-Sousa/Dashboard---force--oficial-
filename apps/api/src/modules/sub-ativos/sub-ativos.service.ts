@@ -4,6 +4,7 @@ import { subAtivos, ativos } from '@force/db/schema';
 import { proximoCodigoDe } from '@force/shared';
 import type { SubAtivoCreate, SubAtivoUpdate } from '@force/shared';
 import { conflito, notFound, badRequest } from '../../shared/errors.js';
+import { agoraSql } from '../../shared/agora-sql.js';
 
 /* ============================================================
    GERAÇÃO DE CÓDIGO
@@ -230,7 +231,7 @@ export function atualizar(codigo: string, dados: SubAtivoUpdate) {
 
   return db
     .update(subAtivos)
-    .set({ ...dados, atualizado_em: sql`(datetime('now'))` as any })
+    .set({ ...dados, atualizado_em: agoraSql() })
     .where(eq(subAtivos.id, existente.id))
     .returning()
     .get();
@@ -249,8 +250,8 @@ export function excluirSoft(codigo: string) {
   return db
     .update(subAtivos)
     .set({
-      excluido_em: sql`(datetime('now'))` as any,
-      atualizado_em: sql`(datetime('now'))` as any,
+      excluido_em: agoraSql(),
+      atualizado_em: agoraSql(),
     })
     .where(eq(subAtivos.id, existente.id))
     .returning()
@@ -271,7 +272,7 @@ export function restaurar(codigo: string) {
     .update(subAtivos)
     .set({
       excluido_em: null,
-      atualizado_em: sql`(datetime('now'))` as any,
+      atualizado_em: agoraSql(),
     })
     .where(eq(subAtivos.id, existente.id))
     .returning()

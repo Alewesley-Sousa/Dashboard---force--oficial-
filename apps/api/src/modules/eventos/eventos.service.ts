@@ -1,8 +1,9 @@
-import { and, eq, sql, isNull, isNotNull } from 'drizzle-orm';
+import { and, eq, isNull, isNotNull } from 'drizzle-orm';
 import { db } from '@force/db/client';
 import { eventos, ativos, subAtivos } from '@force/db/schema';
 import type { EventoCreate, EventoUpdate } from '@force/shared';
 import { conflito, notFound, badRequest } from '../../shared/errors.js';
+import { agoraSql } from '../../shared/agora-sql.js';
 
 /* ---------- LEITURA ---------- */
 
@@ -188,7 +189,7 @@ export function excluirSoft(idOuCodigo: string) {
 
   return db
     .update(eventos)
-    .set({ excluido_em: sql`(datetime('now'))` as any })
+    .set({ excluido_em: agoraSql() })
     .where(eq(eventos.id, existente.id))
     .returning()
     .get();

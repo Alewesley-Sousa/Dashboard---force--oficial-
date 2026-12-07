@@ -7,7 +7,8 @@
     "build": "tsc",
     "start": "node dist/server.js",
     "typecheck": "tsc --noEmit",
-    "test": "tsx --test src/modules/sincronizacao/sincronizacao.test.ts"
+    "test": "tsx --test src/modules/sincronizacao/sincronizacao.test.ts src/modules/auth/auth.test.ts src/modules/auditoria/auditoria.test.ts",
+    "usuario:criar": "tsx src/scripts/criar-usuario.ts"
   },
   "dependencies": {
     "@force/db": "workspace:*",

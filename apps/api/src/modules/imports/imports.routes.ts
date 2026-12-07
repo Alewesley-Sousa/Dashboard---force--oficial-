@@ -6,10 +6,9 @@ import {
   importarEventos,
 } from './imports.service.js';
 import { importarTudo } from './imports-tudo.service.js';
-import { lerPlanilha, type TipoPlanilha } from './leitor-planilha.js';
+import { extrairTodasAsAbas, lerPlanilha, type TipoPlanilha } from './leitor-planilha.js';
 import { badRequest } from '../../shared/errors.js';
 import { statusGoogle } from './google-sheets.js';
-import { extrairTodasAsAbas } from './leitor-planilha.js';
 import { contarAusentesPendentes, registrarAusentes } from '../sincronizacao/ausentes.js';
 import { contarMudancasPendentes } from '../sincronizacao/rigidez.js';
 import { sincronizarGoogle } from '../sincronizacao/sincronizacao.service.js';

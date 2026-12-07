@@ -4,6 +4,7 @@ import { ativos, subAtivos, contratos } from '@force/db/schema';
 import { derivarTipoPosse, proximoCodigoDe } from '@force/shared';
 import type { AtivoCreate, AtivoUpdate } from '@force/shared';
 import { conflito, notFound } from '../../shared/errors.js';
+import { agoraSql } from '../../shared/agora-sql.js';
 
 /* ============================================================
    GERAÇÃO DE CÓDIGO
@@ -204,7 +205,7 @@ export function atualizarAtivo(codigo: string, dados: AtivoUpdate) {
 
   return db
     .update(ativos)
-    .set({ ...dados, atualizado_em: sql`(datetime('now'))` as any })
+    .set({ ...dados, atualizado_em: agoraSql() })
     .where(eq(ativos.id, existente.id))
     .returning()
     .get();
@@ -223,8 +224,8 @@ export function excluirSoft(codigo: string) {
   const row = db
     .update(ativos)
     .set({
-      excluido_em: sql`(datetime('now'))` as any,
-      atualizado_em: sql`(datetime('now'))` as any,
+      excluido_em: agoraSql(),
+      atualizado_em: agoraSql(),
     })
     .where(eq(ativos.id, existente.id))
     .returning()
@@ -233,8 +234,8 @@ export function excluirSoft(codigo: string) {
   const subsExcluidos = db
     .update(subAtivos)
     .set({
-      excluido_em: sql`(datetime('now'))` as any,
-      atualizado_em: sql`(datetime('now'))` as any,
+      excluido_em: agoraSql(),
+      atualizado_em: agoraSql(),
     })
     .where(and(eq(subAtivos.ativo_pai_id, existente.id), isNull(subAtivos.excluido_em)))
     .returning({ id: subAtivos.id })
@@ -257,7 +258,7 @@ export function restaurarAtivo(codigo: string) {
     .update(ativos)
     .set({
       excluido_em: null,
-      atualizado_em: sql`(datetime('now'))` as any,
+      atualizado_em: agoraSql(),
     })
     .where(eq(ativos.id, existente.id))
     .returning()
@@ -267,7 +268,7 @@ export function restaurarAtivo(codigo: string) {
     .update(subAtivos)
     .set({
       excluido_em: null,
-      atualizado_em: sql`(datetime('now'))` as any,
+      atualizado_em: agoraSql(),
     })
     .where(
       and(
