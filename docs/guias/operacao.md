@@ -28,7 +28,7 @@ pnpm build        # só em produção
 
 ## Usuários
 
-Pela tela **Usuários** (só admin): criar, mudar perfil, desativar, gerar nova senha provisória (quem esqueceu a senha) e encerrar sessões. Se **ninguém** consegue entrar (por exemplo, o único admin esqueceu a senha), use `pnpm usuario:criar` com o mesmo login. Como funciona: [explicação](../explicacao/acesso-e-auditoria.md).
+Pela tela **Usuários** (só admin): criar, mudar perfil, desativar e reativar (botão de liga/desliga na lista; bolinha verde = ativo, vermelha = inativo), gerar nova senha provisória (quem esqueceu a senha) e encerrar sessões. Se **ninguém** consegue entrar (por exemplo, o único admin esqueceu a senha), use `pnpm usuario:criar` com o mesmo login. Como funciona: [explicação](../explicacao/acesso-e-auditoria.md).
 
 ## Backup e restauração
 
