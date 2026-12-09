@@ -253,29 +253,32 @@ export function TabSobre() {
           <AtalhoLink
             label="API Documentation"
             desc="Explorar os endpoints da API"
-            href="/api/docs"
+            href={`${BASE}api/docs`}
             externo
           />
           <AtalhoLink
             label="Importar dados"
             desc="Enviar planilha Excel ou CSV"
-            href="/importar"
+            href={`${BASE}importar`}
           />
           <AtalhoLink
             label="Lixeira"
             desc="Restaurar itens excluídos"
-            href="/lixeira"
+            href={`${BASE}lixeira`}
           />
           <AtalhoLink
             label="Dashboard"
             desc="Voltar à visão geral"
-            href="/"
+            href={BASE}
           />
         </div>
       </ConfigCard>
     </div>
   );
 }
+
+// Links comuns (<a>) não passam pelo roteador: precisam do prefixo do subcaminho.
+const BASE = import.meta.env.BASE_URL;
 
 function AtalhoLink({
   label,

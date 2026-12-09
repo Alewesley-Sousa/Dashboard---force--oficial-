@@ -2,7 +2,7 @@ import { Hono } from 'hono';
 import { deleteCookie, getCookie, setCookie } from 'hono/cookie';
 import { z } from 'zod';
 import { lerCorpo } from '../../shared/corpo.js';
-import { ipDoCliente, requisicaoSegura } from '../../shared/seguranca.js';
+import { caminhoDoCookie, ipDoCliente, requisicaoSegura } from '../../shared/seguranca.js';
 import { registrarAuditoria } from '../auditoria/auditoria.service.js';
 import { alterarPropriaSenha, COOKIE_SESSAO, encerrarSessao, entrar, horasDeSessao } from './auth.service.js';
 import { opcoesDeSenha } from '../usuarios/usuarios.service.js';
@@ -19,7 +19,7 @@ r.post('/login', async (c) => {
   setCookie(c, COOKIE_SESSAO, token, {
     httpOnly: true,
     sameSite: 'Lax',
-    path: '/',
+    path: caminhoDoCookie(),
     secure: requisicaoSegura(c),
     maxAge: horasDeSessao() * 3600,
   });
@@ -37,7 +37,7 @@ r.post('/logout', (c) => {
     ip: ipDoCliente(c),
     detalhes: { resumo: `${usuario.nome} saiu do sistema` },
   });
-  deleteCookie(c, COOKIE_SESSAO, { path: '/' });
+  deleteCookie(c, COOKIE_SESSAO, { path: caminhoDoCookie() });
   return c.json({ ok: true });
 });
 

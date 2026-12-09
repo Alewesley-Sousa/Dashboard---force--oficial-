@@ -69,3 +69,27 @@ force.local {
 ```
 
 Depois: `sudo systemctl enable --now force-api caddy`. Teste: `curl -k https://force.local/api/health`.
+
+## Receita: publicar sob subcaminho (ex.: `empresa.com.br/gestao-ativos`)
+
+1. Build com o prefixo (a API fica em `<prefixo>/api`):
+   ```bash
+   VITE_BASE=/gestao-ativos VITE_API_URL=/gestao-ativos/api pnpm build
+   ```
+2. No `apps/api/.env`: `HOST=127.0.0.1`, `CONFIAR_PROXY=true` e `CAMINHO_PUBLICO=/gestao-ativos` (o cookie de login passa a valer só nesse caminho, sem vazar para outros sistemas do domínio).
+3. Nginx, dentro do `server` com TLS. O `/` final no `proxy_pass` é o que remove o prefixo antes de chegar à API:
+   ```nginx
+   location = /gestao-ativos { return 301 /gestao-ativos/; }
+   location /gestao-ativos/ {
+       proxy_pass http://127.0.0.1:3001/;
+       proxy_set_header Host $host;
+       proxy_set_header X-Real-IP $remote_addr;
+       proxy_set_header X-Forwarded-For $remote_addr;
+       proxy_set_header X-Forwarded-Proto $scheme;
+       client_max_body_size 50m;
+   }
+   ```
+   Não é preciso configurar CORS: web e API ficam na mesma origem.
+4. `sudo nginx -t && sudo systemctl reload nginx`, reinicie a API e abra `https://empresa.com.br/gestao-ativos/`.
+
+Trocar o prefixo exige refazer o build. Em desenvolvimento (`pnpm dev`) nada muda.

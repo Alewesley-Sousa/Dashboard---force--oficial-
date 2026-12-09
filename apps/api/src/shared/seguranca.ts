@@ -7,6 +7,15 @@ import { origensPermitidas } from './middleware.js';
 /** Só confie em X-Forwarded-* se a API estiver atrás de um proxy seu (CONFIAR_PROXY=true). */
 export const confiarNoProxy = () => process.env.CONFIAR_PROXY === 'true';
 
+/**
+ * Caminho público do app (ex.: `/gestao-ativos`), para o cookie de sessão valer só nele.
+ * O proxy remove o prefixo antes de chegar à API; sem `CAMINHO_PUBLICO`, vale `/`.
+ */
+export function caminhoDoCookie(env: NodeJS.ProcessEnv = process.env): string {
+  const limpo = (env.CAMINHO_PUBLICO ?? '').trim().replace(/^\/+|\/+$/g, '');
+  return limpo ? `/${limpo}` : '/';
+}
+
 export function ipDoCliente(c: Context): string {
   if (confiarNoProxy()) {
     const encaminhado = c.req.header('x-forwarded-for')?.split(',')[0]?.trim();

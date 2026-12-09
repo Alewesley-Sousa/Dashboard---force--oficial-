@@ -27,6 +27,11 @@ export function validarAmbiente(env: NodeJS.ProcessEnv = process.env): string[] 
     }
   }
 
+  const caminho = env.CAMINHO_PUBLICO?.trim();
+  if (caminho && !/^\/?[A-Za-z0-9._~-]+(\/[A-Za-z0-9._~-]+)*\/?$/.test(caminho)) {
+    erros.push(`CAMINHO_PUBLICO deve ser um caminho simples, como /gestao-ativos (valor: "${caminho}")`);
+  }
+
   const proxy = env.CONFIAR_PROXY;
   if (proxy && !['true', 'false'].includes(proxy)) erros.push('CONFIAR_PROXY deve ser "true" ou "false"');
 

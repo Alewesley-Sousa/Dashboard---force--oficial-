@@ -9,6 +9,8 @@ Lidas de `apps/api/.env` ao iniciar a API (copie `apps/api/.env.example`). Vari�
 | `PORT` | `3001` | Porta da API (1–65535) |
 | `HOST` | todas as interfaces | Endereço de escuta. Em produção, `127.0.0.1` atrás do proxy |
 | `CORS_ORIGINS` | `http://localhost:5173,http://127.0.0.1:5173` | Origens do frontend autorizadas, separadas por vírgula, **sem barra final**. Também liberam escritas na checagem anti-CSRF |
+| `CAMINHO_PUBLICO` | vazio | Subcaminho público do app (ex.: `/gestao-ativos`). Só restringe o cookie de sessão a ele; o proxy remove o prefixo antes de repassar |
+| `VITE_BASE` | vazio | Build da web sob subcaminho (ex.: `/gestao-ativos`). Combine com `VITE_API_URL=/gestao-ativos/api` |
 | `CONFIAR_PROXY` | `false` | `true` só atrás de proxy próprio: usa `X-Forwarded-For`/`Host` para o IP e a checagem de origem |
 | `DATABASE_PATH` | `<repo>/data/force.sqlite` | Arquivo SQLite (API, seed e CLI do Drizzle) |
 | `APP_TIMEZONE` | `America/Sao_Paulo` | Fuso inicial (depois, ajuste em Configurações → Regras) |
