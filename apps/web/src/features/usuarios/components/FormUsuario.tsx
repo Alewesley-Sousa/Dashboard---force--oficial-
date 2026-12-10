@@ -7,10 +7,15 @@ import { useAtualizarUsuario, useCriarUsuario, useEncerrarSessoes, useRedefinirS
 
 const PERFIS: Perfil[] = ['admin', 'editor', 'leitor'];
 
-type Props = { usuario: Usuario | null; onConcluir: () => void };
+type Props = {
+  usuario: Usuario | null;
+  onConcluir: () => void;
+  /** Avisa quando a senha provisória está na tela (o modal não deve fechar sem a pessoa anotar). */
+  onSenhaVisivel?: (visivel: boolean) => void;
+};
 
 /** Cria (usuario = null) ou edita um usuário. A senha informada é provisória: a pessoa troca no primeiro acesso. */
-export function FormUsuario({ usuario, onConcluir }: Props) {
+export function FormUsuario({ usuario, onConcluir, onSenhaVisivel }: Props) {
   const editando = usuario !== null;
   const [login, setLogin] = useState(usuario?.login ?? '');
   const [nome, setNome] = useState(usuario?.nome ?? '');
@@ -30,7 +35,7 @@ export function FormUsuario({ usuario, onConcluir }: Props) {
     if (!editando) {
       criar.mutate(
         { login: login.trim().toLowerCase(), nome: nome.trim(), perfil },
-        { onSuccess: (r) => { toast.success('Usuário criado'); setGerada({ login: r.login, senha: r.senha_provisoria }); } },
+        { onSuccess: (r) => { toast.success('Usuário criado'); setGerada({ login: r.login, senha: r.senha_provisoria }); onSenhaVisivel?.(true); } },
       );
       return;
     }
@@ -43,15 +48,18 @@ export function FormUsuario({ usuario, onConcluir }: Props) {
   function gerarNova() {
     if (!usuario) return;
     redefinir.mutate(usuario.id, {
-      onSuccess: (r) => setGerada({ login: usuario.login, senha: r.senha_provisoria }),
+      onSuccess: (r) => {
+        setGerada({ login: usuario.login, senha: r.senha_provisoria });
+        onSenhaVisivel?.(true);
+      },
     });
   }
 
-  if (gerada) return <SenhaProvisoria login={gerada.login} senha={gerada.senha} onFechar={onConcluir} />;
+  if (gerada) return <SenhaProvisoria login={gerada.login} senha={gerada.senha} onFechar={() => { onSenhaVisivel?.(false); onConcluir(); }} />;
 
   return (
     <form onSubmit={enviar} className="flex flex-col gap-3">
-      <h2 className="text-base font-semibold text-text">{editando ? `Editar ${usuario.login}` : 'Novo usuário'}</h2>
+      <h2 className="pr-10 text-base font-semibold text-text">{editando ? `Editar ${usuario.login}` : 'Novo usuário'}</h2>
       {!editando && (
         <label className="flex flex-col gap-1 text-xs text-text-sec">
           Usuário (letras minúsculas, números, ponto, hífen ou _; 3 a 32)

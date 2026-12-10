@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { KeyRound, LogOut, User } from 'lucide-react';
+import { KeyRound, LogOut, User, X } from 'lucide-react';
 import { AnimatedModal } from '@/components/ui/AnimatedModal';
 import { FormTrocarSenha } from '@/features/auth/components/FormTrocarSenha';
 import { ROTULO_PERFIL, useLogout, useUsuario } from '@/features/auth/hooks/useAuth';
@@ -57,8 +57,16 @@ export function MenuUsuario() {
       )}
 
       <AnimatedModal aberto={senhaAberta} onFechar={() => setSenhaAberta(false)} maxWidth="max-w-sm">
-        <div className="p-5">
-          <h2 className="mb-3 text-base font-semibold text-text">Alterar senha</h2>
+        <div className="relative overflow-y-auto p-5">
+          <button
+            type="button"
+            onClick={() => setSenhaAberta(false)}
+            aria-label="Fechar"
+            className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-lg text-text-sec hover:bg-hover hover:text-text"
+          >
+            <X size={18} />
+          </button>
+          <h2 className="mb-3 pr-10 text-base font-semibold text-text">Alterar senha</h2>
           <FormTrocarSenha onConcluir={() => setSenhaAberta(false)} />
         </div>
       </AnimatedModal>
